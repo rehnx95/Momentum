@@ -8,6 +8,7 @@ import useProgressBackup from "../profile/hooks/useProgressBackup";
 import usePeopleSearch from "../people/hooks/usePeopleSearch";
 import usePublicProfile from "../people/hooks/usePublicProfile";
 import useSheetLibrary from "../sheets/hooks/useSheetLibrary";
+import { isBuiltInSheet } from "../sheets/utils/builtinSheet";
 import useProblemTree from "../problem-tracker/hooks/useProblemTree";
 import { isTestDataToolsEnabled } from "../testing/lib/testDataMode";
 import AuthenticatedScreens from "./AuthenticatedScreens";
@@ -107,6 +108,10 @@ export default function AuthenticatedApp({
     expandAll,
     collapseAll,
     filteredSteps,
+    randomQuestionActive,
+    randomQuestionAvailable,
+    suggestRandomQuestion,
+    clearRandomQuestion,
     chipActive,
   } = useProblemTree({
     data,
@@ -114,6 +119,7 @@ export default function AuthenticatedApp({
     getState,
     update,
     enabled: !dailyLogPage && !peopleSearchPage && !selectedPublicUsername && !showProfile,
+    randomQuestionScope: isBuiltInSheet(selectedSheet) ? selectedSheet.id : null,
   });
   const handleRemoveSheet = (sheet) => removeSheet(sheet, reset);
   const restoreBuiltinSheet = (templateId) => restoreSheet(templateId, reset);
@@ -275,6 +281,9 @@ export default function AuthenticatedApp({
     recentAccepted,
     renderDialog,
     reset,
+    randomQuestionActive,
+    randomQuestionAvailable,
+    clearRandomQuestion,
     builtInSheetOptions,
     restoreBuiltinSheet,
     restoringBuiltinSheetId,
@@ -303,6 +312,7 @@ export default function AuthenticatedApp({
     theme,
     todayDateKey,
     todoCount,
+    suggestRandomQuestion,
     totalProblems,
     toggleStep,
     toggleSub,

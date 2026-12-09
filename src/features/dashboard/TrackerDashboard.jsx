@@ -254,6 +254,9 @@ export default function TrackerDashboard({ context }) {
     importProgress,
     progressError,
     progressState,
+    randomQuestionActive,
+    randomQuestionAvailable,
+    clearRandomQuestion,
     renderDialog,
     reset,
     search,
@@ -270,6 +273,7 @@ export default function TrackerDashboard({ context }) {
     theme,
     todoCount,
     totalProblems,
+    suggestRandomQuestion,
     toggleStep,
     toggleSub,
     uploadSheetInput,
@@ -380,8 +384,13 @@ export default function TrackerDashboard({ context }) {
               collapseAll={collapseAll}
               expandAll={expandAll}
               hideSkipped={hideSkipped}
+              randomQuestionActive={randomQuestionActive}
+              randomQuestionAvailable={randomQuestionAvailable}
+              showRandomQuestion={isBuiltIn}
               setActiveFilter={setActiveFilter}
               setHideSkipped={setHideSkipped}
+              suggestRandomQuestion={suggestRandomQuestion}
+              clearRandomQuestion={clearRandomQuestion}
             />
             <div>
               {filteredSteps.length > 0 ? (

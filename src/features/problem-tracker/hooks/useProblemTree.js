@@ -11,7 +11,14 @@ function safeLocalStorageGet(key, fallback = "") {
   }
 }
 
-export default function useProblemTree({ data, progress, getState, update, enabled = true }) {
+export default function useProblemTree({
+  data,
+  progress,
+  getState,
+  update,
+  enabled = true,
+  randomQuestionScope = null,
+}) {
   const [search, setSearch] = useState(() => safeLocalStorageGet("momentum:learning-search", ""));
   const [expandedSteps, setExpandedSteps] = useState(() => {
     try {
@@ -39,6 +46,8 @@ export default function useProblemTree({ data, progress, getState, update, enabl
   const [activeFilter, setActiveFilter] = useState(() =>
     safeLocalStorageGet("momentum:learning-filter", "all"),
   );
+  const [randomQuestion, setRandomQuestion] = useState(null);
+  const randomQuestionExpansionRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -166,15 +175,19 @@ export default function useProblemTree({ data, progress, getState, update, enabl
     const allSubsections = new Set(
       data.steps.flatMap((step) => step.subsections.map((subsection) => subsection.id)),
     );
+    randomQuestionExpansionRef.current = null;
+    setRandomQuestion(null);
     setExpandedSteps(allSteps);
     setExpandedSubs(allSubsections);
   }, [data]);
   const collapseAll = useCallback(() => {
+    randomQuestionExpansionRef.current = null;
+    setRandomQuestion(null);
     setExpandedSteps(new Set());
     setExpandedSubs(new Set());
   }, []);
 
-  const filteredSteps = useMemo(() => {
+  const matchingSteps = useMemo(() => {
     if (!enabled) return [];
     const query = search.trim().toLowerCase();
     if (!query && !filterByState) return data.steps;
@@ -200,6 +213,84 @@ export default function useProblemTree({ data, progress, getState, update, enabl
       })
       .filter((step) => step.subsections.length > 0);
   }, [activeFilter, data, enabled, filterByState, filterProgress, hideSkipped, search]);
+
+  const randomQuestionActive = Boolean(
+    randomQuestionScope &&
+    randomQuestion?.scope === randomQuestionScope &&
+    matchingSteps.some((step) =>
+      step.subsections.some((subsection) =>
+        subsection.problems.some((problem) => problem.id === randomQuestion.problemId),
+      ),
+    ),
+  );
+  const randomQuestionAvailable = matchingSteps.some((step) =>
+    step.subsections.some((subsection) => subsection.problems.length > 0),
+  );
+  const suggestRandomQuestion = useCallback(() => {
+    if (!randomQuestionScope) return;
+
+    const candidates = matchingSteps.flatMap((step) =>
+      step.subsections.flatMap((subsection) =>
+        subsection.problems.map((problem) => ({
+          problemId: problem.id,
+          stepId: step.id,
+          subsectionId: subsection.id,
+        })),
+      ),
+    );
+    if (candidates.length === 0) return;
+
+    const alreadyRandomizing = randomQuestion?.scope === randomQuestionScope;
+    if (!alreadyRandomizing) {
+      randomQuestionExpansionRef.current = {
+        scope: randomQuestionScope,
+        expandedSteps: new Set(expandedSteps),
+        expandedSubs: new Set(expandedSubs),
+      };
+    }
+
+    const availableCandidates =
+      randomQuestionActive && candidates.length > 1
+        ? candidates.filter((candidate) => candidate.problemId !== randomQuestion.problemId)
+        : candidates;
+    const selected = availableCandidates[Math.floor(Math.random() * availableCandidates.length)];
+    setRandomQuestion({ scope: randomQuestionScope, problemId: selected.problemId });
+    setExpandedSteps(new Set([selected.stepId]));
+    setExpandedSubs(new Set([selected.subsectionId]));
+  }, [
+    expandedSteps,
+    expandedSubs,
+    matchingSteps,
+    randomQuestion,
+    randomQuestionActive,
+    randomQuestionScope,
+  ]);
+  const clearRandomQuestion = useCallback(() => {
+    const previousExpansion = randomQuestionExpansionRef.current;
+    if (previousExpansion?.scope === randomQuestionScope) {
+      setExpandedSteps(previousExpansion.expandedSteps);
+      setExpandedSubs(previousExpansion.expandedSubs);
+    }
+    randomQuestionExpansionRef.current = null;
+    setRandomQuestion(null);
+  }, [randomQuestionScope]);
+
+  const filteredSteps = useMemo(() => {
+    if (!randomQuestionActive) return matchingSteps;
+    return matchingSteps
+      .map((step) => {
+        const subsections = step.subsections
+          .map((subsection) => ({
+            ...subsection,
+            problems: subsection.problems.filter(
+              (problem) => problem.id === randomQuestion.problemId,
+            ),
+          }))
+          .filter((subsection) => subsection.problems.length > 0);
+        return { ...step, subsections };
+      })
+      .filter((step) => step.subsections.length > 0);
+  }, [matchingSteps, randomQuestion, randomQuestionActive]);
 
   const chipActive = (type) =>
     (type === "skip-visibility" ? hideSkipped : activeFilter === type)
@@ -228,6 +319,10 @@ export default function useProblemTree({ data, progress, getState, update, enabl
     expandAll,
     collapseAll,
     filteredSteps,
+    randomQuestionActive,
+    randomQuestionAvailable,
+    suggestRandomQuestion,
+    clearRandomQuestion,
     chipActive,
   };
 }

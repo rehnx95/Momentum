@@ -1,4 +1,5 @@
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Shuffle, X } from "lucide-react";
+import Tooltip from "../../../shared/components/Tooltip";
 import "./TrackerControls.css";
 
 const FILTER_OPTIONS = [
@@ -14,8 +15,13 @@ export default function TrackerControls({
   collapseAll,
   expandAll,
   hideSkipped,
+  randomQuestionActive = false,
+  randomQuestionAvailable = false,
+  showRandomQuestion = false,
+  clearRandomQuestion,
   setActiveFilter,
   setHideSkipped,
+  suggestRandomQuestion,
 }) {
   return (
     <div className="tracker-controls">
@@ -54,6 +60,38 @@ export default function TrackerControls({
         role="group"
         aria-label="Expand or collapse problem groups"
       >
+        {showRandomQuestion && (
+          <div className="relative inline-flex h-8 w-8 flex-shrink-0 items-center justify-center">
+            <Tooltip label="Pick random" portal>
+              <button
+                type="button"
+                onClick={suggestRandomQuestion}
+                disabled={!randomQuestionAvailable}
+                aria-label="Pick random"
+                aria-pressed={randomQuestionActive}
+                className={`grid h-8 w-8 place-items-center rounded-lg transition-colors hover:bg-rowHover hover:text-text disabled:cursor-not-allowed disabled:opacity-40 ${
+                  randomQuestionActive ? "bg-rowHover text-accent" : ""
+                }`}
+              >
+                <Shuffle size={16} aria-hidden="true" />
+              </button>
+            </Tooltip>
+            {randomQuestionActive && (
+              <span className="absolute -right-1 -top-1.5">
+                <Tooltip label="Clear pick random" portal>
+                  <button
+                    type="button"
+                    onClick={clearRandomQuestion}
+                    aria-label="Clear pick random"
+                    className="grid h-3.5 w-3.5 place-items-center rounded-full border border-[var(--border)] bg-rowHover text-muted transition-colors hover:text-text"
+                  >
+                    <X size={9} aria-hidden="true" />
+                  </button>
+                </Tooltip>
+              </span>
+            )}
+          </div>
+        )}
         <button type="button" onClick={expandAll} className="transition-colors hover:text-text">
           Expand all
         </button>
