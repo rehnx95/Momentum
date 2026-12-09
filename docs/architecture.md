@@ -117,6 +117,7 @@ All app screens require sign-in. `AuthenticatedApp` composes the feature hooks a
   - Writes are serialized through a queue.
   - Completion dates (`completed_on`, `updated_at`) are stored per solved problem.
 - **Tracker interaction.** A DSA problem title opens its TakeUForward practice page when available; resource links open separately, and the checkbox and skip control remain dedicated to progress. Difficulty labels and resource columns adapt to narrow screens.
+- **Random picker.** Built-in tracks can suggest one problem from the currently matching set, respecting search and status/skip filters. Repeated picks avoid the current problem when alternatives exist. Clearing the pick restores the previous expanded state instead of expanding every group.
 - **Rendering.** Problem, subsection, and step rows are memoized. Stable progress callbacks and memoized difficulty summaries avoid re-rendering unchanged tracker rows when one problem changes.
 - **Activity counts.** A database trigger maintains `activity_log` in the same transaction as progress changes. Streaks and heatmaps derive from solved progress.
 - **Backup.** Export writes `done` and `skipped` states per sheet. Import matches by namespaced ID, local ID plus title, or an unambiguous normalized title; unmatched and ambiguous records are ignored.

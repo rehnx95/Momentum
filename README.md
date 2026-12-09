@@ -26,6 +26,8 @@ plain-text problem sheet and keep progress for each track separately.
   page when available; the checkbox changes completion.
 - Find problems with search and status filters, hide skipped items, and expand
   or collapse roadmap sections.
+- Use the built-in random picker to show one matching problem at a time; pick
+  again for another, or clear the pick to restore the previous view.
 - See solved and skipped totals, plus Easy/Medium/Hard progress for the built-in
   DSA track. Import or export progress, reset a track, or restore DSA.
 
