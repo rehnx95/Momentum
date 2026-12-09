@@ -4,7 +4,7 @@ import AppHeader from "../../shared/components/AppHeader";
 import Tooltip from "../../shared/components/Tooltip";
 import TrackerControls from "./components/TrackerControls";
 import SheetSwitcher from "../sheets/components/SheetSwitcher";
-import { StepRow } from "../problem-tracker/components/ProblemTree";
+import { ProblemRow, StepRow } from "../problem-tracker/components/ProblemTree";
 import { getProblemDifficulty } from "../problem-tracker/utils/problemDifficulty";
 import { isBuiltInSheet } from "../sheets/utils/builtinSheet";
 
@@ -282,6 +282,7 @@ export default function TrackerDashboard({ context }) {
   const isBuiltIn = isBuiltInSheet(selectedSheet);
   const isCompactProgressCard = !isBuiltIn && Boolean(selectedSheet?.customId);
   const canResetSheetProgress = isBuiltIn || Boolean(selectedSheet?.customId);
+  const randomProblem = randomQuestionActive ? filteredSteps[0]?.subsections[0]?.problems[0] : null;
   const builtInDifficultyStats = useMemo(
     () => (isBuiltIn ? getBuiltinDifficultyStats(sheetProblems, progressState) : null),
     [isBuiltIn, progressState, sheetProblems],
@@ -393,7 +394,24 @@ export default function TrackerDashboard({ context }) {
               clearRandomQuestion={clearRandomQuestion}
             />
             <div>
-              {filteredSteps.length > 0 ? (
+              {randomQuestionActive ? (
+                randomProblem ? (
+                  <div className="surface-card mb-2 overflow-hidden rounded-xl border border-subtle bg-panel p-2">
+                    <ProblemRow
+                      prob={randomProblem}
+                      state={progressState(randomProblem.id)}
+                      onToggle={handleToggle}
+                      onSkip={handleSkip}
+                      showBuiltinMetadata={isBuiltIn}
+                      reserveLeetCodeColumn={selectedSheet?.builtinTemplateId === "dsa"}
+                    />
+                  </div>
+                ) : (
+                  <p className="py-10 text-center text-sm text-muted">
+                    No problems match your current filters.
+                  </p>
+                )
+              ) : filteredSteps.length > 0 ? (
                 filteredSteps.map((step) => (
                   <StepRow
                     key={step.id}

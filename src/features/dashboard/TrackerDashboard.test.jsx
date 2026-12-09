@@ -8,6 +8,11 @@ vi.mock("../../shared/components/AppHeader", () => ({ default: () => null }));
 vi.mock("./components/TrackerControls", () => ({ default: () => null }));
 vi.mock("../sheets/components/SheetSwitcher", () => ({ default: () => null }));
 vi.mock("../problem-tracker/components/ProblemTree", () => ({
+  ProblemRow: ({ prob, showBuiltinMetadata }) => (
+    <div data-testid="random-problem" data-show-builtin-metadata={showBuiltinMetadata}>
+      {prob.title}
+    </div>
+  ),
   StepRow: ({ showBuiltinMetadata }) => (
     <div data-testid="tracker-step" data-show-builtin-metadata={showBuiltinMetadata} />
   ),
@@ -156,6 +161,31 @@ describe("TrackerDashboard built-in progress gauge", () => {
     expect(screen.getByTestId("tracker-step").getAttribute("data-show-builtin-metadata")).toBe(
       expectedValue,
     );
+  });
+
+  it("shows only the selected problem while random mode is active", () => {
+    const context = createContext({ title: "DSA", builtinTemplateId: "dsa" });
+    context.randomQuestionActive = true;
+    context.filteredSteps = [
+      {
+        id: "topic-stack-queues",
+        title: "Stack and Queues",
+        subsections: [
+          {
+            id: "subsection-stack",
+            problems: [{ id: "largest-rectangle", title: "Largest Rectangle in Histogram" }],
+          },
+        ],
+      },
+    ];
+    render(<TrackerDashboard context={context} />);
+
+    expect(screen.getByTestId("random-problem").textContent).toBe("Largest Rectangle in Histogram");
+    expect(screen.getByTestId("random-problem").getAttribute("data-show-builtin-metadata")).toBe(
+      "true",
+    );
+    expect(screen.queryByTestId("tracker-step")).toBeNull();
+    expect(screen.queryByText("Stack and Queues")).toBeNull();
   });
 
   it("shows the two-status progress card for a custom sheet", () => {
