@@ -9,6 +9,10 @@ vi.mock("../../../shared/lib/supabase", () => ({
   },
 }));
 
+vi.mock("./testDataMode", () => ({
+  isTestDataToolsEnabled: true,
+}));
+
 import { supabase } from "../../../shared/lib/supabase";
 import seedSampleData from "./seedSampleData";
 
