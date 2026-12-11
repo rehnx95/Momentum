@@ -33,11 +33,6 @@ export default function NavigationPreferences({
           </label>
         ))}
       </div>
-      {saving && (
-        <p role="status" className="text-xs text-muted">
-          Saving navigation preferences…
-        </p>
-      )}
     </section>
   );
 }

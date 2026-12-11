@@ -46,9 +46,11 @@ function countLongestStreak(activity) {
 
 function NavigationAccountActions({ onSignIn, onSignUp }) {
   return (
-    <section className="surface-card mt-4 space-y-3 rounded-xl border border-border bg-panel p-4 md:p-5">
+    <section className="profile-sheet-progress surface-card rounded-2xl border border-subtle bg-panel p-6">
+      <header className="profile-progress-heading">
+        <h2 className="text-lg font-semibold text-text">Keep your progress</h2>
+      </header>
       <div>
-        <h2 className="text-base font-semibold text-text">Keep your progress</h2>
         <p className="mt-1 text-sm text-muted">
           Create an account or sign in to keep this progress synced across your devices.
         </p>

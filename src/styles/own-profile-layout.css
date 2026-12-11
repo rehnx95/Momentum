@@ -129,6 +129,10 @@
   display: grid;
 }
 
+.own-profile-layout .profile-navigation-preferences {
+  font-family: var(--font-sans);
+}
+
 .own-profile-layout .profile-navigation-row {
   display: flex;
   min-height: 2.5rem;
@@ -146,6 +150,51 @@
 
 .own-profile-layout .profile-navigation-row input {
   flex: none;
+}
+
+.own-profile-layout .profile-navigation-row input[type="checkbox"] {
+  display: grid;
+  width: 1.125rem;
+  height: 1.125rem;
+  place-content: center;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--on-accent);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.own-profile-layout .profile-navigation-row input[type="checkbox"]::before {
+  width: 0.32rem;
+  height: 0.58rem;
+  transform: rotate(45deg) scale(0);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  content: "";
+}
+
+.own-profile-layout .profile-navigation-row input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.own-profile-layout .profile-navigation-row input[type="checkbox"]:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+.own-profile-layout .profile-navigation-row input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.own-profile-layout .profile-navigation-row input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .own-profile-layout .profile-sheet-progress {

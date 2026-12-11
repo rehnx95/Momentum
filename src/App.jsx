@@ -33,6 +33,14 @@ try {
 
 function App() {
   const [authMode, setAuthMode] = useState("");
+  useEffect(() => {
+    if (!authMode) return undefined;
+
+    const handlePopState = () => setAuthMode("");
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [authMode]);
+
   const prepareAuthenticatedApp = useCallback(() => {
     loadAuthenticatedApp().catch((error) => {
       console.warn("Could not preload the authenticated app:", error);
