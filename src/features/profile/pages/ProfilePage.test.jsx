@@ -130,15 +130,19 @@ describe("ProfilePage navigation preferences", () => {
     const profileCard = screen.getByRole("heading", { name: "User" }).closest("section");
 
     // Check that navigation tabs are in the profile card
-    expect(screen.getByRole("button", { name: "Tracker" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Activity Log" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "People" })).toBeInTheDocument();
+    const trackerTab = screen.getByRole("button", { name: "Tracker" });
+    const activityLogTab = screen.getByRole("button", { name: "Activity Log" });
+    const peopleTab = screen.getByRole("button", { name: "People" });
+
+    expect(trackerTab).toBeTruthy();
+    expect(activityLogTab).toBeTruthy();
+    expect(peopleTab).toBeTruthy();
 
     // Check that tabs are within the profile card
-    expect(profileCard.contains(screen.getByRole("button", { name: "Tracker" }))).toBe(true);
+    expect(profileCard.contains(trackerTab)).toBe(true);
 
     // Test toggling a tab
-    fireEvent.click(screen.getByRole("button", { name: "Tracker" }));
+    fireEvent.click(trackerTab);
     expect(onNavigationVisibilityChange).toHaveBeenCalledWith("tracker", false);
   });
 });
