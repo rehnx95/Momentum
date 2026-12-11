@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Wifi, WifiOff } from "lucide-react";
 import Tooltip from "./Tooltip";
 
@@ -22,7 +21,6 @@ export default function OfflineSyncStatus({
   pendingCount,
   syncing,
   message,
-  onRetry,
 }) {
   const statusText = getStatusText({ online, pendingCount, syncing, message });
   const StatusIcon = online ? Wifi : WifiOff;

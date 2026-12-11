@@ -4,7 +4,6 @@ import { Calendar, Trophy, Target, Link2, Pencil, LayoutList, ClipboardList, Use
 import StatStrip from "../../../shared/components/StatStrip";
 import ActivityHeatmap from "../../activity/components/ActivityHeatmap";
 import ProfileSheetProgress from "../components/ProfileSheetProgress";
-import NavigationPreferences from "../components/NavigationPreferences";
 import RecentAcceptedProblems from "../components/RecentAcceptedProblems";
 import "../../../styles/profile.css";
 import "../../../styles/profile-layout.css";
@@ -25,11 +24,7 @@ export default function ProfilePage({ context }) {
     importSheetId,
     longestStreak,
     navigationPreferences,
-    navigationPreferencesError,
-    navigationPreferencesLoading,
-    navigationPreferencesSaving,
     onNavigationVisibilityChange,
-    showNavigationPreferences = true,
     guestAccountActions,
     navigateTo,
     openProfileSettings,
