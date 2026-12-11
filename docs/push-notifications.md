@@ -127,3 +127,5 @@ Momentum from the Home Screen and enable the toggle.
 The scheduler checks every minute during the first ten minutes after 11 PM.
 Atomic per-device claims prevent overlapping runs from sending duplicates;
 transient failures release the claim for another attempt during that window.
+Push requests use high urgency and expire after ten minutes to favor timely
+delivery; a device offline beyond that may miss the reminder.

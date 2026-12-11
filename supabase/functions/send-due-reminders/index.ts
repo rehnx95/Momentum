@@ -86,6 +86,7 @@ Deno.serve(async (request) => {
               keys: { p256dh: subscription.p256dh, auth: subscription.auth },
             },
             payload,
+            { TTL: 600, urgency: "high" },
           );
         } catch (sendError) {
           const statusCode =
