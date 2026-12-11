@@ -6,7 +6,10 @@ import { buildHeatmap } from "../../features/activity/utils/heatmap";
 import { getLocalDateKey } from "../utils/date";
 import AppLoadingFallback from "./AppLoadingFallback";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
 
 describe("AppLoadingFallback tracker", () => {
   it("uses the authentication skeleton while the session is loading", () => {
@@ -74,6 +77,37 @@ describe("AppLoadingFallback tracker", () => {
       expect(settings.querySelectorAll(".sk-field")).toHaveLength(2);
       expect(settings.querySelector(".sk-settings-help")).not.toBeNull();
       expect(settings.querySelector(".sk-submit")).not.toBeNull();
+    } finally {
+      window.history.replaceState({}, "", previousPath);
+    }
+  });
+
+  it("uses the guest Daily Log selection even if a signed-in account cache remains", () => {
+    const previousPath = window.location.pathname;
+    window.history.replaceState({}, "", "/daily-log");
+    localStorage.setItem("momentum:account-cache", JSON.stringify({ user: { id: "previous-user" } }));
+    localStorage.setItem("momentum:daily-log-view:previous-user", "daily");
+    localStorage.setItem("momentum:daily-log-view:guest", "trends");
+
+    try {
+      const { container } = render(<AppLoadingFallback guest />);
+      expect(container.querySelector(".sk-switch").getAttribute("data-view")).toBe("trends");
+      expect(container.querySelector(".sk-trends")).not.toBeNull();
+    } finally {
+      window.history.replaceState({}, "", previousPath);
+    }
+  });
+
+  it("matches the guest profile card stack", () => {
+    const previousPath = window.location.pathname;
+    window.history.replaceState({}, "", "/profile");
+
+    try {
+      const { container } = render(<AppLoadingFallback guest />);
+      expect(container.querySelectorAll(".sk-profile-left > .sk-card")).toHaveLength(3);
+      expect(container.querySelectorAll(".sk-profile-left .sk-sheet-actions > .sk-bar")).toHaveLength(
+        2,
+      );
     } finally {
       window.history.replaceState({}, "", previousPath);
     }

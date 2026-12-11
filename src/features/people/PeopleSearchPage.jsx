@@ -9,6 +9,8 @@ export default function PeopleSearchPage({
   error,
   onSelectProfile,
   context,
+  requiresAccount = false,
+  onRequestAccount,
 }) {
   const { headerProps } = context;
   return (
@@ -29,12 +31,20 @@ export default function PeopleSearchPage({
             <input
               id="people-search"
               aria-label="Search by username"
-              autoFocus
               value={query}
               autoComplete="off"
+              readOnly={requiresAccount}
+              autoFocus={!requiresAccount}
+              onClick={() => {
+                if (requiresAccount) onRequestAccount?.("search public profiles");
+              }}
               onChange={(event) => onQueryChange(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Escape") onQueryChange("");
+                if (requiresAccount && ["Enter", " "].includes(event.key)) {
+                  event.preventDefault();
+                  onRequestAccount?.("search public profiles");
+                }
                 if (event.key === "Enter" && results[0]) onSelectProfile(results[0].username);
               }}
               placeholder="Search by username"
@@ -86,7 +96,11 @@ export default function PeopleSearchPage({
               </div>
             )}
           </div>
-          <p className="mt-2 text-xs text-muted">3 characters minimum.</p>
+          <p className="mt-2 text-xs text-muted">
+            {requiresAccount
+              ? "Sign in or create an account to search public profiles."
+              : "3 characters minimum."}
+          </p>
           {query.trim().length < 3 && (
             <div className="empty-state">
               <Users size={22} />

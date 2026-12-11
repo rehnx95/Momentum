@@ -12,6 +12,7 @@ import { isBuiltInSheet } from "../sheets/utils/builtinSheet";
 import useProblemTree from "../problem-tracker/hooks/useProblemTree";
 import { isTestDataToolsEnabled } from "../testing/lib/testDataMode";
 import AuthenticatedScreens from "./AuthenticatedScreens";
+import useNavigationPreferences from "./hooks/useNavigationPreferences";
 import useAuthenticatedNavigation from "./hooks/useAuthenticatedNavigation";
 
 const SampleDataTools = lazy(() => import("../testing/components/SampleDataTools"));
@@ -76,6 +77,20 @@ export default function AuthenticatedApp({
     reset,
   } = useProgress(user);
   const {
+    preferences: navigationPreferences,
+    loading: navigationPreferencesLoading,
+    saving: navigationPreferencesSaving,
+    error: navigationPreferencesError,
+    setVisibility: setNavigationVisibility,
+  } = useNavigationPreferences(user?.id);
+  const homePath = navigationPreferences.tracker
+    ? "/"
+    : navigationPreferences.dailyLog
+      ? "/daily-log"
+      : navigationPreferences.people
+        ? "/people"
+        : "/profile";
+  const {
     dailyLogPage,
     navigateTo,
     peopleSearchPage,
@@ -85,7 +100,7 @@ export default function AuthenticatedApp({
     selectedPublicUsername,
     showProfile,
     showSettings,
-  } = useAuthenticatedNavigation();
+  } = useAuthenticatedNavigation(homePath);
   const {
     search,
     setSearch,
@@ -196,9 +211,12 @@ export default function AuthenticatedApp({
   ) : null;
   const headerProps = {
     onNavigate: navigateTo,
+    onNavigateHome: () => navigateTo(homePath),
     theme,
     setTheme,
     onSignOut,
+    isAuthenticated: true,
+    navigationPreferences,
     testDataTools,
     offlineSync,
   };
@@ -266,6 +284,11 @@ export default function AuthenticatedApp({
     peopleSearchPage,
     peopleSearchQuery,
     peopleSearchResults,
+    navigationPreferences,
+    navigationPreferencesError,
+    navigationPreferencesLoading,
+    navigationPreferencesSaving,
+    onNavigationVisibilityChange: setNavigationVisibility,
     profile,
     profileProblemsSolved,
     profileProblemsTotal,

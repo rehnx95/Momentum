@@ -202,6 +202,32 @@ describe("useAuthentication", () => {
     }
   });
 
+  it("preserves guest data when refreshing without a signed-in session", async () => {
+    const guestEntries = {
+      "momentum:guest:progress": JSON.stringify({ "dsa::two-sum": "done" }),
+      "momentum:guest:selected-sheet": "dsa",
+      "momentum:guest:daily-logs": JSON.stringify({ "2026-12-11": { date: "2026-12-11" } }),
+      "momentum:guest:learning-search": "two sum",
+      "momentum:daily-log-view:guest": "trends",
+      "momentum:running-timer:guest": JSON.stringify({ activityId: "reading" }),
+    };
+    Object.entries(guestEntries).forEach(([key, value]) => localStorage.setItem(key, value));
+    localStorage.setItem("momentum:user-data:user-1:progress", "{}");
+    authMocks.getSession.mockResolvedValue({
+      data: { session: null },
+      error: null,
+    });
+
+    const { result } = renderHook(() => useAuthentication());
+
+    await waitFor(() => expect(result.current.appState).toBe(AppState.UNAUTHENTICATED));
+
+    Object.entries(guestEntries).forEach(([key, value]) => {
+      expect(localStorage.getItem(key)).toBe(value);
+    });
+    expect(localStorage.getItem("momentum:user-data:user-1:progress")).toBeNull();
+  });
+
   it("reloads the profile when signing back into the same account", async () => {
     const user = { id: cachedProfile.id, email: "test@example.com" };
     localStorage.setItem(

@@ -13,8 +13,10 @@ export default function UnauthenticatedView({
   isSigningIn,
   authAction,
   error,
+  initialMode = "sign-in",
+  onBackToGuest,
 }) {
-  const [mode, setMode] = useState("sign-in");
+  const [mode, setMode] = useState(initialMode);
   const [identifier, setIdentifier] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -53,6 +55,11 @@ export default function UnauthenticatedView({
       <div className="auth-layout auth-layout-simple">
         <section className="auth-panel-wrap">
           <div className="auth-panel">
+            {onBackToGuest && (
+              <button type="button" className="auth-back-to-guest" onClick={onBackToGuest}>
+                Back to demo
+              </button>
+            )}
             <div className="auth-simple-brand">
               <div className="brand-mark">
                 <Activity size={16} strokeWidth={2.25} className="text-onAccent" />

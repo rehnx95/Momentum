@@ -11,6 +11,10 @@ function safeLocalStorageGet(key, fallback = "") {
   }
 }
 
+function getStorageKey(prefix, name) {
+  return `${prefix}-${name}`;
+}
+
 export default function useProblemTree({
   data,
   progress,
@@ -18,11 +22,14 @@ export default function useProblemTree({
   update,
   enabled = true,
   randomQuestionScope = null,
+  storagePrefix = "momentum:learning",
 }) {
-  const [search, setSearch] = useState(() => safeLocalStorageGet("momentum:learning-search", ""));
+  const [search, setSearch] = useState(() =>
+    safeLocalStorageGet(getStorageKey(storagePrefix, "search"), ""),
+  );
   const [expandedSteps, setExpandedSteps] = useState(() => {
     try {
-      const stored = localStorage.getItem("momentum:learning-expanded-steps");
+      const stored = localStorage.getItem(getStorageKey(storagePrefix, "expanded-steps"));
       return stored ? new Set(JSON.parse(stored)) : new Set();
     } catch {
       return new Set();
@@ -30,7 +37,7 @@ export default function useProblemTree({
   });
   const [expandedSubs, setExpandedSubs] = useState(() => {
     try {
-      const stored = localStorage.getItem("momentum:learning-expanded-subs");
+      const stored = localStorage.getItem(getStorageKey(storagePrefix, "expanded-subs"));
       return stored ? new Set(JSON.parse(stored)) : new Set();
     } catch {
       return new Set();
@@ -38,52 +45,58 @@ export default function useProblemTree({
   });
   const [hideSkipped, setHideSkipped] = useState(() => {
     try {
-      return localStorage.getItem("momentum:learning-hide-skipped") === "true";
+      return localStorage.getItem(getStorageKey(storagePrefix, "hide-skipped")) === "true";
     } catch {
       return false;
     }
   });
   const [activeFilter, setActiveFilter] = useState(() =>
-    safeLocalStorageGet("momentum:learning-filter", "all"),
+    safeLocalStorageGet(getStorageKey(storagePrefix, "filter"), "all"),
   );
   const [randomQuestion, setRandomQuestion] = useState(null);
   const randomQuestionExpansionRef = useRef(null);
 
   useEffect(() => {
     try {
-      localStorage.setItem("momentum:learning-expanded-steps", JSON.stringify([...expandedSteps]));
+      localStorage.setItem(
+        getStorageKey(storagePrefix, "expanded-steps"),
+        JSON.stringify([...expandedSteps]),
+      );
     } catch {
       // ignore quota errors
     }
-  }, [expandedSteps]);
+  }, [expandedSteps, storagePrefix]);
   useEffect(() => {
     try {
-      localStorage.setItem("momentum:learning-expanded-subs", JSON.stringify([...expandedSubs]));
+      localStorage.setItem(
+        getStorageKey(storagePrefix, "expanded-subs"),
+        JSON.stringify([...expandedSubs]),
+      );
     } catch {
       // ignore quota errors
     }
-  }, [expandedSubs]);
+  }, [expandedSubs, storagePrefix]);
   useEffect(() => {
     try {
-      localStorage.setItem("momentum:learning-hide-skipped", String(hideSkipped));
+      localStorage.setItem(getStorageKey(storagePrefix, "hide-skipped"), String(hideSkipped));
     } catch {
       // ignore quota errors
     }
-  }, [hideSkipped]);
+  }, [hideSkipped, storagePrefix]);
   useEffect(() => {
     try {
-      localStorage.setItem("momentum:learning-filter", activeFilter);
+      localStorage.setItem(getStorageKey(storagePrefix, "filter"), activeFilter);
     } catch {
       // ignore quota errors
     }
-  }, [activeFilter]);
+  }, [activeFilter, storagePrefix]);
   useEffect(() => {
     try {
-      localStorage.setItem("momentum:learning-search", search);
+      localStorage.setItem(getStorageKey(storagePrefix, "search"), search);
     } catch {
       // ignore quota errors
     }
-  }, [search]);
+  }, [search, storagePrefix]);
 
   const sheetProblems = useMemo(
     () =>

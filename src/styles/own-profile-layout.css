@@ -120,9 +120,32 @@
 
 .own-profile-layout .profile-top {
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  gap: var(--space-3);
   margin: 0;
   align-items: stretch;
+}
+
+.own-profile-layout .profile-navigation-list {
+  display: grid;
+}
+
+.own-profile-layout .profile-navigation-row {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+}
+
+.own-profile-layout .profile-navigation-row:last-child {
+  border-bottom: 0;
+}
+
+.own-profile-layout .profile-navigation-row input {
+  flex: none;
 }
 
 .own-profile-layout .profile-sheet-progress {
@@ -209,6 +232,7 @@
 
 :root:not([data-theme="light"]) .own-profile-layout .profile-hero,
 :root:not([data-theme="light"]) .own-profile-layout .profile-sheet-progress,
+:root:not([data-theme="light"]) .own-profile-layout .profile-navigation-preferences,
 :root:not([data-theme="light"]) .own-profile-layout .recent-ac-card {
   background: #000000 !important;
 }

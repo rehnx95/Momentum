@@ -1,4 +1,4 @@
-import { ClipboardList, LayoutList, LogOut, Moon, Sun, User, Users } from "lucide-react";
+import { ClipboardList, LayoutList, LogOut, Moon, Sun, User, UserPlus, Users } from "lucide-react";
 import MomentumBrand from "./MomentumBrand";
 import OfflineSyncStatus from "./OfflineSyncStatus";
 import FeedbackButton from "./FeedbackButton";
@@ -6,7 +6,7 @@ import Tooltip from "./Tooltip";
 import { preloadForPath } from "../lib/preload";
 
 const NAV = [
-  { id: "tracker", label: "Tracker", path: "/", icon: LayoutList },
+  { id: "tracker", label: "Tracker", path: "/tracker", icon: LayoutList },
   { id: "daily-log", label: "Activity Log", path: "/daily-log", icon: ClipboardList },
   { id: "people", label: "People", path: "/people", icon: Users },
   { id: "profile", label: "Profile", path: "/profile", icon: User },
@@ -15,18 +15,30 @@ const NAV = [
 export default function AppHeader({
   active,
   onNavigate,
+  onNavigateHome,
   theme,
   setTheme,
   onSignOut,
+  onSignIn,
+  isAuthenticated = true,
+  navigationPreferences,
   testDataTools,
   offlineSync,
 }) {
+  const visibleNavigation = NAV.filter(
+    ({ id }) =>
+      id === "profile" ||
+      (id === "tracker" && (navigationPreferences?.tracker ?? true)) ||
+      (id === "daily-log" && (navigationPreferences?.dailyLog ?? true)) ||
+      (id === "people" && (navigationPreferences?.people ?? true)),
+  );
+
   return (
     <header className="app-header">
       <div className="app-header-inner">
-        <MomentumBrand onNavigate={() => onNavigate("/")} />
+        <MomentumBrand onNavigate={() => (onNavigateHome || onNavigate)("/")} />
         <nav className="app-nav" aria-label="Main navigation">
-          {NAV.map(({ id, label, path, icon: Icon }) => (
+          {visibleNavigation.map(({ id, label, path, icon: Icon }) => (
             <button
               key={id}
               type="button"
@@ -61,17 +73,29 @@ export default function AppHeader({
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Tooltip label="Sign out">
-            <button
-              type="button"
-              className="icon-btn signout-btn"
-              aria-label="Sign out"
-              onClick={onSignOut}
-            >
-              <LogOut size={18} />
-             
-            </button>
-          </Tooltip>
+          {isAuthenticated ? (
+            <Tooltip label="Sign out">
+              <button
+                type="button"
+                className="icon-btn signout-btn"
+                aria-label="Sign out"
+                onClick={onSignOut}
+              >
+                <LogOut size={18} />
+              </button>
+            </Tooltip>
+          ) : (
+            <Tooltip label="Sign in or sign up">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Sign in or sign up"
+                onClick={onSignIn}
+              >
+                <UserPlus size={18} />
+              </button>
+            </Tooltip>
+          )}
         </div>
       </div>
     </header>

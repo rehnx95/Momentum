@@ -41,6 +41,17 @@
   letter-spacing: -0.02em;
 }
 
+.auth-back-to-guest {
+  margin-bottom: var(--space-4);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  transition: color 140ms ease;
+}
+
+.auth-back-to-guest:hover {
+  color: var(--text);
+}
+
 .auth-simple-brand .brand-mark {
   width: 1.75rem;
   height: 1.75rem;

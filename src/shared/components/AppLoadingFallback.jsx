@@ -26,10 +26,16 @@ const ACTIVE_NAV = {
   settings: "profile",
 };
 
-function getDailyView() {
+function getDailyView(guest) {
   try {
     const userId = JSON.parse(localStorage.getItem("momentum:account-cache"))?.user?.id;
-    const view = userId && localStorage.getItem(`momentum:daily-log-view:${userId}`);
+    const view = localStorage.getItem(
+      guest
+        ? "momentum:daily-log-view:guest"
+        : userId
+          ? `momentum:daily-log-view:${userId}`
+          : "momentum:daily-log-view:guest",
+    );
     return view === "full" || view === "trends" ? view : "daily";
   } catch {
     return "daily";
@@ -410,8 +416,8 @@ function TrendsSkeleton() {
   );
 }
 
-function DailyLogSkeleton() {
-  const view = getDailyView();
+function DailyLogSkeleton({ guest }) {
+  const view = getDailyView(guest);
   return (
     <>
       <DailyToolbar view={view} />
@@ -422,7 +428,7 @@ function DailyLogSkeleton() {
 
 /* ---------- Profile (own and public) ---------- */
 
-function ProfileSkeleton({ isPublic }) {
+function ProfileSkeleton({ isPublic, guest }) {
   const heat = buildHeatmap({ todayKey: getLocalDateKey() });
 
   return (
@@ -449,10 +455,36 @@ function ProfileSkeleton({ isPublic }) {
           </div>
         </section>
 
+        {!isPublic && !guest && (
+          <section className="sk-card sk-sheets">
+            <div className="sk-row-between sk-sheets-head">
+              <Bar className="sk-h-sm" />
+            </div>
+            {times(3, (i) => (
+              <div className="sk-sheet-row" key={i}>
+                <Bar className="sk-sheet-name" />
+              </div>
+            ))}
+          </section>
+        )}
+
+        {guest && (
+          <section className="sk-card sk-sheets">
+            <div className="sk-row-between sk-sheets-head">
+              <Bar className="sk-h-md" />
+            </div>
+            <Bar className="sk-text-sm" />
+            <div className="sk-sheet-actions">
+              <Bar />
+              <Bar />
+            </div>
+          </section>
+        )}
+
         <section className="sk-card sk-sheets">
           <div className="sk-row-between sk-sheets-head">
             <Bar className="sk-h-md" />
-            {!isPublic && (
+            {!isPublic && !guest && (
               <div className="sk-sheet-actions">
                 {times(4, (i) => (
                   <Bar key={i} />
@@ -585,7 +617,12 @@ function PeopleSkeleton() {
 
 /* ---------- Entry ---------- */
 
-export default function AppLoadingFallback({ fullScreen = true, auth = false, setup = false }) {
+export default function AppLoadingFallback({
+  fullScreen = true,
+  auth = false,
+  setup = false,
+  guest = false,
+}) {
   if (auth) return <AuthSkeleton />;
   if (setup) return <SetupSkeleton />;
 
@@ -603,9 +640,9 @@ export default function AppLoadingFallback({ fullScreen = true, auth = false, se
       {fullScreen && <HeaderSkeleton active={active} />}
       <Content className="sk-page" aria-hidden="true">
         {variant === "daily-log" ? (
-          <DailyLogSkeleton />
+          <DailyLogSkeleton guest={guest} />
         ) : variant === "profile" ? (
-          <ProfileSkeleton />
+          <ProfileSkeleton guest={guest} />
         ) : variant === "public" ? (
           <ProfileSkeleton isPublic />
         ) : variant === "settings" ? (

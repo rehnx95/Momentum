@@ -1,17 +1,18 @@
 # Momentum architecture
 
-Momentum is a browser-based React single-page application for learning tracks, daily time tracking, and progress insights. Supabase provides identity and PostgreSQL. Vercel serves the static build and runs two small serverless functions. The React source and the timestamped SQL migrations are the implementation references; this guide explains how they fit together.
+Momentum is a browser-based React single-page application for learning tracks, daily time tracking, and progress insights. The same product shell serves guests and signed-in users: guests explore built-in tracks and record browser-local activity, while accounts add cloud sync, track management, and community features. Supabase provides identity and PostgreSQL. Vercel serves the static build and runs two small serverless functions. The React source and the timestamped SQL migrations are the implementation references; this guide explains how they fit together.
 
 ## 1. System overview
 
 ```mermaid
 flowchart LR
-  user[Signed-in user] --> app["React 18 SPA (Vite build)"]
+  visitor[Visitor] --> app["React 18 SPA (Vite build)"]
+  app -->|Browser-local state| local["localStorage"]
   app -->|OAuth, password, session| auth[Supabase Auth]
-  app -->|RLS-scoped queries and RPCs| data[Supabase Data API]
+  app -->|Authenticated queries and RPCs| data[Supabase Data API]
   data --> db["PostgreSQL: RLS, triggers, SQL functions"]
-  app -->|Bearer token| api["Vercel functions: /api/search, /api/auth/*"]
-  api -->|User token or service role, server-side only| data
+  app -->|Bearer token| api["Vercel functions: username search and sign-in"]
+  api -->|User token or server-side service role| data
   app <--> sw["Service worker + IndexedDB outbox"]
 ```
 
@@ -23,7 +24,7 @@ flowchart LR
 | PostgreSQL | Owned records, RLS, triggers, curated cross-user SQL functions |
 | Vercel static hosting | Built assets, SPA rewrites, cache headers |
 | Vercel functions | User search and username sign-in |
-| Browser storage | Theme, view preferences, account-scoped caches, offline mutation outbox |
+| Browser storage | Local preferences, caches, local-only state, offline mutation outbox |
 | Service worker | App-shell precache, offline navigation, push and sync hooks |
 
 The browser never connects to PostgreSQL directly and only holds the Supabase URL and publishable key. The service-role key exists only in Vercel's server environment and is used by username sign-in.
@@ -52,7 +53,7 @@ src/
     activity/        Heatmap, sleep/activity chart, summaries
     auth/            Sign-in, onboarding, session lifecycle
     daily-log/       Day editor, Full Log, Trends, timers, persistence
-    dashboard/       Signed-in composition, navigation, tracker screen
+    dashboard/       Guest and signed-in composition, navigation, tracker screen
     people/          Username search and public profiles
     problem-tracker/ Problem tree, filters, progress persistence
     profile/         Owner profile, metrics, backup, settings
@@ -70,7 +71,9 @@ Feature behavior lives in `src/features/<feature>/`. Code moves to `src/shared/`
 
 ### 4.1 Startup and authentication
 
-`main.jsx` mounts the app under `React.StrictMode` and an error boundary, loads shared shell styles, registers the production service worker, and starts route-based preloading. Feature styles are imported by their screen modules and load with the corresponding lazy chunks. `App.jsx` lazy-loads sign-in, onboarding, and the authenticated experience.
+`main.jsx` mounts the app under `React.StrictMode` and an error boundary, loads shared shell styles, registers the production service worker, and starts route-based preloading. Feature styles are imported by their screen modules and load with the corresponding lazy chunks. `App.jsx` lazy-loads the unauthenticated product, sign-in, onboarding, and
+authenticated composition. An unauthenticated visitor starts directly in the
+product; the sign-in flow is entered when an account-only action is selected.
 
 `useAuthentication` owns session restore, Google sign-in, email/password sign-in, username sign-in, sign-up, profile lookup, and sign-out:
 
@@ -82,7 +85,7 @@ LOADING -> UNAUTHENTICATED
 
 - A cached account (`momentum:account-cache`) lets the shell render while Supabase validates the session and refreshes the profile.
 - Transient session or profile failures keep the signed-in state and offer retry.
-- A confirmed missing session or explicit sign-out clears Momentum-owned caches and the account cache.
+- A confirmed missing session or explicit sign-out clears account-scoped Momentum caches and the account cache while preserving explicitly guest-scoped browser data.
 - Account switches clear caches too. The offline outbox and built-in sync markers are kept, because outbox entries are user-scoped and must still sync.
 - Email sign-up uses Supabase Auth directly and follows the project's email-confirmation setting. Username sign-in (`/api/auth/username-login`) resolves username to email server-side and returns a session only after password authentication succeeds.
 - The shared feedback control is placed in the desktop shell and mobile header. It opens Gmail's web composer with the recipient and subject prefilled; feedback is not sent through an app API.
@@ -102,7 +105,30 @@ The app uses the History API and a `popstate` listener instead of a router libra
 | `/api/search?q=` | Username search function |
 | `/api/auth/username-login` | Username sign-in |
 
-All app screens require sign-in. `AuthenticatedApp` composes the feature hooks and passes one context object to `AuthenticatedScreens`, which selects the screen. Heavy hooks take an `enabled` flag so inactive screens do no work.
+The Tracker, Daily Log, and Profile are available in both unauthenticated and
+authenticated experiences. `GuestApp` and `AuthenticatedApp` compose the
+shared feature screens with different data adapters. People search and
+account-management actions require sign-in and show an account prompt when
+selected by an unauthenticated visitor.
+
+### 4.3 Data ownership and persistence
+
+The UI is shared; persistence is selected by the active app composition. This
+keeps feature interactions consistent without treating browser-local state as
+account data.
+
+| Data | Guest adapter | Account adapter | Authority |
+| --- | --- | --- | --- |
+| Built-in problem progress | `momentum:guest:progress` and `momentum:guest:completed-on` in `localStorage` | `useProgress`, local cache and offline outbox | PostgreSQL after sync |
+| Selected built-in sheet | `momentum:guest:selected-sheet` | User sheet library selection | Browser |
+| Daily activity and timer | Guest Daily Log, timer, color, and view keys in `localStorage` | `useDailyLog`, per-day cache, offline outbox | `daily_logs` and activity-color records |
+| Display and tracker controls | Theme and guest-prefixed tracker state | Theme and view caches; navigation visibility in `user_settings` | Browser and PostgreSQL |
+
+Guest edits are written locally and hydrated during the next app mount. Auth
+session cleanup removes account-scoped `momentum:` keys, but preserves guest
+keys so refreshing while signed out cannot erase local work. Browser storage
+is origin-specific and user-clearable; local-only records do not sync across
+devices or migrate into an account automatically.
 
 ## 5. Features and data flows
 
@@ -143,6 +169,9 @@ Edit -> validate intervals -> update state and per-day cache
 ### 5.3 Profiles and people
 
 - The owner profile combines identity, per-sheet completion, streaks, recent accepted problems, a yearly heatmap, and backup controls (`useProfileMetrics`, `useProgressBackup`).
+- Navigation visibility is stored per user in `user_settings` and loaded by
+  `useNavigationPreferences`; the migration adds `show_tracker`,
+  `show_daily_log`, and `show_people` with enabled defaults.
 - Search calls `GET /api/search?q=<prefix>`. The function checks the prefix (3 to 48 letters, digits, hyphens), requires a bearer token, validates it, calls `search_public_profiles` in that user's context, and returns at most five `{ username, name }` results with `private, no-store` caching.
 - Public profiles are visible to signed-in users only. They use purpose-built RPCs (`get_public_profile`, `get_public_activity`) rather than broad table reads. They expose names, usernames, solved and skipped counts, sheet summaries, recent accepted items, streaks, and activity aggregates. Email addresses, raw uploaded sheet JSON, and detailed Daily Log records are not exposed.
 - The client caches public profiles for 60 seconds (20 entries) and refreshes the heatmap every 15 seconds while visible.
@@ -172,7 +201,7 @@ Migrations in `supabase/migrations/` are authoritative for exact SQL.
 | `activity_log` | Per-date solved counts, trigger-maintained |
 | `daily_logs` | Per-date sleep, wake, activity slots, `updated_at` |
 | `activity_color_assignments` | Per-user activity-name to color |
-| `user_settings` | Legacy; UI preferences are browser-local |
+| `user_settings` | Per-user navigation visibility (`show_tracker`, `show_daily_log`, `show_people`); older settings fields remain legacy |
 
 Key functions: `is_username_available`, `search_public_profiles`, `get_public_profile`, `get_public_activity`, `ensure_builtin_sheet_copies`, `restore_builtin_dsa_sheet`, `delete_user_sheet`, `sync_builtin_sheet_data`, `get_or_assign_activity_color`, `set_activity_color`.
 

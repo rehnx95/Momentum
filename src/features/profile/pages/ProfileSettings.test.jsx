@@ -31,5 +31,6 @@ describe("ProfileSettings", () => {
     );
     expect(screen.queryByLabelText("Location")).toBeNull();
     expect(screen.queryByLabelText("Website / URL")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Navigation preferences" })).toBeNull();
   });
 });

@@ -4,6 +4,7 @@ import { Calendar, Trophy, Target, Link2, Pencil } from "lucide-react";
 import StatStrip from "../../../shared/components/StatStrip";
 import ActivityHeatmap from "../../activity/components/ActivityHeatmap";
 import ProfileSheetProgress from "../components/ProfileSheetProgress";
+import NavigationPreferences from "../components/NavigationPreferences";
 import RecentAcceptedProblems from "../components/RecentAcceptedProblems";
 import "../../../styles/profile.css";
 import "../../../styles/profile-layout.css";
@@ -23,6 +24,13 @@ export default function ProfilePage({ context }) {
     importProgress,
     importSheetId,
     longestStreak,
+    navigationPreferences,
+    navigationPreferencesError,
+    navigationPreferencesLoading,
+    navigationPreferencesSaving,
+    onNavigationVisibilityChange,
+    showNavigationPreferences = true,
+    guestAccountActions,
     navigateTo,
     openProfileSettings,
     ownHeatmapYear,
@@ -71,7 +79,7 @@ export default function ProfilePage({ context }) {
                 <div className="profile-user-details">
                   <div className="profile-identity">
                     <h1 className="text-xl font-semibold text-text">{userName}</h1>
-                    <p className="mt-1 text-sm text-muted">@{userUsername}</p>
+                    {userUsername && <p className="mt-1 text-sm text-muted">@{userUsername}</p>}
                     {user.email && (
                       <p className="mt-1 break-all text-sm text-muted">{user.email}</p>
                     )}
@@ -136,6 +144,16 @@ export default function ProfilePage({ context }) {
             </aside>
 
             <div className="profile-top">
+              {guestAccountActions}
+              {showNavigationPreferences && (
+                <NavigationPreferences
+                  preferences={navigationPreferences}
+                  loading={navigationPreferencesLoading}
+                  saving={navigationPreferencesSaving}
+                  error={navigationPreferencesError}
+                  onVisibilityChange={onNavigationVisibilityChange}
+                />
+              )}
               {!customSheetsLoading && (
                 <ProfileSheetProgress
                   sheets={profileSheetStats}

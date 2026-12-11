@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preconnectBackend } from "../../shared/lib/preload";
+import { clearAuthReturnPath, saveAuthReturnPath } from "./authReturnPath";
 
 export const AppState = {
   LOADING: "LOADING",
@@ -58,7 +59,17 @@ function clearAppScopedStorage() {
       // These records must survive account cleanup so queued edits can sync after sign-in.
       const isDurableOfflineQueue = key === "momentum:offline-mutations";
       const isBuiltInSyncMarker = key?.startsWith("momentum:builtins:");
-      if (key && key.startsWith("momentum:") && !isBuiltInSyncMarker && !isDurableOfflineQueue) {
+      const isGuestData =
+        key?.startsWith("momentum:guest:") ||
+        key?.includes(":guest:") ||
+        key?.endsWith(":guest");
+      if (
+        key &&
+        key.startsWith("momentum:") &&
+        !isBuiltInSyncMarker &&
+        !isDurableOfflineQueue &&
+        !isGuestData
+      ) {
         keysToRemove.push(key);
       }
     }
@@ -185,10 +196,7 @@ export default function useAuthentication() {
             const hasCachedProfileForSession =
               cachedAccount?.user.id === session.user.id &&
               cachedAccount.profile.id === session.user.id;
-            if (
-              loadedProfileUserId.current !== session.user.id &&
-              !hasCachedProfileForSession
-            ) {
+            if (loadedProfileUserId.current !== session.user.id && !hasCachedProfileForSession) {
               setAppState(AppState.LOADING);
             }
             setUser(session.user);
@@ -241,11 +249,7 @@ export default function useAuthentication() {
   }, [authRetryCount, cachedAccount, userId]);
 
   useEffect(() => {
-    if (
-      !userId ||
-      !hasSupabaseConfiguration() ||
-      loadedProfileUserId.current === userId
-    ) {
+    if (!userId || !hasSupabaseConfiguration() || loadedProfileUserId.current === userId) {
       return undefined;
     }
     if (!isOnline) {
@@ -312,6 +316,7 @@ export default function useAuthentication() {
     setIsSigningIn(true);
     setAuthAction("google");
     setAuthError("");
+    saveAuthReturnPath();
     try {
       preconnectBackend();
       const { supabase } = await loadSupabaseModule();
@@ -325,6 +330,7 @@ export default function useAuthentication() {
       });
       if (error) throw error;
     } catch (error) {
+      clearAuthReturnPath();
       console.error("Google sign-in failed:", error);
       setAuthError(
         "Google sign-in could not be started. Check the Google provider settings in Supabase and try again.",
@@ -440,6 +446,7 @@ export default function useAuthentication() {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       loadedProfileUserId.current = null;
+      clearAuthReturnPath();
       resetToTrackerRoute();
       clearAppScopedStorage();
       localStorage.removeItem(ACCOUNT_CACHE_KEY);

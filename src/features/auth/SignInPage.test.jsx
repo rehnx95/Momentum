@@ -130,6 +130,25 @@ describe("UnauthenticatedView", () => {
     expect(onClearError).toHaveBeenCalledOnce();
   });
 
+  it("opens on the requested sign-up mode and can return to the demo", () => {
+    const onBackToGuest = vi.fn();
+    render(
+      <UnauthenticatedView
+        onSignIn={vi.fn()}
+        onPasswordSignIn={vi.fn()}
+        onSignUp={vi.fn()}
+        onClearError={vi.fn()}
+        isSigningIn={false}
+        initialMode="sign-up"
+        onBackToGuest={onBackToGuest}
+      />,
+    );
+
+    expect(screen.getByLabelText("Email")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Back to demo" }));
+    expect(onBackToGuest).toHaveBeenCalledOnce();
+  });
+
   it("places email and password sign-in before Google sign-in", () => {
     const { container } = render(
       <UnauthenticatedView

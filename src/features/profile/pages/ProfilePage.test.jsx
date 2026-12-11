@@ -99,3 +99,48 @@ describe("ProfilePage built-in restore", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
+
+describe("ProfilePage navigation preferences", () => {
+  it("places visibility controls between the profile card and sheet progress", () => {
+    const onNavigationVisibilityChange = vi.fn();
+    const context = {
+      activityLog: {},
+      availableSheets: [],
+      dailyStreak: 0,
+      headerProps: {},
+      longestStreak: 0,
+      navigationPreferences: { tracker: true, dailyLog: true, people: false },
+      onNavigationVisibilityChange,
+      profileProblemsSolved: 0,
+      profileProblemsTotal: 0,
+      profileSheetStats: [],
+      recentAccepted: [],
+      todayDateKey: "2026-01-01",
+      user: {},
+      userName: "User",
+      userUsername: "",
+      yearlyActiveDays: 0,
+      openProfileSettings: vi.fn(),
+      navigateTo: vi.fn(),
+      publicProfileReturnPath: { current: null },
+    };
+
+    render(<ProfilePageWithState context={context} />);
+
+    const profileCard = screen.getByRole("heading", { name: "User" }).closest("section");
+    const preferences = screen.getByRole("heading", { name: "Navigation preferences" }).closest("section");
+    const progressButton = screen.getByRole("button", { name: "Restore built-in sheet" });
+
+    expect(
+      profileCard.compareDocumentPosition(preferences) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      preferences.compareDocumentPosition(progressButton) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(preferences.classList.contains("profile-sheet-progress")).toBe(true);
+    expect(preferences.querySelector("p")).toBeNull();
+    expect(screen.getByRole("checkbox", { name: "Show People in navigation" }).checked).toBe(false);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show Tracker in navigation" }));
+    expect(onNavigationVisibilityChange).toHaveBeenCalledWith("tracker", false);
+  });
+});

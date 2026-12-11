@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import useAuthentication, { AppState } from "./features/auth/useAuthentication";
 import AppLoadingFallback from "./shared/components/AppLoadingFallback";
 
@@ -6,8 +6,10 @@ const UnauthenticatedView = lazy(() => import("./features/auth/SignInPage"));
 const OnboardingPage = lazy(() => import("./features/auth/OnboardingPage"));
 const loadAuthenticatedApp = () => import("./features/dashboard/AuthenticatedApp");
 const AuthenticatedApp = lazy(loadAuthenticatedApp);
+const GuestApp = lazy(() => import("./features/dashboard/GuestApp"));
 
 function preloadCurrentPage(pathname) {
+  if (pathname === "/tracker") return import("./features/dashboard/AuthenticatedScreens");
   if (pathname === "/profile/edit") return import("./features/profile/pages/ProfileSettings");
   if (pathname === "/profile") return import("./features/profile/pages/ProfilePage");
   if (pathname === "/people") return import("./features/people/PeopleSearchPage");
@@ -30,6 +32,7 @@ try {
 }
 
 function App() {
+  const [authMode, setAuthMode] = useState("");
   const prepareAuthenticatedApp = useCallback(() => {
     loadAuthenticatedApp().catch((error) => {
       console.warn("Could not preload the authenticated app:", error);
@@ -64,18 +67,28 @@ function App() {
   }, [prepareAuthenticatedApp, userId]);
 
   if (appState === AppState.UNAUTHENTICATED) {
+    if (authMode) {
+      return (
+        <Suspense fallback={<AppLoadingFallback auth />}>
+          <UnauthenticatedView
+            onSignIn={handleSignIn}
+            onPasswordSignIn={handlePasswordSignIn}
+            onSignUp={handleSignUp}
+            onPrepareApp={prepareAuthenticatedApp}
+            onClearError={clearAuthError}
+            authAction={authAction}
+            isSigningIn={isSigningIn}
+            error={authError}
+            initialMode={authMode}
+            onBackToGuest={() => setAuthMode("")}
+          />
+        </Suspense>
+      );
+    }
+
     return (
-      <Suspense fallback={<AppLoadingFallback auth />}>
-        <UnauthenticatedView
-          onSignIn={handleSignIn}
-          onPasswordSignIn={handlePasswordSignIn}
-          onSignUp={handleSignUp}
-          onPrepareApp={prepareAuthenticatedApp}
-          onClearError={clearAuthError}
-          authAction={authAction}
-          isSigningIn={isSigningIn}
-          error={authError}
-        />
+      <Suspense fallback={<AppLoadingFallback guest />}>
+        <GuestApp onAuthenticate={setAuthMode} />
       </Suspense>
     );
   }
@@ -133,7 +146,10 @@ function App() {
         profile={profile}
         authError={authError}
         onProfileUpdated={setProfile}
-        onSignOut={handleSignOut}
+        onSignOut={async () => {
+          setAuthMode("");
+          await handleSignOut();
+        }}
       />
     </Suspense>
   );

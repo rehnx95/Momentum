@@ -1,68 +1,59 @@
 # Momentum
 
-### Learn, track your days, and see progress—all in one place.
+### A focused workspace for learning and the habits that support it.
 
-Momentum is a personal progress workspace for coding practice and everyday
-routines. Track what you are learning, record how you spend your time, and use
-your history to understand how your efforts add up.
+Momentum brings coding roadmaps, daily time tracking, and progress insights into
+one responsive application. Explore built-in tracks without an account, or sign
+in to sync your work, manage personal tracks, and connect with other learners.
 
 [**Try Momentum**](https://momentum-rehnx.vercel.app/) ·
-[Explore the features](#product-overview) ·
+[Explore the features](#what-momentum-does) ·
 [Read the architecture guide](./docs/architecture.md)
 
 [![CI](https://github.com/rehnx95/Momentum/actions/workflows/ci.yml/badge.svg)](https://github.com/rehnx95/Momentum/actions/workflows/ci.yml)
 
-## Product overview
+## What Momentum does
 
-### Learning tracks and problem solving
+### Structured learning
 
-Start with the built-in **DSA roadmap (514 problems across 18 steps)** or the
-**Backend roadmap (153 problems across 14 steps)**. You can also upload a
-plain-text problem sheet and keep progress for each track separately.
+Choose the built-in **DSA roadmap (514 problems across 18 steps)** or
+**Backend roadmap (153 problems across 14 steps)**, or create a personal track
+from a text file. Progress is tracked per problem and per sheet.
 
 - Use available practice, article, YouTube, and LeetCode links directly from
   problem rows; difficulty is labeled Easy, Medium, or Hard.
-- Mark a problem Done or Skipped independently. The title opens its practice
-  page when available; the checkbox changes completion.
-- Find problems with search and status filters, hide skipped items, and expand
-  or collapse roadmap sections.
-- Use the built-in random picker to show one matching problem at a time as a
-  standalone row without its topic heading; pick again for another, or clear
-  the pick to restore the previous view.
-- See solved and skipped totals, plus Easy/Medium/Hard progress for the built-in
-  DSA track. Import or export progress, reset a track, or restore DSA.
+- Search and filter by status, hide skipped items, and focus on one random
+  matching problem without losing the current roadmap context.
+- Review completion totals and difficulty-level progress; import, export, or
+  reset track progress.
 
-### Daily routines and time tracking
+### Daily routines and time
 
-Use **Daily Log** to record study, work, exercise, sleep, and other activities.
-Add start/end time slots, run a live timer, use quick-log actions for learning
-tracks, and choose colors to make activities easy to scan. The log autosaves,
-validates times, and warns about overlaps.
+Record study, work, exercise, sleep, and other activities with timed entries,
+live timers, quick-log actions, and customizable colors. The editor validates
+time ranges, warns about overlaps, and autosaves changes.
 
-### History and progress insights
+### History and insight
 
-- **Full Log** brings past days together in a time breakdown of activities,
-  sleep, and untracked time.
-- **Trends** compares sleep and activity over 7- or 30-day periods and shows
-  averages and weekly totals.
-- The tracker dashboard shows solved, to-do, skipped, and difficulty-level
-  progress. Profiles add current and best streaks, recent accepted problems,
-  and yearly activity heatmaps.
+- **Full Log** shows a daily breakdown of activities, sleep, and untracked time.
+- **Trends** compares recent 7- or 30-day periods with averages and weekly
+  totals.
+- **Profile** combines completion metrics, streaks, recent activity, and a
+  yearly heatmap.
 
-### Profiles and sharing
+### One product, two ways to use it
 
-Sign in with Google, email/password, or username/password. Your profile brings
-together your track progress and activity; username search helps signed-in
-users find other Momentum members and view their public progress profiles.
+The Tracker, Daily Log, and Profile share the same interface. Work without an
+account is saved in the current browser; signing in enables account sync,
+personal tracks, navigation preferences, and username search with public
+profiles. Authentication supports Google and email/password, with username
+sign-in for existing accounts.
 
-### Offline and personal settings
+Install Momentum as a PWA on desktop or mobile. Signed-in changes made offline
+are queued for sync when connectivity returns. Choose a theme and activity
+colors, and use the feedback control to open a pre-addressed Gmail draft.
 
-Install Momentum as a PWA on desktop or mobile. After signing in online, progress
-and Daily Log changes can be saved on the device and synced after reconnecting.
-Choose a theme and activity colors, and use the feedback control to open a
-pre-addressed Gmail draft.
-
-## Screenshots
+## Product screenshots
 
 | DSA tracker (light) | Expanded track (dark) |
 | --- | --- |
@@ -82,21 +73,21 @@ pre-addressed Gmail draft.
 
 More views and light/dark variants are in [`docs/screenshots/`](./docs/screenshots/).
 
-## Engineering highlights
+## Engineering
 
-- **Feature-based React architecture** keeps tracker, Daily Log, profiles, and
-  authentication code organized by product area.
-- **Responsive, installable experience** uses route-level code splitting and a
-  service worker for app-shell caching.
-- **Offline-aware persistence** queues local changes, syncs them on reconnect,
-  and surfaces conflicts instead of silently overwriting newer data.
-- **Secure data boundaries** use Supabase Auth, PostgreSQL row-level security,
-  and server-side functions for username search and sign-in.
-- **Tested workflows** use Vitest and Testing Library for unit, component, and
-  integration coverage, with ESLint for static checks.
+- **React 18 + Vite** feature modules, shared UI primitives, lazy route chunks,
+  and responsive design tokens.
+- **Supabase Auth + PostgreSQL** account identity and persistent data, with
+  row-level security and narrowly scoped SQL functions.
+- **Resilient writes** use browser caches, an IndexedDB-backed offline outbox,
+  idempotent replay, and explicit conflict handling.
+- **Progressive Web App** app-shell caching and install support, with API and
+  database traffic kept out of the service-worker cache.
+- **Tested behavior** with Vitest, Testing Library, and ESLint; GitHub Actions
+  runs the project checks on pushes and pull requests.
 
-For system design, data flows, security boundaries, and deployment details, see
-the [architecture guide](./docs/architecture.md).
+The [architecture guide](./docs/architecture.md) details application
+composition, data ownership, sync behavior, security boundaries, and deployment.
 
 ## Technology
  
@@ -112,8 +103,8 @@ the [architecture guide](./docs/architecture.md).
  
 ## Run locally
  
-**Requirements:** Node.js 22 or newer, npm, and a Supabase project (needed for
-sign-in and every account-backed feature).
+**Requirements:** Node.js 22 or newer and npm. A Supabase project is required
+for authentication and account-backed features.
  
 ```powershell
 Copy-Item .env.example .env

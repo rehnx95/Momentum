@@ -257,6 +257,7 @@ export default function TrackerDashboard({ context }) {
     randomQuestionActive,
     randomQuestionAvailable,
     clearRandomQuestion,
+    requestAccountAction,
     renderDialog,
     reset,
     search,
@@ -331,7 +332,11 @@ export default function TrackerDashboard({ context }) {
                 sheets={sheets}
                 selected={selectedSheet}
                 onSelect={setSelectedSheetId}
-                onUpload={() => uploadSheetInput.current?.click()}
+                onUpload={() =>
+                  requestAccountAction
+                    ? requestAccountAction("upload a sheet")
+                    : uploadSheetInput.current?.click()
+                }
                 uploading={uploadingSheet}
                 onSample={downloadSampleFormat}
                 onDelete={handleRemoveSheet}
@@ -456,6 +461,10 @@ export default function TrackerDashboard({ context }) {
                         aria-label={`Reset ${selectedSheet?.title || "sheet"} progress`}
                         className="grid h-5 w-5 min-h-0 place-items-center rounded text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
                         onClick={async () => {
+                          if (requestAccountAction) {
+                            requestAccountAction("reset your progress");
+                            return;
+                          }
                           const sheetName = selectedSheet?.title || "this sheet";
                           const confirmationMessage = `Reset progress for ${sheetName} only? Other sheets will not be affected.`;
                           const confirmed = await askConfirmation(
@@ -535,6 +544,10 @@ export default function TrackerDashboard({ context }) {
                       </div>
                       <button
                         onClick={async () => {
+                          if (requestAccountAction) {
+                            requestAccountAction("reset your progress");
+                            return;
+                          }
                           const confirmed = await askConfirmation(
                             `Reset progress for ${selectedSheet?.title || "this sheet"} only? Other sheets will not be affected.`,
                             "Reset this sheet?",
