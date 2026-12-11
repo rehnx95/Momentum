@@ -10,7 +10,12 @@ const authMocks = vi.hoisted(() => ({
   signUp: vi.fn(),
   setSession: vi.fn(),
   signInWithPassword: vi.fn(),
+  signOut: vi.fn(),
   authCallback: null,
+}));
+
+const pushCleanupMocks = vi.hoisted(() => ({
+  removeCurrentDevicePushSubscription: vi.fn(),
 }));
 
 vi.mock("../../shared/lib/supabase", () => ({
@@ -21,9 +26,14 @@ vi.mock("../../shared/lib/supabase", () => ({
       signUp: authMocks.signUp,
       setSession: authMocks.setSession,
       signInWithPassword: authMocks.signInWithPassword,
+      signOut: authMocks.signOut,
     },
     from: authMocks.from,
   },
+}));
+
+vi.mock("../../shared/lib/pushSubscriptions", () => ({
+  removeCurrentDevicePushSubscription: pushCleanupMocks.removeCurrentDevicePushSubscription,
 }));
 
 vi.mock("../../shared/lib/preload", () => ({
@@ -50,7 +60,11 @@ describe("useAuthentication", () => {
     authMocks.from.mockReset();
     authMocks.setSession.mockReset();
     authMocks.signInWithPassword.mockReset();
+    authMocks.signOut.mockReset();
+    pushCleanupMocks.removeCurrentDevicePushSubscription.mockReset();
     authMocks.signInWithPassword.mockResolvedValue({ error: null });
+    authMocks.signOut.mockResolvedValue({ error: null });
+    pushCleanupMocks.removeCurrentDevicePushSubscription.mockResolvedValue();
     authMocks.onAuthStateChange.mockImplementation((callback) => {
       authMocks.authCallback = callback;
       return { data: { subscription: { unsubscribe: vi.fn() } } };
@@ -432,6 +446,37 @@ describe("useAuthentication", () => {
     });
     await waitFor(() => expect(result.current.appState).toBe(AppState.AUTHENTICATED));
     expect(result.current.user).toEqual(user);
+  });
+
+  it("removes this device's push subscription before signing out", async () => {
+    const calls = [];
+    const user = { id: cachedProfile.id, email: "test@example.com" };
+    authMocks.getSession.mockResolvedValue({
+      data: { session: { user } },
+      error: null,
+    });
+    pushCleanupMocks.removeCurrentDevicePushSubscription.mockImplementation(async () => {
+      calls.push("remove-push-subscription");
+    });
+    authMocks.signOut.mockImplementation(async () => {
+      calls.push("sign-out");
+      authMocks.authCallback("SIGNED_OUT", null);
+      return { error: null };
+    });
+
+    const { result } = renderHook(() => useAuthentication());
+    await waitFor(() => expect(result.current.user?.id).toBe(user.id));
+    await waitFor(() => expect(result.current.appState).toBe(AppState.AUTHENTICATED));
+
+    await act(async () => {
+      await result.current.handleSignOut();
+    });
+
+    expect(calls).toEqual(["remove-push-subscription", "sign-out"]);
+    expect(pushCleanupMocks.removeCurrentDevicePushSubscription).toHaveBeenCalledWith(
+      expect.any(Object),
+      user.id,
+    );
   });
 
   it("requires email confirmation when Supabase does not return a session", async () => {

@@ -108,31 +108,45 @@ self.addEventListener("fetch", (event) => {
 /* momentum-pwa:features:begin */
 self.addEventListener('push', (event) => {
   let data = {};
-  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {};
+  }
   const options = {
-    body: data.body || "Keep your streak going. Log today's progress.",
+    body: data.body || "You have a reminder.",
     data: { url: data.url || '/' },
-    tag: data.tag || 'momentum',
+    tag: data.tag || 'momentum-reminder',
   };
-  const icon = "/icon-192.png";
-  if (icon) { options.icon = icon; options.badge = icon; }
-  event.waitUntil(self.registration.showNotification(data.title || 'Momentum', options));
+  options.icon = "/icon-192.png";
+  options.badge = "/icon-192.png";
+  event.waitUntil(self.registration.showNotification(data.title || 'Momentum reminder', options));
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const target = (event.notification.data && event.notification.data.url) || '/';
-  event.waitUntil((async () => {
-    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const client of all) {
-      if ('focus' in client) {
-        await client.focus();
-        if ('navigate' in client) await client.navigate(target).catch(() => undefined);
-        return;
+  event.waitUntil(
+    (async () => {
+      const targetUrl = new URL(target, self.location.origin);
+      if (targetUrl.origin !== self.location.origin) targetUrl.href = self.location.origin;
+      const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const client of all) {
+        if ('focus' in client) {
+          await client.focus();
+          if ('navigate' in client) {
+            try {
+              await client.navigate(targetUrl.href);
+            } catch {
+              await self.clients.openWindow(targetUrl.href);
+            }
+          }
+          return;
+        }
       }
-    }
-    await self.clients.openWindow(target);
-  })());
+      await self.clients.openWindow(targetUrl.href);
+    })(),
+  );
 });
 
 async function momentumNotifyClients(message) {

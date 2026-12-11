@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preconnectBackend } from "../../shared/lib/preload";
+import { removeCurrentDevicePushSubscription } from "../../shared/lib/pushSubscriptions";
 import { clearAuthReturnPath, saveAuthReturnPath } from "./authReturnPath";
 
 export const AppState = {
@@ -443,6 +444,7 @@ export default function useAuthentication() {
       if (!hasSupabaseConfiguration()) return;
       const { supabase } = await loadSupabaseModule();
       if (!supabase) return;
+      if (user?.id) await removeCurrentDevicePushSubscription(supabase, user.id);
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       loadedProfileUserId.current = null;
@@ -458,7 +460,7 @@ export default function useAuthentication() {
       console.error("Sign out error:", error);
       setAuthError("Could not sign out. Please try again.");
     }
-  }, []);
+  }, [user?.id]);
   const retryAuthentication = useCallback(() => {
     setAuthError("");
     setAuthRetryCount((current) => current + 1);

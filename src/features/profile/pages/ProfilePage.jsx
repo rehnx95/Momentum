@@ -5,6 +5,7 @@ import StatStrip from "../../../shared/components/StatStrip";
 import ActivityHeatmap from "../../activity/components/ActivityHeatmap";
 import ProfileSheetProgress from "../components/ProfileSheetProgress";
 import NavigationPreferences from "../components/NavigationPreferences";
+import DailyPushToggle from "../../notifications/components/DailyPushToggle";
 import RecentAcceptedProblems from "../components/RecentAcceptedProblems";
 import "../../../styles/profile.css";
 import "../../../styles/profile-layout.css";
@@ -145,6 +146,7 @@ export default function ProfilePage({ context }) {
 
             <div className="profile-top">
               {guestAccountActions}
+              {user?.id && <DailyPushToggle userId={user.id} />}
               {showNavigationPreferences && (
                 <NavigationPreferences
                   preferences={navigationPreferences}
