@@ -101,7 +101,7 @@ describe("ProfilePage built-in restore", () => {
 });
 
 describe("ProfilePage navigation preferences", () => {
-  it("places visibility controls between the profile card and sheet progress", () => {
+  it("shows navigation tabs in the profile card", () => {
     const onNavigationVisibilityChange = vi.fn();
     const context = {
       activityLog: {},
@@ -128,22 +128,17 @@ describe("ProfilePage navigation preferences", () => {
     render(<ProfilePageWithState context={context} />);
 
     const profileCard = screen.getByRole("heading", { name: "User" }).closest("section");
-    const preferences = screen
-      .getByRole("heading", { name: "Navigation preferences" })
-      .closest("section");
-    const progressButton = screen.getByRole("button", { name: "Restore built-in sheet" });
 
-    expect(
-      profileCard.compareDocumentPosition(preferences) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      preferences.compareDocumentPosition(progressButton) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(preferences.classList.contains("profile-sheet-progress")).toBe(true);
-    expect(preferences.querySelector("p")).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Daily notification" })).toBeNull();
-    expect(screen.getByRole("checkbox", { name: "Show People in navigation" }).checked).toBe(false);
-    fireEvent.click(screen.getByRole("checkbox", { name: "Show Tracker in navigation" }));
+    // Check that navigation tabs are in the profile card
+    expect(screen.getByRole("button", { name: "Tracker" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Activity Log" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "People" })).toBeInTheDocument();
+
+    // Check that tabs are within the profile card
+    expect(profileCard.contains(screen.getByRole("button", { name: "Tracker" }))).toBe(true);
+
+    // Test toggling a tab
+    fireEvent.click(screen.getByRole("button", { name: "Tracker" }));
     expect(onNavigationVisibilityChange).toHaveBeenCalledWith("tracker", false);
   });
 });

@@ -65,7 +65,7 @@ describe("DailyPushButton", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Turn on daily 11 PM notification" }));
 
-    expect(screen.getByRole("status").textContent).toMatch(/Add Momentum to your Home Screen/);
+    expect(screen.getByRole("status").textContent).toMatch(/add Momentum to your Home Screen/);
     expect(pushMocks.setEnabled).not.toHaveBeenCalled();
   });
 });

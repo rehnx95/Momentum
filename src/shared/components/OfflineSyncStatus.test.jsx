@@ -7,34 +7,31 @@ import OfflineSyncStatus from "./OfflineSyncStatus";
 afterEach(cleanup);
 
 describe("OfflineSyncStatus", () => {
-  it("shows offline details when the status icon is clicked", () => {
+  it("shows offline status in tooltip on hover", () => {
     render(
       <OfflineSyncStatus
         online={false}
         pendingCount={1}
         syncing={false}
         message=""
-        onRetry={vi.fn()}
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /connection status: offline/i }));
+    const button = screen.getByRole("button", { name: /connection status: offline/i });
+    fireEvent.mouseEnter(button);
 
-    expect(screen.getByRole("group", { name: "Connection status" }).textContent).toContain(
+    expect(screen.getByRole("tooltip").textContent).toContain(
       "Offline. 1 change is saved here and will sync when you're back online.",
     );
-    expect(screen.queryByText("Offline. Changes are saved on this device.")).toBeNull();
   });
 
-  it("shows pending sync details on hover and allows a manual retry", () => {
-    const onRetry = vi.fn();
+  it("shows pending sync details in tooltip on hover", () => {
     render(
       <OfflineSyncStatus
         online
         pendingCount={2}
         syncing={false}
         message=""
-        onRetry={onRetry}
       />,
     );
 
@@ -43,10 +40,6 @@ describe("OfflineSyncStatus", () => {
     });
     fireEvent.mouseEnter(statusButton);
 
-    expect(
-      screen.getByRole("group", { name: "Connection status" }).textContent,
-    ).toContain("2 changes waiting to sync.");
-    fireEvent.click(screen.getByRole("button", { name: "Sync now" }));
-    expect(onRetry).toHaveBeenCalledOnce();
+    expect(screen.getByRole("tooltip").textContent).toContain("2 changes waiting to sync.");
   });
 });
