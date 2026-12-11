@@ -118,8 +118,8 @@ self.addEventListener('push', (event) => {
     data: { url: data.url || '/' },
     tag: data.tag || 'momentum-reminder',
   };
-  options.icon = "/icon-192.png";
-  options.badge = "/icon-192.png";
+  options.icon = "/icon-192.png?v=2";
+  options.badge = "/notification-badge.png";
   event.waitUntil(self.registration.showNotification(data.title || 'Momentum reminder', options));
 });
 
