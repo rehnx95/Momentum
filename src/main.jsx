@@ -112,11 +112,16 @@ window.addEventListener("vite:preloadError", (event) => {
 
 preloadForPath(window.location.pathname);
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch((error) => {
-      console.error("Could not register offline app support:", error);
-    });
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((registration) => {
+        console.log("Service worker registered successfully:", registration.scope);
+      })
+      .catch((error) => {
+        console.error("Could not register service worker:", error);
+      });
   });
 }
 

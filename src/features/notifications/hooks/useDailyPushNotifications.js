@@ -111,7 +111,24 @@ export default function useDailyPushNotifications(userId) {
         return false;
       }
 
-      const registration = await navigator.serviceWorker.register("/sw.js");
+      // Wait for service worker to be ready (should already be registered on page load)
+      let registration = await navigator.serviceWorker.getRegistration();
+
+      // If not registered yet (edge case), register it now
+      if (!registration) {
+        registration = await navigator.serviceWorker.register("/sw.js");
+      }
+
+      // Wait for the service worker to be active
+      if (registration.installing || registration.waiting) {
+        await new Promise((resolve) => {
+          const worker = registration.installing || registration.waiting;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "activated") resolve();
+          });
+        });
+      }
+
       const existingSubscription = await registration.pushManager.getSubscription();
       const subscription =
         existingSubscription ||
