@@ -213,7 +213,8 @@ Account-owned rows use user IDs with cascading foreign keys. Indexes cover owner
 
 - RLS protects every owned table using the authenticated user's ID.
 - Cross-user reads happen only through SQL functions with explicit return shapes, `SECURITY DEFINER`, a fixed `search_path`, and grants restricted to `authenticated`.
-- The frontend contains only `VITE_SUPABASE_URL` and the publishable key. The service-role key is server-only and never uses a `VITE_` prefix.
+- The frontend contains only public values: `VITE_SUPABASE_URL`, the publishable key, and (when push is configured) `VITE_VAPID_PUBLIC_KEY`. The service-role key is server-only and never uses a `VITE_` prefix.
+- VAPID private keys and the scheduler secret are Supabase Edge Function/Vault secrets; they must never be exposed to the browser.
 - `/api/search` forwards the caller's token and never uses a privileged key.
 - Auth endpoints return generic credential errors and are `no-store`.
 - Public profiles do not expose account email addresses.
@@ -229,9 +230,14 @@ npm ci
 npm run dev        # Vite on :5173
 ```
 
+`.env` provides shared configuration. Test mode also loads `.env.test`, which
+can contain test-specific overrides; create it from `.env.test.example` when
+using sample-data controls.
+
 ```dotenv
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
+VITE_VAPID_PUBLIC_KEY=      # public; needed only for Web Push
 SUPABASE_SERVICE_ROLE_KEY=      # server-only, never VITE_-prefixed
 ```
 
@@ -255,11 +261,91 @@ SUPABASE_SERVICE_ROLE_KEY=      # server-only, never VITE_-prefixed
 
 **CI.** GitHub Actions runs lint, tests, and build on every push and pull request. There is no end-to-end browser suite.
 
-**Deploy.** Vercel runs `npm run build` and serves `dist/`. `vercel.json` rewrites client routes, makes hashed assets immutable, and sets no-cache on the shell, `sw.js`, and the manifest. Set the two public variables for all functions and `SUPABASE_SERVICE_ROLE_KEY` as a server-only variable, then redeploy after changing environment values.
+**Deploy.** Vercel runs `npm run build` and serves `dist/`. `vercel.json` rewrites client routes, makes hashed assets immutable, and sets no-cache on the shell, `sw.js`, and the manifest. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the frontend; add `VITE_VAPID_PUBLIC_KEY` when using Web Push. Set `SUPABASE_SERVICE_ROLE_KEY` only as a server-side variable, then redeploy after changing environment values.
 
 **Built-in track changes.** Edit `source/`, run `npm run convert-sheets`, and commit the generated JSON. The converter matches existing items by LeetCode ID or title so row reordering preserves problem IDs and progress. Existing users receive the updated full track on their next sign-in. After DSA changes, run `npm run create-links` to refresh links and difficulty metadata. Apply the `sync_builtin_sheet_data` migration before deploying the frontend.
 
-## 10. Testing and troubleshooting
+## 10. Daily Web Push
+
+Momentum can send one progress reminder per subscribed device at 11:00 PM in
+that device's local timezone. The Profile toggle manages the subscription; the
+notification opens the Daily Log. On iPhone and iPad, install Momentum from
+Safari's **Share → Add to Home Screen** before enabling notifications.
+
+**Keys and function.** Generate a VAPID key pair. Put only its public key in
+`VITE_VAPID_PUBLIC_KEY` in `.env` and the Vercel frontend environment. In
+Supabase Dashboard, set the Edge Function secrets `VAPID_PUBLIC_KEY`,
+`VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, and a separate random `CRON_SECRET` for
+`send-due-reminders`. Supabase supplies `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY` to the function. Disable gateway JWT verification
+for this function only; it validates the `x-cron-secret` header itself, so the
+secret must remain private.
+
+**Database and scheduler.** Apply
+`supabase/migrations/20261212010000_daily_push_notifications.sql` in the
+Supabase SQL Editor. Then enable the extensions and store the project URL and
+the exact same `CRON_SECRET` value in Vault, replacing placeholders in the SQL
+Editor (never commit real values):
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pg_cron WITH SCHEMA pg_catalog;
+CREATE EXTENSION IF NOT EXISTS pg_net WITH SCHEMA extensions;
+
+SELECT vault.create_secret(
+  'https://<project-ref>.supabase.co',
+  'momentum_project_url'
+);
+
+SELECT vault.create_secret(
+  '<same-random-cron-secret>',
+  'momentum_cron_secret'
+);
+```
+
+Schedule the function once per minute:
+
+```sql
+SELECT cron.unschedule(jobid)
+FROM cron.job
+WHERE jobname = 'send-due-reminders-every-minute';
+
+SELECT cron.schedule(
+  'send-due-reminders-every-minute',
+  '* * * * *',
+  $job$
+    SELECT net.http_post(
+      url := (
+        SELECT decrypted_secret
+        FROM vault.decrypted_secrets
+        WHERE name = 'momentum_project_url'
+      ) || '/functions/v1/send-due-reminders',
+      headers := jsonb_build_object(
+        'Content-Type', 'application/json',
+        'x-cron-secret', (
+          SELECT decrypted_secret
+          FROM vault.decrypted_secrets
+          WHERE name = 'momentum_cron_secret'
+        )
+      ),
+      body := '{}'::jsonb
+    );
+  $job$
+);
+```
+
+The function checks the ten-minute window after 11 PM in each device's timezone
+and uses atomic claims to prevent duplicate reminders. Push requests use high
+urgency and expire after ten minutes, which favors timely delivery but means an
+offline device may miss the reminder. Restrict access to Vault secrets and the
+`pg_net` request queue, which temporarily contains request headers.
+
+**Verify.** Enable **Daily notification** on the main Profile page, allow the
+browser permission prompt, and confirm the device has an enabled
+`public.push_subscriptions` row with its IANA timezone. At the scheduled time,
+confirm the notification arrives and opens the Daily Log; turn the toggle off
+and verify that the subscription is removed.
+
+## 11. Testing and troubleshooting
 
 Vitest runs unit and component tests in jsdom (single worker). Coverage centers on time and interval logic, persistence and conflict handling, offline sync, caches, authentication, the problem tree, charts, and key components.
 
@@ -275,7 +361,7 @@ Vitest runs unit and component tests in jsdom (single worker). Coverage centers 
 | Stale track title or resource link | Deploy matching frontend and migrations, then sign in again |
 | Stale app after deploy | Service worker updates on next load; a one-time chunk reload is automatic |
 
-## 11. Maintenance rules
+## 12. Maintenance rules
 
 - Keep feature behavior in its feature; share only genuinely common code.
 - Preserve account boundaries in client queries and database policies alike.
