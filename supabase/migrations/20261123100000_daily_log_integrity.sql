@@ -146,9 +146,13 @@ REVOKE ALL ON FUNCTION public.cleanup_activity_colors_after_update ()
 FROM
   PUBLIC;
 
+DROP TRIGGER IF EXISTS daily_logs_activity_colors_cleanup_delete ON public.daily_logs;
+
 CREATE TRIGGER daily_logs_activity_colors_cleanup_delete
 AFTER DELETE ON public.daily_logs REFERENCING OLD TABLE AS deleted_daily_logs FOR EACH STATEMENT
 EXECUTE FUNCTION public.cleanup_activity_colors_after_delete ();
+
+DROP TRIGGER IF EXISTS daily_logs_activity_colors_cleanup_update ON public.daily_logs;
 
 CREATE TRIGGER daily_logs_activity_colors_cleanup_update
 AFTER UPDATE ON public.daily_logs REFERENCING OLD TABLE AS old_daily_logs NEW TABLE AS new_daily_logs FOR EACH STATEMENT
