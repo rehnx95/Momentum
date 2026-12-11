@@ -1,11 +1,10 @@
 import AppHeader from "../../../shared/components/AppHeader";
 import Tooltip from "../../../shared/components/Tooltip";
-import { Calendar, Trophy, Target, Link2, Pencil } from "lucide-react";
+import { Calendar, Trophy, Target, Link2, Pencil, LayoutList, ClipboardList, Users } from "lucide-react";
 import StatStrip from "../../../shared/components/StatStrip";
 import ActivityHeatmap from "../../activity/components/ActivityHeatmap";
 import ProfileSheetProgress from "../components/ProfileSheetProgress";
 import NavigationPreferences from "../components/NavigationPreferences";
-import DailyPushToggle from "../../notifications/components/DailyPushToggle";
 import RecentAcceptedProblems from "../components/RecentAcceptedProblems";
 import "../../../styles/profile.css";
 import "../../../styles/profile-layout.css";
@@ -141,40 +140,66 @@ export default function ProfilePage({ context }) {
                     },
                   ]}
                 />
+
+                <div className="profile-navigation-tabs">
+                  <div className="profile-navigation-tabs-label">Navigation tabs</div>
+                  <div className="profile-navigation-tabs-list">
+                    <button
+                      type="button"
+                      className={`profile-nav-tab ${navigationPreferences?.tracker ?? true ? 'active' : ''}`}
+                      onClick={() => onNavigationVisibilityChange('tracker', !(navigationPreferences?.tracker ?? true))}
+                      aria-pressed={navigationPreferences?.tracker ?? true}
+                    >
+                      <LayoutList size={14} />
+                      <span>Tracker</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`profile-nav-tab ${navigationPreferences?.dailyLog ?? true ? 'active' : ''}`}
+                      onClick={() => onNavigationVisibilityChange('dailyLog', !(navigationPreferences?.dailyLog ?? true))}
+                      aria-pressed={navigationPreferences?.dailyLog ?? true}
+                    >
+                      <ClipboardList size={14} />
+                      <span>Activity Log</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`profile-nav-tab ${navigationPreferences?.people ?? true ? 'active' : ''}`}
+                      onClick={() => onNavigationVisibilityChange('people', !(navigationPreferences?.people ?? true))}
+                      aria-pressed={navigationPreferences?.people ?? true}
+                    >
+                      <Users size={14} />
+                      <span>People</span>
+                    </button>
+                  </div>
+                </div>
+
+                {!customSheetsLoading && (
+                  <div className="profile-sheet-progress-inline">
+                    <ProfileSheetProgress
+                      sheets={profileSheetStats}
+                      onExport={() => setBackupAction("export")}
+                      onImport={() => setBackupAction("import")}
+                      onRestoreBuiltin={() => setBackupAction("restore")}
+                      restoringBuiltinSheetId={restoringBuiltinSheetId}
+                      restoreDisabled={progressLoading}
+                      onReset={async () => {
+                        const confirmed = await askConfirmation(
+                          "Reset progress for ALL sheets? This cannot be undone.",
+                          "Reset all progress?",
+                        );
+                        if (confirmed) await reset();
+                      }}
+                      importFileInput={importFileInput}
+                      importProgress={importProgress}
+                    />
+                  </div>
+                )}
               </section>
             </aside>
 
             <div className="profile-top">
               {guestAccountActions}
-              {user?.id && <DailyPushToggle userId={user.id} />}
-              {showNavigationPreferences && (
-                <NavigationPreferences
-                  preferences={navigationPreferences}
-                  loading={navigationPreferencesLoading}
-                  saving={navigationPreferencesSaving}
-                  error={navigationPreferencesError}
-                  onVisibilityChange={onNavigationVisibilityChange}
-                />
-              )}
-              {!customSheetsLoading && (
-                <ProfileSheetProgress
-                  sheets={profileSheetStats}
-                  onExport={() => setBackupAction("export")}
-                  onImport={() => setBackupAction("import")}
-                  onRestoreBuiltin={() => setBackupAction("restore")}
-                  restoringBuiltinSheetId={restoringBuiltinSheetId}
-                  restoreDisabled={progressLoading}
-                  onReset={async () => {
-                    const confirmed = await askConfirmation(
-                      "Reset progress for ALL sheets? This cannot be undone.",
-                      "Reset all progress?",
-                    );
-                    if (confirmed) await reset();
-                  }}
-                  importFileInput={importFileInput}
-                  importProgress={importProgress}
-                />
-              )}
             </div>
           </div>
 

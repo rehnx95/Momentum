@@ -216,6 +216,7 @@ export default function AuthenticatedApp({
     setTheme,
     onSignOut,
     isAuthenticated: true,
+    userId: user.id,
     navigationPreferences,
     testDataTools,
     offlineSync,

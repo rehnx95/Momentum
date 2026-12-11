@@ -4,6 +4,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import AppHeader from "./AppHeader";
 
+vi.mock("../../features/notifications/components/DailyPushButton", () => ({
+  default: () => <button type="button" aria-label="Notification control" />,
+}));
+
 afterEach(cleanup);
 
 function renderHeader(props = {}) {
@@ -34,5 +38,30 @@ describe("AppHeader navigation", () => {
 
     expect(onSignIn).toHaveBeenCalledOnce();
     expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+  });
+
+  it("places notifications between connection status and theme controls", () => {
+    renderHeader({
+      isAuthenticated: true,
+      userId: "user-1",
+      offlineSync: {
+        online: true,
+        pendingCount: 0,
+        syncing: false,
+        message: "",
+        retrySync: vi.fn(),
+      },
+    });
+
+    const connection = screen.getByRole("button", { name: /Connection status:/ });
+    const notification = screen.getByRole("button", { name: "Notification control" });
+    const theme = screen.getByRole("button", { name: "Switch to light mode" });
+
+    expect(
+      connection.compareDocumentPosition(notification) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      notification.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

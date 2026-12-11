@@ -1,6 +1,7 @@
 import { ClipboardList, LayoutList, LogOut, Moon, Sun, User, UserPlus, Users } from "lucide-react";
 import MomentumBrand from "./MomentumBrand";
 import OfflineSyncStatus from "./OfflineSyncStatus";
+import DailyPushButton from "../../features/notifications/components/DailyPushButton";
 import FeedbackButton from "./FeedbackButton";
 import Tooltip from "./Tooltip";
 import { preloadForPath } from "../lib/preload";
@@ -21,6 +22,7 @@ export default function AppHeader({
   onSignOut,
   onSignIn,
   isAuthenticated = true,
+  userId,
   navigationPreferences,
   testDataTools,
   offlineSync,
@@ -65,6 +67,7 @@ export default function AppHeader({
               onRetry={() => void offlineSync.retrySync()}
             />
           )}
+          {isAuthenticated && userId && <DailyPushButton userId={userId} />}
           <button
             type="button"
             className="icon-btn"

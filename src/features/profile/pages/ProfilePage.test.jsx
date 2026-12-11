@@ -128,7 +128,9 @@ describe("ProfilePage navigation preferences", () => {
     render(<ProfilePageWithState context={context} />);
 
     const profileCard = screen.getByRole("heading", { name: "User" }).closest("section");
-    const preferences = screen.getByRole("heading", { name: "Navigation preferences" }).closest("section");
+    const preferences = screen
+      .getByRole("heading", { name: "Navigation preferences" })
+      .closest("section");
     const progressButton = screen.getByRole("button", { name: "Restore built-in sheet" });
 
     expect(
@@ -139,6 +141,7 @@ describe("ProfilePage navigation preferences", () => {
     ).toBeTruthy();
     expect(preferences.classList.contains("profile-sheet-progress")).toBe(true);
     expect(preferences.querySelector("p")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Daily notification" })).toBeNull();
     expect(screen.getByRole("checkbox", { name: "Show People in navigation" }).checked).toBe(false);
     fireEvent.click(screen.getByRole("checkbox", { name: "Show Tracker in navigation" }));
     expect(onNavigationVisibilityChange).toHaveBeenCalledWith("tracker", false);

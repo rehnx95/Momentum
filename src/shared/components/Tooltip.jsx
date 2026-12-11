@@ -1,7 +1,7 @@
 import { cloneElement, useCallback, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-function Tooltip({ children, label, className = "", portal = false }) {
+function Tooltip({ children, label, className = "", portal = false, placement = "top" }) {
   const tooltipId = useId();
   const describedBy = [children.props["aria-describedby"], tooltipId].filter(Boolean).join(" ");
   const anchorRef = useRef(null);
@@ -19,11 +19,19 @@ function Tooltip({ children, label, className = "", portal = false }) {
       maxLeft,
       Math.max(margin, anchorRect.left + anchorRect.width / 2 - tooltipRect.width / 2),
     );
+
+    let top;
+    if (placement === "bottom") {
+      top = anchorRect.bottom + margin;
+    } else {
+      top = Math.max(margin, anchorRect.top - tooltipRect.height - margin);
+    }
+
     setTooltipPosition({
-      top: Math.max(margin, anchorRect.top - tooltipRect.height - margin),
+      top,
       left,
     });
-  }, []);
+  }, [placement]);
 
   useLayoutEffect(() => {
     if (!portal || !isVisible) return undefined;
@@ -37,12 +45,14 @@ function Tooltip({ children, label, className = "", portal = false }) {
     };
   }, [isVisible, portal, updateTooltipPosition]);
 
+  const isBottomPlacement = placement === "bottom";
+
   const tooltip = (
     <span
       ref={portal ? tooltipRef : undefined}
       id={tooltipId}
       role="tooltip"
-      className={`app-tooltip${portal ? ` app-tooltip-portal${isVisible ? " app-tooltip-visible" : ""}` : ""}`}
+      className={`app-tooltip${portal ? ` app-tooltip-portal${isVisible ? " app-tooltip-visible" : ""}` : ""}${isBottomPlacement ? " app-tooltip-bottom" : ""}`}
       style={
         portal
           ? {

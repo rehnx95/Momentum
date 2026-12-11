@@ -107,6 +107,93 @@
   line-height: 1.2;
 }
 
+.own-profile-layout .profile-navigation-tabs {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.own-profile-layout .profile-navigation-tabs-label {
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.own-profile-layout .profile-navigation-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.own-profile-layout .profile-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    all 120ms ease;
+}
+
+.own-profile-layout .profile-nav-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-raised);
+}
+
+.own-profile-layout .profile-nav-tab.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.own-profile-layout .profile-nav-tab.active:hover {
+  opacity: 0.9;
+}
+
+.own-profile-layout .profile-nav-tab svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.own-profile-layout .profile-sheet-progress-inline {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.own-profile-layout .profile-sheet-progress-inline .profile-sheet-progress {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.own-profile-layout .profile-sheet-progress-inline .profile-sheet-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.own-profile-layout .profile-sheet-progress-inline .profile-sheet-tile {
+  padding: var(--space-1) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
 .own-profile-layout .profile-data-legacy {
   display: none;
 }
@@ -126,7 +213,10 @@
 }
 
 .own-profile-layout .profile-navigation-list {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .own-profile-layout .profile-navigation-preferences {
@@ -135,85 +225,19 @@
 
 .own-profile-layout .profile-navigation-row {
   display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
   min-height: 2.5rem;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  gap: var(--space-2);
   color: var(--text);
-  font-size: var(--font-size-sm);
-}
-
-.own-profile-layout .profile-navigation-row:last-child {
-  border-bottom: 0;
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
 }
 
 .own-profile-layout .profile-navigation-row input {
   flex: none;
-}
-
-.own-profile-layout .profile-daily-push {
-  padding: var(--space-3) !important;
-}
-
-.own-profile-layout .profile-daily-push-row {
-  display: flex;
-  min-height: 2.5rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  font-family: var(--font-sans);
-}
-
-.own-profile-layout .profile-daily-push-switch {
-  position: relative;
-  width: 2.5rem;
-  height: 1.4rem;
-  flex: none;
-  appearance: none;
-  margin: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-full);
-  background: var(--surface-raised);
-  cursor: pointer;
-  transition:
-    background-color 120ms ease,
-    border-color 120ms ease;
-}
-
-.own-profile-layout .profile-daily-push-switch::before {
-  position: absolute;
-  top: 0.14rem;
-  left: 0.14rem;
-  width: 1rem;
-  height: 1rem;
-  transform: translateX(0);
-  border-radius: var(--radius-full);
-  background: var(--muted);
-  content: "";
-  transition:
-    transform 120ms ease,
-    background-color 120ms ease;
-}
-
-.own-profile-layout .profile-daily-push-switch:checked {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.own-profile-layout .profile-daily-push-switch:checked::before {
-  transform: translateX(1.1rem);
-  background: var(--on-accent);
-}
-
-.own-profile-layout .profile-daily-push-switch:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-.own-profile-layout .profile-daily-push-switch:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 .own-profile-layout .profile-navigation-row input[type="checkbox"] {
