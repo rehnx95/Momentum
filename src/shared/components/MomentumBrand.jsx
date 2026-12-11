@@ -1,4 +1,4 @@
-import { Activity } from "lucide-react";
+import MomentumMark from "./MomentumMark";
 
 function MomentumBrand({ onNavigate, subtitle }) {
   return (
@@ -9,7 +9,7 @@ function MomentumBrand({ onNavigate, subtitle }) {
       className="momentum-brand flex min-w-0 cursor-pointer items-center gap-3 rounded-lg text-left"
     >
       <span className="momentum-brand-logo flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-accent">
-        <Activity size={21} strokeWidth={2.25} className="text-onAccent" />
+        <MomentumMark size={21} boxSize={40} className="text-onAccent" />
       </span>
       <span className="momentum-brand-copy min-w-0">
         <span className="momentum-brand-name block font-semibold tracking-tight">Momentum</span>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../../shared/lib/supabase";
-import { Activity, CircleCheck, CircleX, LogOut, User } from "lucide-react";
+import { CircleCheck, CircleX, LogOut, User } from "lucide-react";
+import MomentumMark from "../../shared/components/MomentumMark";
 import "../../styles/auth.css";
 import "../../styles/auth-showcase.css";
 import "../../styles/responsive/auth.css";
@@ -149,7 +150,7 @@ export default function OnboardingPage({ user, profile, onGoToDashboard, onCompl
               aria-label="Momentum - go to dashboard"
             >
               <span className="brand-mark">
-                <Activity size={16} strokeWidth={2.25} className="text-onAccent" />
+                <MomentumMark size={16} boxSize={28} className="text-onAccent" />
               </span>
               <span>Momentum</span>
             </button>

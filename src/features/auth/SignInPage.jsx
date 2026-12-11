@@ -1,5 +1,5 @@
-import { Activity } from "lucide-react";
 import { useState } from "react";
+import MomentumMark from "../../shared/components/MomentumMark";
 import "../../styles/auth.css";
 import "../../styles/auth-showcase.css";
 import "../../styles/responsive/auth.css";
@@ -62,7 +62,7 @@ export default function UnauthenticatedView({
             )}
             <div className="auth-simple-brand">
               <div className="brand-mark">
-                <Activity size={16} strokeWidth={2.25} className="text-onAccent" />
+                <MomentumMark size={16} boxSize={28} className="text-onAccent" />
               </div>
               <span>Momentum</span>
             </div>

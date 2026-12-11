@@ -1,6 +1,7 @@
-import { Activity, Users } from "lucide-react";
+import { Users } from "lucide-react";
 import { buildHeatmap } from "../../features/activity/utils/heatmap";
 import { getLocalDateKey } from "../utils/date";
+import MomentumMark from "./MomentumMark";
 import "./AppLoadingFallback.css";
 
 const NAV = ["tracker", "daily-log", "people", "profile"];
@@ -50,7 +51,7 @@ function HeaderSkeleton({ active }) {
       <div className="sk-header-inner">
         <span className="sk-brand">
           <span className="sk-brand-icon">
-            <Activity size={21} strokeWidth={2.25} />
+            <MomentumMark size={21} boxSize={40} />
           </span>
           <span>Momentum</span>
         </span>
@@ -88,7 +89,7 @@ function AuthSkeleton() {
         <div className="sk-auth-card">
           <div className="sk-auth-brand">
             <span className="sk-auth-brand-icon">
-              <Activity size={16} strokeWidth={2.25} />
+              <MomentumMark size={16} boxSize={28} />
             </span>
             <span>Momentum</span>
           </div>
@@ -140,7 +141,7 @@ function SetupSkeleton() {
         <div className="sk-auth-card">
           <div className="sk-auth-brand">
             <span className="sk-auth-brand-icon">
-              <Activity size={16} strokeWidth={2.25} />
+              <MomentumMark size={16} boxSize={28} />
             </span>
             <span>Momentum</span>
           </div>
