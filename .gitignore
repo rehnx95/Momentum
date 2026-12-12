@@ -5,3 +5,12 @@ dist
 !.env.example
 !.env.test.example
 .kilo/worktrees/
+node_modules/
+dist/
+coverage/
+package-lock.json
+src/features/sheets/data/*.json
+*.png
+*.jpg
+*.jpeg
+*.svg
