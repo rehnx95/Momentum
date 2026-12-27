@@ -24,10 +24,34 @@ describe("AppHeader navigation", () => {
     });
 
     expect(screen.queryByRole("button", { name: "Tracker" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Practice" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Activity Log" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "People" })).toBeNull();
     expect(screen.getByRole("button", { name: "Profile" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+  });
+
+  it("places Practice beside Tracker and respects its visibility preference", () => {
+    const onNavigate = vi.fn();
+    renderHeader({
+      active: "company-problems",
+      onNavigate,
+      navigationPreferences: { tracker: true, companyProblems: true },
+    });
+
+    const tracker = screen.getByRole("button", { name: "Tracker" });
+    const practice = screen.getByRole("button", { name: "Practice" });
+    expect(
+      tracker.compareDocumentPosition(practice) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.click(practice);
+    expect(onNavigate).toHaveBeenCalledWith("/practice");
+
+    cleanup();
+    renderHeader({
+      navigationPreferences: { tracker: true, companyProblems: false },
+    });
+    expect(screen.queryByRole("button", { name: "Practice" })).toBeNull();
   });
 
   it("shows a sign-in action instead of sign out to guests", () => {

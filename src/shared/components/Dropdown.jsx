@@ -1,7 +1,15 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-export default function Dropdown({ ariaLabel, className = "", onChange, options, value }) {
+export default function Dropdown({
+  ariaLabel,
+  className = "",
+  disabled = false,
+  icon: Icon,
+  onChange,
+  options,
+  value,
+}) {
   const dropdownId = useId();
   const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
@@ -80,6 +88,7 @@ export default function Dropdown({ ariaLabel, className = "", onChange, options,
         type="button"
         role="combobox"
         className="custom-dropdown-trigger"
+        disabled={disabled}
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -91,6 +100,7 @@ export default function Dropdown({ ariaLabel, className = "", onChange, options,
         }}
         onKeyDown={handleKeyDown}
       >
+        {Icon && <Icon className="custom-dropdown-leading-icon" size={15} aria-hidden="true" />}
         <span className="custom-dropdown-value">{selectedOption?.label || ""}</span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>

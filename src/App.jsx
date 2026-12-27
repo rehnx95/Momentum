@@ -10,6 +10,9 @@ const GuestApp = lazy(() => import("./features/dashboard/GuestApp"));
 
 function preloadCurrentPage(pathname) {
   if (pathname === "/tracker") return import("./features/dashboard/AuthenticatedScreens");
+  if (pathname === "/practice" || pathname === "/companies") {
+    return import("./features/company-problems/CompanyProblemsPage");
+  }
   if (pathname === "/profile/edit") return import("./features/profile/pages/ProfileSettings");
   if (pathname === "/profile") return import("./features/profile/pages/ProfilePage");
   if (pathname === "/people") return import("./features/people/PeopleSearchPage");

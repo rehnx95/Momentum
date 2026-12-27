@@ -63,7 +63,7 @@
   color: var(--page);
 }
 
-.dashboard-shell input:not([type="checkbox"]),
+.dashboard-shell input:not([type="checkbox"]):not(.company-problem-form-input),
 .profile-settings-shell input,
 .onboarding-panel input {
   border-color: var(--border) !important;

@@ -3,24 +3,33 @@ import { consumeAuthReturnPath } from "../../auth/authReturnPath";
 
 function getAuthenticatedRoute(pathname = window.location.pathname, homePath = "/") {
   const resolvedPathname = pathname === "/" ? homePath : pathname;
+  const canonicalPathname = resolvedPathname === "/companies" ? "/practice" : resolvedPathname;
   const profileMatch = pathname.match(/^\/(?:user|u)\/([A-Za-z0-9-]{3,48})\/?$/);
-  const showProfile = resolvedPathname === "/profile" || resolvedPathname === "/profile/edit";
+  const showProfile = canonicalPathname === "/profile" || canonicalPathname === "/profile/edit";
 
   return {
-    trackerPage: resolvedPathname === "/" || resolvedPathname === "/tracker",
-    dailyLogPage: resolvedPathname === "/daily-log",
-    peopleSearchPage: resolvedPathname === "/people",
+    trackerPage: canonicalPathname === "/" || canonicalPathname === "/tracker",
+    companyProblemsPage: canonicalPathname === "/practice",
+    dailyLogPage: canonicalPathname === "/daily-log",
+    peopleSearchPage: canonicalPathname === "/people",
     selectedPublicUsername: profileMatch ? profileMatch[1].toLowerCase() : "",
     showProfile,
-    showSettings: resolvedPathname === "/profile/edit",
+    showSettings: canonicalPathname === "/profile/edit",
   };
 }
 
 function getInitialPathname() {
   const returnPath = consumeAuthReturnPath();
-  if (!returnPath) return window.location.pathname;
-  window.history.replaceState({}, "", returnPath);
-  return new URL(returnPath, window.location.origin).pathname;
+  if (!returnPath) {
+    if (window.location.pathname !== "/companies") return window.location.pathname;
+    window.history.replaceState({}, "", "/practice");
+    return "/practice";
+  }
+
+  const url = new URL(returnPath, window.location.origin);
+  if (url.pathname === "/companies") url.pathname = "/practice";
+  window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+  return url.pathname;
 }
 
 export default function useAuthenticatedNavigation(homePath = "/") {
@@ -38,7 +47,8 @@ export default function useAuthenticatedNavigation(homePath = "/") {
 
   const navigateTo = useCallback(
     (path) => {
-      const destination = path === "/" ? homePath : path;
+      const canonicalPath = path === "/companies" ? "/practice" : path;
+      const destination = canonicalPath === "/" ? homePath : canonicalPath;
       if (window.location.pathname !== destination) {
         window.history.pushState({}, "", destination);
       }

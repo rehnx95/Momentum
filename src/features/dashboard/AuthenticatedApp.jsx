@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AppDialog from "../../shared/components/AppDialog";
 import useOfflineSync from "../../shared/hooks/useOfflineSync";
 import { getLocalDateKey } from "../../shared/utils/date";
@@ -10,6 +10,7 @@ import usePublicProfile from "../people/hooks/usePublicProfile";
 import useSheetLibrary from "../sheets/hooks/useSheetLibrary";
 import { isBuiltInSheet } from "../sheets/utils/builtinSheet";
 import useProblemTree from "../problem-tracker/hooks/useProblemTree";
+import { getTrackerProblemIdsBySlug } from "../company-problems/utils/trackerProblemIds";
 import { isTestDataToolsEnabled } from "../testing/lib/testDataMode";
 import AuthenticatedScreens from "./AuthenticatedScreens";
 import useNavigationPreferences from "./hooks/useNavigationPreferences";
@@ -85,12 +86,15 @@ export default function AuthenticatedApp({
   } = useNavigationPreferences(user?.id);
   const homePath = navigationPreferences.tracker
     ? "/"
-    : navigationPreferences.dailyLog
-      ? "/daily-log"
-      : navigationPreferences.people
-        ? "/people"
-        : "/profile";
+    : navigationPreferences.companyProblems
+      ? "/practice"
+      : navigationPreferences.dailyLog
+        ? "/daily-log"
+        : navigationPreferences.people
+          ? "/people"
+          : "/profile";
   const {
+    companyProblemsPage,
     dailyLogPage,
     navigateTo,
     peopleSearchPage,
@@ -133,9 +137,27 @@ export default function AuthenticatedApp({
     progress,
     getState,
     update,
-    enabled: !dailyLogPage && !peopleSearchPage && !selectedPublicUsername && !showProfile,
+    enabled:
+      !dailyLogPage &&
+      !peopleSearchPage &&
+      !selectedPublicUsername &&
+      !showProfile &&
+      !companyProblemsPage,
     randomQuestionScope: isBuiltInSheet(selectedSheet) ? selectedSheet.id : null,
   });
+  const dsaSheet = availableSheets.find((sheet) => sheet.builtinTemplateId === "dsa");
+  const trackerProblemIdsBySlug = useMemo(
+    () => getTrackerProblemIdsBySlug(dsaSheet?.sheet),
+    [dsaSheet],
+  );
+  const handleCompanyToggle = useCallback(
+    (id) => update(id, getState(id) === "done" ? "todo" : "done"),
+    [getState, update],
+  );
+  const handleCompanySkip = useCallback(
+    (id) => update(id, getState(id) === "skipped" ? "todo" : "skipped"),
+    [getState, update],
+  );
   const handleRemoveSheet = (sheet) => removeSheet(sheet, reset);
   const restoreBuiltinSheet = (templateId) => restoreSheet(templateId, reset);
   const [todayDateKey, setTodayDateKey] = useState(() => getLocalDateKey(new Date()));
@@ -256,6 +278,7 @@ export default function AuthenticatedApp({
     copiedProfileLink,
     copyPublicProfileLink,
     dailyLogPage,
+    companyProblemsPage,
     dailyStreak,
     deletingSheetId,
     doneCount,
@@ -296,6 +319,7 @@ export default function AuthenticatedApp({
     profileSheetStats,
     progressError,
     progressState,
+    getState,
     publicHeatmap,
     publicHeatmapYear,
     publicProfile,
@@ -328,6 +352,11 @@ export default function AuthenticatedApp({
     setSelectedSheetId,
     sheetError,
     sheetProblems,
+    trackerProblemIdsBySlug,
+    trackerSheetId: dsaSheet?.id,
+    handleCompanyToggle,
+    handleCompanySkip,
+    companyProgressReady: !customSheetsLoading && !progressLoading && Boolean(dsaSheet),
     sheets: availableSheets,
     showNotice,
     showProfile,

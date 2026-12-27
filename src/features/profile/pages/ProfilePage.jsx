@@ -1,6 +1,16 @@
 import AppHeader from "../../../shared/components/AppHeader";
 import Tooltip from "../../../shared/components/Tooltip";
-import { Calendar, Trophy, Target, Link2, Pencil, LayoutList, ClipboardList, Users } from "lucide-react";
+import {
+  Calendar,
+  Trophy,
+  Target,
+  Link2,
+  Pencil,
+  LayoutList,
+  ClipboardList,
+  Users,
+  Code2,
+} from "lucide-react";
 import StatStrip from "../../../shared/components/StatStrip";
 import ActivityHeatmap from "../../activity/components/ActivityHeatmap";
 import ProfileSheetProgress from "../components/ProfileSheetProgress";
@@ -147,6 +157,15 @@ export default function ProfilePage({ context }) {
                     >
                       <LayoutList size={14} />
                       <span>Tracker</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`profile-nav-tab ${navigationPreferences?.companyProblems ?? true ? 'active' : ''}`}
+                      onClick={() => onNavigationVisibilityChange('companyProblems', !(navigationPreferences?.companyProblems ?? true))}
+                      aria-pressed={navigationPreferences?.companyProblems ?? true}
+                    >
+                      <Code2 size={14} />
+                      <span>Practice</span>
                     </button>
                     <button
                       type="button"

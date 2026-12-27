@@ -50,13 +50,13 @@ export default function PeopleSearchPage({
               placeholder="Search by username"
               aria-autocomplete="list"
               aria-controls="people-search-results"
-              className="h-12 w-full rounded-xl border border-mid bg-panel pl-11 pr-4 text-sm text-text placeholder:text-muted outline-none transition-colors focus:border-accent focus:outline-none"
+              className="h-12 w-full rounded-xl border border-subtle bg-panel pl-11 pr-4 text-sm text-text placeholder:text-muted outline-none transition-colors focus:border-accent focus:outline-none"
             />
             {query.trim().length >= 3 && (
               <div
                 id="people-search-results"
                 role="listbox"
-                className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-mid bg-panel shadow-2xl"
+                className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-subtle bg-panel shadow-2xl"
               >
                 {loading ? (
                   <p className="px-4 py-3 text-sm text-muted">Searching people…</p>

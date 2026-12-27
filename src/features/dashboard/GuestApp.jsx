@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AppLoadingFallback from "../../shared/components/AppLoadingFallback";
 import usePublicProfile from "../people/hooks/usePublicProfile";
+import CompanyProblemsPage from "../company-problems/CompanyProblemsPage";
+import { getTrackerProblemIdsBySlug } from "../company-problems/utils/trackerProblemIds";
 import PeopleSearchPage from "../people/PeopleSearchPage";
 import PublicProfilePage from "../people/PublicProfilePage";
 import useProblemTree from "../problem-tracker/hooks/useProblemTree";
@@ -100,6 +102,7 @@ export default function GuestApp({ onAuthenticate }) {
   });
   const {
     dailyLogPage,
+    companyProblemsPage,
     navigateTo,
     openPublicProfile: navigateToPublicProfile,
     publicProfileReturnPath,
@@ -110,7 +113,11 @@ export default function GuestApp({ onAuthenticate }) {
     peopleSearchPage,
   } = useAuthenticatedNavigation("/");
   const needsSheetData =
-    !dailyLogPage && !peopleSearchPage && !selectedPublicUsername && !showProfile;
+    !dailyLogPage &&
+    !companyProblemsPage &&
+    !peopleSearchPage &&
+    !selectedPublicUsername &&
+    !showProfile;
 
   const requestAccount = useCallback((action) => setAccountPrompt(action), []);
   const closeAccountPrompt = useCallback(() => setAccountPrompt(""), []);
@@ -171,6 +178,15 @@ export default function GuestApp({ onAuthenticate }) {
       }
     }
   }, []);
+  const getGuestProblemState = useCallback((id) => guestProgressRef.current[id] || "todo", []);
+  const toggleCompanyProblem = useCallback(
+    (id) => updateGuestProgress(id, getGuestProblemState(id) === "done" ? "todo" : "done"),
+    [getGuestProblemState, updateGuestProgress],
+  );
+  const skipCompanyProblem = useCallback(
+    (id) => updateGuestProgress(id, getGuestProblemState(id) === "skipped" ? "todo" : "skipped"),
+    [getGuestProblemState, updateGuestProgress],
+  );
   const resetGuestProgress = useCallback((ids) => {
     const next = { ...guestProgressRef.current };
     ids.forEach((id) => delete next[id]);
@@ -246,6 +262,11 @@ export default function GuestApp({ onAuthenticate }) {
   }, [theme]);
 
   const selectedSheet = sheets.find((sheet) => sheet.id === selectedSheetId) || sheets[0];
+  const dsaSheet = sheets.find((sheet) => sheet.id === "dsa");
+  const trackerProblemIdsBySlug = useMemo(
+    () => getTrackerProblemIdsBySlug(dsaSheet?.sheet),
+    [dsaSheet],
+  );
   const data = useMemo(() => namespaceSheetData(selectedSheet), [selectedSheet]);
   const getState = useCallback((id) => guestProgress[id] || "todo", [guestProgress]);
   const tree = useProblemTree({
@@ -253,7 +274,12 @@ export default function GuestApp({ onAuthenticate }) {
     progress: guestProgress,
     getState,
     update: updateGuestProgress,
-    enabled: !dailyLogPage && !peopleSearchPage && !selectedPublicUsername && !showProfile,
+    enabled:
+      !dailyLogPage &&
+      !companyProblemsPage &&
+      !peopleSearchPage &&
+      !selectedPublicUsername &&
+      !showProfile,
     randomQuestionScope: selectedSheet?.id || null,
     storagePrefix: "momentum:guest:learning",
   });
@@ -364,6 +390,20 @@ export default function GuestApp({ onAuthenticate }) {
         </Suspense>
         {renderAccountPrompt()}
       </>
+    );
+  }
+
+  if (companyProblemsPage) {
+    return (
+      <CompanyProblemsPage
+        headerProps={headerProps}
+        theme={theme}
+        getState={getState}
+        onToggle={toggleCompanyProblem}
+        onSkip={skipCompanyProblem}
+        trackerProblemIdsBySlug={trackerProblemIdsBySlug}
+        trackerSheetId={dsaSheet?.id || "dsa"}
+      />
     );
   }
 

@@ -8,7 +8,11 @@ export function ProgressBar({ done, total }) {
   return (
     <div
       className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
+      role="progressbar"
       aria-label={`${pct}% complete`}
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={done}
     >
       <div
         className="h-full rounded-full transition-all duration-300 ease-out"
@@ -67,7 +71,9 @@ function ResourceLink({ link, title }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={
-          link.type === "article" ? `Read article for ${title}` : `Open ${title} on ${resourceLabel}`
+          link.type === "article"
+            ? `Read article for ${title}`
+            : `Open ${title} on ${resourceLabel}`
         }
         className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-200 hover:bg-rowHover hover:text-text"
       >
@@ -83,6 +89,42 @@ function ResourceLink({ link, title }) {
   );
 }
 
+function CompanyNames({ companies, title }) {
+  const visibleCompanies = companies.slice(0, 3);
+  const remainingCount = companies.length - visibleCompanies.length;
+  const visibleNames = visibleCompanies.join(", ");
+
+  return (
+    <span className="company-problems-company-list text-xs text-muted">
+      <span className="company-problems-company-preview">{visibleNames}</span>
+      {remainingCount > 0 && (
+        <>
+          <Tooltip
+            label={
+              <span className="company-problems-company-tooltip-content">
+                <strong className="mb-1 block">{title} companies</strong>
+                <span>{companies.join(", ")}</span>
+              </span>
+            }
+            tooltipClassName="company-problems-company-tooltip"
+            className="company-problems-company-more-anchor"
+            portal
+            placement="top"
+          >
+            <button
+              type="button"
+              className="font-medium text-text"
+              aria-label={`Show all ${companies.length} companies for ${title}`}
+            >
+              +{remainingCount} more
+            </button>
+          </Tooltip>
+        </>
+      )}
+    </span>
+  );
+}
+
 export const ProblemRow = memo(function ProblemRow({
   prob,
   state,
@@ -90,6 +132,8 @@ export const ProblemRow = memo(function ProblemRow({
   onSkip,
   showBuiltinMetadata = false,
   reserveLeetCodeColumn = false,
+  showCompanyMetadata = false,
+  disabled = false,
 }) {
   const isDone = state === "done";
   const isSkip = state === "skipped";
@@ -114,8 +158,23 @@ export const ProblemRow = memo(function ProblemRow({
   const youtubeLink = resourceLinks.find((link) => link.type === "youtube");
   const practiceLink = resourceLinks.find((link) => link.type === "practice");
   const difficulty = showBuiltinMetadata ? getProblemDifficulty(prob) : undefined;
-  const hasArticleColumn = Boolean(articleLink || reserveLeetCodeColumn);
-  const hasLeetCodeColumn = Boolean(leetcodeLink || reserveLeetCodeColumn);
+  const reserveResourceColumns = reserveLeetCodeColumn || showCompanyMetadata;
+  const hasArticleColumn = Boolean(articleLink || reserveResourceColumns);
+  const hasLeetCodeColumn = Boolean(leetcodeLink || reserveResourceColumns);
+  const companyNames = Array.isArray(prob.company_names)
+    ? prob.company_names
+    : prob.company_name
+      ? prob.company_name.split(", ")
+      : [];
+  const actionGridColumns = showCompanyMetadata
+    ? "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem]"
+    : showBuiltinMetadata
+      ? hasArticleColumn && hasLeetCodeColumn
+        ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]"
+        : hasArticleColumn || hasLeetCodeColumn
+          ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem]"
+          : "grid-cols-[auto_1.25rem_1.25rem]"
+      : "grid-cols-[1.25rem_1.25rem]";
 
   return (
     <div
@@ -124,6 +183,7 @@ export const ProblemRow = memo(function ProblemRow({
       <button
         type="button"
         onClick={() => onToggle(prob.id)}
+        disabled={disabled}
         role="checkbox"
         aria-checked={isDone}
         aria-label={isDone ? `Mark ${prob.title} as not done` : `Mark ${prob.title} as done`}
@@ -142,39 +202,64 @@ export const ProblemRow = memo(function ProblemRow({
         )}
       </button>
 
-      {practiceLink ? (
-        <a
-          href={practiceLink.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${prob.title} on TakeUForward`}
-          className="flex-1 text-left text-base leading-snug text-text transition-colors duration-200 hover:text-accent"
-        >
-          {prob.title}
-        </a>
-      ) : (
-        <span className="flex-1 text-left text-base leading-snug text-text">{prob.title}</span>
-      )}
+      <div className="min-w-0 flex-1">
+        {practiceLink ? (
+          <a
+            href={practiceLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${prob.title} on TakeUForward`}
+            className="text-left text-base leading-snug text-text transition-colors duration-200 hover:text-accent"
+          >
+            {prob.title}
+          </a>
+        ) : (
+          <span className="text-left text-base leading-snug text-text">{prob.title}</span>
+        )}
+        {showCompanyMetadata && <CompanyNames companies={companyNames} title={prob.title} />}
+      </div>
 
       <div
-        className={`grid flex-shrink-0 items-center gap-x-1 mobile:gap-x-0 ${
-          showBuiltinMetadata
-            ? hasArticleColumn && hasLeetCodeColumn
-              ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]"
-              : hasArticleColumn || hasLeetCodeColumn
-                ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem]"
-                : "grid-cols-[auto_1.25rem_1.25rem]"
-            : "grid-cols-[1.25rem_1.25rem]"
-        }`}
+        className={`grid flex-shrink-0 items-center gap-x-1 mobile:gap-x-0 ${actionGridColumns}`}
       >
-        {difficulty && (
-          <span
-            className={`justify-self-start rounded-md px-1 py-1 text-xs font-medium mobile:inline-flex mobile:h-6 mobile:w-6 mobile:items-center mobile:justify-center mobile:px-0 mobile:py-0 ${difficultyStyles[difficulty]}`}
+        {showCompanyMetadata && (
+          <Tooltip
+            label={
+              Number.isFinite(prob.frequency)
+                ? `Frequency: ${prob.frequency}%`
+                : "Frequency unavailable"
+            }
+            className="company-problems-frequency-anchor"
+            portal
           >
-            <span className="mobile:hidden">{difficulty}</span>
-            <span className="hidden mobile:inline" aria-hidden="true">
-              {difficulty[0]}
+            <span
+              className="company-problems-frequency"
+              aria-label={
+                Number.isFinite(prob.frequency)
+                  ? `Frequency ${prob.frequency}%`
+                  : "Frequency unavailable"
+              }
+              tabIndex={0}
+            >
+              {Number.isFinite(prob.frequency) ? `${prob.frequency}%` : "—"}
             </span>
+          </Tooltip>
+        )}
+
+        {(difficulty || showCompanyMetadata) && (
+          <span
+            className={`company-problems-difficulty justify-self-start rounded-md px-1 py-1 text-xs font-medium mobile:inline-flex mobile:h-6 mobile:w-6 mobile:items-center mobile:justify-center mobile:px-0 mobile:py-0 ${difficultyStyles[difficulty] || ""}`}
+          >
+            {difficulty ? (
+              <>
+                <span className="mobile:hidden">{difficulty}</span>
+                <span className="hidden mobile:inline" aria-hidden="true">
+                  {difficulty[0]}
+                </span>
+              </>
+            ) : (
+              <span aria-hidden="true">—</span>
+            )}
           </span>
         )}
 
@@ -204,7 +289,9 @@ export const ProblemRow = memo(function ProblemRow({
 
         <Tooltip label={isSkip ? "Unskip" : "Skip"} portal>
           <button
+            type="button"
             onClick={() => onSkip(prob.id)}
+            disabled={disabled}
             aria-label={isSkip ? `Unskip ${prob.title}` : `Skip ${prob.title}`}
             className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md transition-colors duration-200 ${isSkip ? "text-muted bg-rowHover" : "text-muted hover:text-text hover:bg-rowHover"}`}
           >

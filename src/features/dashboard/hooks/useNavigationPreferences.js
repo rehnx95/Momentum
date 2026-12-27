@@ -3,15 +3,17 @@ import { supabase } from "../../../shared/lib/supabase";
 
 export const DEFAULT_NAVIGATION_PREFERENCES = {
   tracker: true,
+  companyProblems: true,
   dailyLog: true,
   people: true,
 };
 
-const SETTINGS_COLUMNS = "show_tracker, show_daily_log, show_people";
+const SETTINGS_COLUMNS = "show_tracker, show_company_problems, show_daily_log, show_people";
 
 function mapSettings(row) {
   return {
     tracker: row?.show_tracker ?? true,
+    companyProblems: row?.show_company_problems ?? true,
     dailyLog: row?.show_daily_log ?? true,
     people: row?.show_people ?? true,
   };
@@ -19,6 +21,7 @@ function mapSettings(row) {
 
 function mapPreferenceToColumn(preference) {
   if (preference === "tracker") return "show_tracker";
+  if (preference === "companyProblems") return "show_company_problems";
   if (preference === "dailyLog") return "show_daily_log";
   if (preference === "people") return "show_people";
   return null;
@@ -86,6 +89,7 @@ export default function useNavigationPreferences(userId) {
           {
             user_id: userId,
             show_tracker: nextPreferences.tracker,
+            show_company_problems: nextPreferences.companyProblems,
             show_daily_log: nextPreferences.dailyLog,
             show_people: nextPreferences.people,
           },

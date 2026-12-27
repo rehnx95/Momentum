@@ -1,7 +1,14 @@
 import { cloneElement, useCallback, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-function Tooltip({ children, label, className = "", portal = false, placement = "top" }) {
+function Tooltip({
+  children,
+  label,
+  className = "",
+  tooltipClassName = "",
+  portal = false,
+  placement = "top",
+}) {
   const tooltipId = useId();
   const describedBy = [children.props["aria-describedby"], tooltipId].filter(Boolean).join(" ");
   const anchorRef = useRef(null);
@@ -52,7 +59,7 @@ function Tooltip({ children, label, className = "", portal = false, placement = 
       ref={portal ? tooltipRef : undefined}
       id={tooltipId}
       role="tooltip"
-      className={`app-tooltip${portal ? ` app-tooltip-portal${isVisible ? " app-tooltip-visible" : ""}` : ""}${isBottomPlacement ? " app-tooltip-bottom" : ""}`}
+      className={`app-tooltip ${tooltipClassName}${portal ? ` app-tooltip-portal${isVisible ? " app-tooltip-visible" : ""}` : ""}${isBottomPlacement ? " app-tooltip-bottom" : ""}`}
       style={
         portal
           ? {

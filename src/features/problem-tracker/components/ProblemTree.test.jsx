@@ -19,7 +19,10 @@ describe("ProblemRow", () => {
             { type: "youtube", url: "https://youtu.be/example" },
             { type: "leetcode", url: "https://leetcode.com/problems/two-sum/" },
             { type: "practice", url: "https://takeuforward.org/practice/dsa/two-sum" },
-            { type: "article", url: "https://takeuforward.org/blogs/data-structure-and-algorithm/two-sum" },
+            {
+              type: "article",
+              url: "https://takeuforward.org/blogs/data-structure-and-algorithm/two-sum",
+            },
           ],
         }}
         state="todo"
@@ -39,9 +42,7 @@ describe("ProblemRow", () => {
     const tooltipLabels = tooltips.map((tooltip) => tooltip.textContent);
 
     expect(screen.getByRole("checkbox", { name: "Mark Two Sum as done" })).toBeTruthy();
-    expect(practiceLink.getAttribute("href")).toBe(
-      "https://takeuforward.org/practice/dsa/two-sum",
-    );
+    expect(practiceLink.getAttribute("href")).toBe("https://takeuforward.org/practice/dsa/two-sum");
     expect(practiceLink.getAttribute("target")).toBe("_blank");
     expect(practiceLink.getAttribute("rel")).toBe("noopener noreferrer");
     expect(practiceLink.className).not.toContain("underline");
@@ -149,6 +150,64 @@ describe("ProblemRow", () => {
     expect(actionGroup.children[1].querySelector("a")).toBeNull();
     expect(actionGroup.children[2].querySelector("a")).toBeNull();
     expect(actionGroup.children[3].querySelector("a")).toBeNull();
+  });
+
+  it("keeps company frequency, difficulty, resource, and skip columns aligned", () => {
+    render(
+      <ProblemRow
+        prob={{
+          id: "company-two-sum",
+          title: "Two Sum",
+          company_name: "Adobe, Amazon, Apple, Atlassian",
+          company_names: ["Adobe", "Amazon", "Apple", "Atlassian"],
+          frequency: 80,
+          difficulty: "Medium",
+          links: [{ type: "leetcode", url: "https://leetcode.com/problems/two-sum/" }],
+        }}
+        state="todo"
+        onToggle={vi.fn()}
+        onSkip={vi.fn()}
+        showBuiltinMetadata
+        showCompanyMetadata
+      />,
+    );
+
+    const actionGroup = document.querySelector(".problem-row > div.grid");
+    const frequency = screen.getByLabelText("Frequency 80%");
+    const frequencyAnchor = frequency.closest(".company-problems-frequency-anchor");
+    const frequencyTooltip = document.getElementById(frequency.getAttribute("aria-describedby"));
+    const moreButton = screen.getByRole("button", {
+      name: "Show all 4 companies for Two Sum",
+    });
+    const companyTooltip = document.getElementById(moreButton.getAttribute("aria-describedby"));
+
+    expect(screen.getByText("Adobe, Amazon, Apple")).toBeTruthy();
+    expect(moreButton.textContent).toBe("+1 more");
+    expect(moreButton.className).not.toContain("underline");
+    expect(document.querySelector(".problem-row").textContent).not.toContain("Atlassian");
+    expect(companyTooltip.parentElement).toBe(document.body);
+    expect(companyTooltip.textContent).toContain("Adobe, Amazon, Apple, Atlassian");
+    fireEvent.mouseEnter(moreButton.closest(".app-tooltip-anchor"));
+    expect(companyTooltip.className).toContain("app-tooltip-visible");
+    expect(frequencyTooltip.parentElement).toBe(document.body);
+    expect(frequencyAnchor).toBeTruthy();
+    fireEvent.mouseEnter(frequency.closest(".app-tooltip-anchor"));
+    expect(frequencyTooltip.textContent).toBe("Frequency: 80%");
+    expect(screen.queryByText("Frequency 80%", { selector: ".block" })).toBeNull();
+    expect(actionGroup.className).toContain(
+      "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem]",
+    );
+    expect(actionGroup.className).toContain("gap-x-1");
+    expect(actionGroup.className).toContain("mobile:gap-x-0");
+    expect(actionGroup.children).toHaveLength(6);
+    expect(actionGroup.children[0].textContent).toBe("80%");
+    expect(actionGroup.children[1].textContent).toContain("Medium");
+    expect(actionGroup.children[2].querySelector("a")).toBeNull();
+    expect(actionGroup.children[3].querySelector("a").getAttribute("href")).toBe(
+      "https://leetcode.com/problems/two-sum/",
+    );
+    expect(actionGroup.children[4].querySelector("a")).toBeNull();
+    expect(actionGroup.children[5].querySelector("button")).toBeTruthy();
   });
 
   it("provides compact difficulty initials for mobile", () => {

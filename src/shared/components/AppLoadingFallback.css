@@ -157,6 +157,7 @@
   .sk-page { padding-inline: var(--space-6); }
 }
 .sk-v-tracker .sk-page { padding-top: var(--space-4); }
+.sk-v-practice .sk-page { padding-top: var(--space-4); }
 .sk-v-daily-log .sk-page { padding: var(--space-5) var(--space-8) var(--space-9); }
 @screen mobile {
   .sk-v-daily-log .sk-page { padding: var(--space-4) var(--space-4) var(--space-6); }
@@ -401,6 +402,49 @@
   .sk-filter-group { width: 100%; }
   .sk-filter-group .sk-bar,
   .sk-filter-group .sk-bar:last-child { flex: 1; width: auto; }
+}
+
+/* ===== Practice ===== */
+.sk-practice-head { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.sk-practice-selectors { display: flex; min-width: 0; flex: 1 1 0; gap: var(--space-2); }
+.sk-practice-dropdown { display: flex; min-width: 0; height: 2.5rem; flex: 1 1 0; align-items: center; padding-inline: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.sk-practice-dropdown .sk-bar { width: 65%; height: 0.75rem; }
+.sk-practice-head .sk-tracker-search { flex: 0 0 18rem; }
+.sk-practice-filter-set { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.sk-practice-count { width: 5.5rem; height: 0.75rem; }
+.sk-practice-actions { display: flex; gap: var(--space-1); }
+.sk-practice-actions .sk-bar { width: 2rem; height: 2rem; border-radius: var(--radius-sm); }
+.sk-practice-list { display: grid; gap: var(--space-2); }
+.sk-practice-row { display: flex; min-height: 3.5rem; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); }
+.sk-practice-check { width: 1.375rem; height: 1.375rem; flex: none; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.sk-practice-problem { display: grid; min-width: 0; flex: 1; gap: var(--space-1); }
+.sk-practice-title { width: min(75%, 22rem); height: 1rem; }
+.sk-practice-company { width: min(45%, 12rem); height: 0.6rem; }
+.sk-practice-metadata { display: grid; grid-template-columns: 3rem 3.25rem repeat(4, 1.25rem); align-items: center; gap: var(--space-1); flex: none; }
+.sk-practice-frequency { width: 2.4rem; height: 0.75rem; justify-self: end; }
+.sk-practice-difficulty { width: 2.5rem; height: 0.75rem; }
+.sk-practice-resource { width: 1.1rem; height: 1.1rem; border-radius: var(--radius-sm); }
+.sk-practice-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-4); }
+.sk-practice-pagination > .sk-bar { width: 9rem; height: 2rem; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.sk-practice-pages { display: flex; gap: var(--space-1); }
+.sk-practice-pages .sk-bar { width: 2rem; height: 2rem; }
+.sk-practice-pages .sk-bar.is-active { background: var(--surface-hover); }
+@screen mobile {
+  .sk-practice-head { align-items: stretch; }
+  .sk-practice-selectors { flex: 1 1 100%; }
+  .sk-practice-head .sk-tracker-search { flex: 1 1 100%; width: 100%; }
+  .sk-practice-controls { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "filters" "bulk"; }
+  .sk-practice-filter-set { display: grid; grid-area: filters; }
+  .sk-practice-controls .sk-filter-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-width: 0; }
+  .sk-practice-controls .sk-filter-group .sk-bar,
+  .sk-practice-controls .sk-filter-group .sk-bar:last-child { width: auto; }
+  .sk-practice-count { margin-left: auto; }
+  .sk-practice-controls .sk-grow { display: none; }
+  .sk-practice-actions { grid-area: bulk; }
+  .sk-practice-row { gap: var(--space-2); padding-inline: var(--space-3); }
+}
+@media (max-width: 520px) {
+  .sk-practice-selectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ===== Daily Log: shared ===== */

@@ -3,6 +3,8 @@ const routeLoaders = {
   "/profile": () => import("../../features/profile/pages/ProfilePage"),
   "/people": () => import("../../features/people/PeopleSearchPage"),
   "/daily-log": () => import("../../features/daily-log/components/DailyTracker"),
+  "/practice": () => import("../../features/company-problems/CompanyProblemsPage"),
+  "/companies": () => import("../../features/company-problems/CompanyProblemsPage"),
 };
 const publicProfileLoader = () => import("../../features/people/PublicProfilePage");
 
@@ -29,8 +31,16 @@ export function preconnectBackend() {
 }
 
 export function preloadForPath(pathname) {
-  if (!hasCachedAccount()) return;
-  safe(() => import("../../features/dashboard/AuthenticatedApp"));
   if (routeLoaders[pathname]) safe(routeLoaders[pathname]);
   else if (/^\/(?:user|u)\/[A-Za-z0-9-]{3,48}\/?$/.test(pathname)) safe(publicProfileLoader);
+
+  if (pathname === "/practice" || pathname === "/companies") {
+    safe(() =>
+      import("../../features/company-problems/data/companyProblemDatabase").then(
+        ({ loadCompanyProblemDatabase }) => loadCompanyProblemDatabase(),
+      ),
+    );
+  }
+  if (!hasCachedAccount()) return;
+  safe(() => import("../../features/dashboard/AuthenticatedApp"));
 }

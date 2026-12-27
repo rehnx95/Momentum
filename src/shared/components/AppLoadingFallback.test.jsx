@@ -44,6 +44,50 @@ describe("AppLoadingFallback tracker", () => {
     expect(progressCard.textContent).not.toMatch(/\b(Easy|Medium|Hard|Solved)\b|Med\./);
     expect(progressCard.querySelectorAll(".sk-difficulty-box")).toHaveLength(3);
     expect(progressCard.querySelectorAll(".sk-difficulty-box .sk-bar")).toHaveLength(6);
+    expect(progressCard.querySelector(".sk-reset")).not.toBeNull();
+  });
+
+  it("matches the Practice layout and active navigation state", () => {
+    const previousPath = window.location.pathname;
+    window.history.replaceState({}, "", "/practice");
+
+    try {
+      const { container } = render(<AppLoadingFallback />);
+
+      expect(container.querySelector(".sk-v-practice .sk-practice")).not.toBeNull();
+      expect(container.querySelectorAll(".sk-practice-dropdown")).toHaveLength(3);
+      expect(container.querySelectorAll(".sk-practice-row")).toHaveLength(8);
+      expect(container.querySelector(".sk-practice-count").parentElement.className).toContain(
+        "sk-practice-actions",
+      );
+      expect(
+        container.querySelectorAll(".sk-practice-row .sk-practice-resource"),
+      ).toHaveLength(32);
+      expect(
+        container.querySelector(".sk-practice .sk-side-card .sk-reset.sk-bar"),
+      ).toBeNull();
+      expect(
+        container.querySelector(".sk-practice .sk-side-card .sk-reset[aria-hidden='true']"),
+      ).not.toBeNull();
+      expect(container.querySelector(".sk-practice-pagination")).not.toBeNull();
+      expect(container.querySelectorAll(".sk-nav .sk-bar")).toHaveLength(5);
+      expect(container.querySelectorAll(".sk-nav .sk-bar.is-active")).toHaveLength(1);
+      expect(container.querySelectorAll(".sk-mobile-item.is-active")).toHaveLength(1);
+    } finally {
+      window.history.replaceState({}, "", previousPath);
+    }
+  });
+
+  it("uses the Practice skeleton for the legacy Companies route", () => {
+    const previousPath = window.location.pathname;
+    window.history.replaceState({}, "", "/companies");
+
+    try {
+      const { container } = render(<AppLoadingFallback />);
+      expect(container.querySelector(".sk-v-practice .sk-practice")).not.toBeNull();
+    } finally {
+      window.history.replaceState({}, "", previousPath);
+    }
   });
 
   it("matches the profile skeleton heatmap and sheet actions to the real layout", () => {

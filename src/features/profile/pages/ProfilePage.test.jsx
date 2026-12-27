@@ -109,7 +109,12 @@ describe("ProfilePage navigation preferences", () => {
       dailyStreak: 0,
       headerProps: {},
       longestStreak: 0,
-      navigationPreferences: { tracker: true, dailyLog: true, people: false },
+      navigationPreferences: {
+        tracker: true,
+        companyProblems: true,
+        dailyLog: true,
+        people: false,
+      },
       onNavigationVisibilityChange,
       profileProblemsSolved: 0,
       profileProblemsTotal: 0,
@@ -131,10 +136,12 @@ describe("ProfilePage navigation preferences", () => {
 
     // Check that navigation tabs are in the profile card
     const trackerTab = screen.getByRole("button", { name: "Tracker" });
+    const practiceTab = screen.getByRole("button", { name: "Practice" });
     const activityLogTab = screen.getByRole("button", { name: "Activity Log" });
     const peopleTab = screen.getByRole("button", { name: "People" });
 
     expect(trackerTab).toBeTruthy();
+    expect(practiceTab).toBeTruthy();
     expect(activityLogTab).toBeTruthy();
     expect(peopleTab).toBeTruthy();
 
@@ -142,7 +149,7 @@ describe("ProfilePage navigation preferences", () => {
     expect(profileCard.contains(trackerTab)).toBe(true);
 
     // Test toggling a tab
-    fireEvent.click(trackerTab);
-    expect(onNavigationVisibilityChange).toHaveBeenCalledWith("tracker", false);
+    fireEvent.click(practiceTab);
+    expect(onNavigationVisibilityChange).toHaveBeenCalledWith("companyProblems", false);
   });
 });

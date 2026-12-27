@@ -1,12 +1,15 @@
 # Momentum architecture
 
-Momentum is a browser-based React single-page application for learning tracks, daily time tracking, and progress insights. The same product shell serves guests and signed-in users: guests explore built-in tracks and record browser-local activity, while accounts add cloud sync, track management, and community features. Supabase provides identity and PostgreSQL. Vercel serves the static build and runs two small serverless functions. The React source and the timestamped SQL migrations are the implementation references; this guide explains how they fit together.
+Momentum is a browser-based React application that brings learning tracks, company interview practice, daily activity, and progress insights into one product. Guests can explore built-in content and keep work in their browser; signed-in users gain account-backed sync, personal tracks, and community features. Supabase provides identity and PostgreSQL, while Vercel serves the static application and serverless endpoints. This guide describes how the product's data, screens, and services work together.
 
 ## 1. System overview
 
 ```mermaid
 flowchart LR
   visitor[Visitor] --> app["React 18 SPA (Vite build)"]
+  source["Track text + company CSVs"] --> tools["Node data generators"]
+  tools --> assets["Generated track + Practice JSON"]
+  assets --> app
   app -->|Browser-local state| local["localStorage"]
   app -->|OAuth, password, session| auth[Supabase Auth]
   app -->|Authenticated queries and RPCs| data[Supabase Data API]
@@ -19,6 +22,7 @@ flowchart LR
 | Component | Responsibility |
 | --- | --- |
 | React app | Screens, interaction state, client validation, feature data access |
+| Generated content | Versioned learning-track JSON and company-question data served as app assets |
 | Supabase Auth | Google OAuth, email/password, session restore |
 | Supabase Data API | Authenticated queries and RPC calls (the only database boundary) |
 | PostgreSQL | Owned records, RLS, triggers, curated cross-user SQL functions |
@@ -47,16 +51,19 @@ api/                 Vercel functions: search, auth/username-login
 docs/                Architecture, screenshots
 public/              Manifest, service worker, icons, assetlinks
 scripts/             Track conversion and LeetCode link tooling
-source/              Editable text sources for built-in tracks
+source/              Editable track text and company-question source files
+  company-problems/  Company/duration CSVs and resource-link CSVs
 src/
   features/
     activity/        Heatmap, sleep/activity chart, summaries
     auth/            Sign-in, onboarding, session lifecycle
+    company-problems/ Practice collection, custom additions, linked progress
     daily-log/       Day editor, Full Log, Trends, timers, persistence
     dashboard/       Guest and signed-in composition, navigation, tracker screen
     people/          Username search and public profiles
     problem-tracker/ Problem tree, filters, progress persistence
     profile/         Owner profile, metrics, backup, settings
+    notifications/   Web Push subscription preferences
     sheets/          Built-in and uploaded tracks
     testing/         Test-mode sample-data tools
   pwa/               Launch, share, file, sync, push integration
@@ -97,6 +104,8 @@ The app uses the History API and a `popstate` listener instead of a router libra
 | Path | Screen |
 | --- | --- |
 | `/` | Tracker |
+| `/practice` | Company interview question collection |
+| `/companies` | Compatibility alias for Practice |
 | `/daily-log` | Daily Log, Full Log, Trends |
 | `/people` | Username search |
 | `/user/:username`, `/u/:username` | Public profile |
@@ -105,8 +114,8 @@ The app uses the History API and a `popstate` listener instead of a router libra
 | `/api/search?q=` | Username search function |
 | `/api/auth/username-login` | Username sign-in |
 
-The Tracker, Daily Log, and Profile are available in both unauthenticated and
-authenticated experiences. `GuestApp` and `AuthenticatedApp` compose the
+Tracker, Practice, Daily Log, and Profile are available in both unauthenticated
+and authenticated experiences. `GuestApp` and `AuthenticatedApp` compose the
 shared feature screens with different data adapters. People search and
 account-management actions require sign-in and show an account prompt when
 selected by an unauthenticated visitor.
@@ -120,6 +129,9 @@ account data.
 | Data | Guest adapter | Account adapter | Authority |
 | --- | --- | --- | --- |
 | Built-in problem progress | `momentum:guest:progress` and `momentum:guest:completed-on` in `localStorage` | `useProgress`, local cache and offline outbox | PostgreSQL after sync |
+| Practice catalog | Generated JSON asset, cached in memory after loading | Same generated JSON asset, cached in memory after loading | Versioned repository data |
+| Custom Practice problems | `momentum:guest:company-problems` in `localStorage` | `user_company_problems` through Supabase | Browser or PostgreSQL |
+| Practice view state | Guest-scoped `localStorage` | User-scoped `localStorage` | Browser; not synced between devices |
 | Selected built-in sheet | `momentum:guest:selected-sheet` | User sheet library selection | Browser |
 | Daily activity and timer | Guest Daily Log, timer, color, and view keys in `localStorage` | `useDailyLog`, per-day cache, offline outbox | `daily_logs` and activity-color records |
 | Display and tracker controls | Theme and guest-prefixed tracker state | Theme and view caches; navigation visibility in `user_settings` | Browser and PostgreSQL |
@@ -147,6 +159,8 @@ devices or migrate into an account automatically.
 - **Rendering.** Problem, subsection, and step rows are memoized. Stable progress callbacks and memoized difficulty summaries avoid re-rendering unchanged tracker rows when one problem changes.
 - **Activity counts.** A database trigger maintains `activity_log` in the same transaction as progress changes. Streaks and heatmaps derive from solved progress.
 - **Backup.** Export writes `done` and `skipped` states per sheet. Import matches by namespaced ID, local ID plus title, or an unambiguous normalized title; unmatched and ambiguous records are ignored.
+- **Practice library.** The source dataset is maintained under `source/company-problems/` and built by `npm run build-company-database` into `src/features/company-problems/data/company-problems.json`. The current generated snapshot contains 3,399 unique LeetCode problems, 659 companies, five duration bands, and 39,904 company/duration frequency records. The generator merges records by LeetCode identity, retains frequency by company and duration, and joins available practice, article, and YouTube URLs. The browser fetches and validates this asset once per page session; route hover/focus can preload both the screen and its data.
+- **Shared Practice progress.** Practice is a flat, searchable collection with company and duration filters, frequency sorting, status/skip filters, and pagination. Matching LeetCode slugs resolve to the corresponding built-in DSA problem ID, so done/skipped state is shared with Tracker; unmatched items use Practice-scoped IDs. Guest additions stay in local storage, while signed-in additions are stored in `user_company_problems`.
 
 ### 5.2 Daily Log, Full Log, Trends
 
@@ -171,7 +185,8 @@ Edit -> validate intervals -> update state and per-day cache
 - The owner profile combines identity, per-sheet completion, streaks, recent accepted problems, a yearly heatmap, and backup controls (`useProfileMetrics`, `useProgressBackup`).
 - Navigation visibility is stored per user in `user_settings` and loaded by
   `useNavigationPreferences`; the migration adds `show_tracker`,
-  `show_daily_log`, and `show_people` with enabled defaults.
+  `show_company_problems`, `show_daily_log`, and `show_people` with enabled
+  defaults.
 - Search calls `GET /api/search?q=<prefix>`. The function checks the prefix (3 to 48 letters, digits, hyphens), requires a bearer token, validates it, calls `search_public_profiles` in that user's context, and returns at most five `{ username, name }` results with `private, no-store` caching.
 - Public profiles are visible to signed-in users only. They use purpose-built RPCs (`get_public_profile`, `get_public_activity`) rather than broad table reads. They expose names, usernames, solved and skipped counts, sheet summaries, recent accepted items, streaks, and activity aggregates. Email addresses, raw uploaded sheet JSON, and detailed Daily Log records are not exposed.
 - The client caches public profiles for 60 seconds (20 entries) and refreshes the heatmap every 15 seconds while visible.
@@ -184,7 +199,7 @@ Usernames are 3 to 20 characters: lowercase letters, numbers, and hyphens. Uniqu
 
 - **Outbox.** Offline-capable writes go through `offlineMutationStore` (IndexedDB, with `localStorage` fallback) and are replayed by `offlineSync`. Entries are keyed `userId:type:entityId` and replayed idempotently. Types: `progress`, `daily-log`, `daily-log-slot`, `activity-color`, `delete-daily-logs`.
 - **Sync triggers.** Sync runs on reconnect, when the tab becomes visible, after local writes, and from the header's "Sync now" action. `OfflineSyncStatus` shows connection state and pending counts. Daily-log syncs return conflicts instead of overwriting.
-- **Service worker.** `sw.js` precaches the app shell and the Tracker and Daily Log chunks from `manifest.json`. Navigation is network-first with a cached-shell fallback, and `/assets/` is cache-first. Same-origin only; `/api/` and Supabase requests are never cached. Offline use requires a prior online sign-in on the same device.
+- **Service worker.** `sw.js` eagerly precaches the app shell, authenticated composition, and Daily Log chunk from `manifest.json`. Other successful `/assets/` requests—including the lazily loaded Practice screen and its generated database—are cached at runtime. Navigation is network-first with a cached-shell fallback; `/api/` and Supabase requests are never cached. Offline use requires prior online access on the same device.
 - **Install surface.** The manifest declares shortcuts, a share target, a `.txt` file handler, and a `web+momentum` protocol handler; `pwaIntegration` consumes them. Push and background-sync handlers exist in the worker and the client helper, but push needs a sender you provide. `.well-known/assetlinks.json` supports the Android wrapper.
 - **Not guaranteed.** Edits made offline are not guaranteed to survive if the browser clears storage. Sign-in, search, sheet management, and public profiles need a connection.
 
@@ -201,7 +216,8 @@ Migrations in `supabase/migrations/` are authoritative for exact SQL.
 | `activity_log` | Per-date solved counts, trigger-maintained |
 | `daily_logs` | Per-date sleep, wake, activity slots, `updated_at` |
 | `activity_color_assignments` | Per-user activity-name to color |
-| `user_settings` | Per-user navigation visibility (`show_tracker`, `show_daily_log`, `show_people`); older settings fields remain legacy |
+| `user_company_problems` | User-created Practice entries, protected by owner-scoped RLS |
+| `user_settings` | Per-user navigation visibility (`show_tracker`, `show_company_problems`, `show_daily_log`, `show_people`); older settings fields remain legacy |
 
 Key functions: `is_username_available`, `search_public_profiles`, `get_public_profile`, `get_public_activity`, `ensure_builtin_sheet_copies`, `restore_builtin_dsa_sheet`, `delete_user_sheet`, `sync_builtin_sheet_data`, `get_or_assign_activity_color`, `set_activity_color`.
 
@@ -212,6 +228,8 @@ Account-owned rows use user IDs with cascading foreign keys. Indexes cover owner
 ## 8. Security and privacy
 
 - RLS protects every owned table using the authenticated user's ID.
+- Custom Practice rows are readable and insertable only by their owner; guest
+  additions remain in browser storage and are not sent to Supabase.
 - Cross-user reads happen only through SQL functions with explicit return shapes, `SECURITY DEFINER`, a fixed `search_path`, and grants restricted to `authenticated`.
 - The frontend contains only public values: `VITE_SUPABASE_URL`, the publishable key, and (when push is configured) `VITE_VAPID_PUBLIC_KEY`. The service-role key is server-only and never uses a `VITE_` prefix.
 - VAPID private keys and the scheduler secret are Supabase Edge Function/Vault secrets; they must never be exposed to the browser.

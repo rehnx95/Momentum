@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "convert-sheet": "node scripts/convert-sheet.cjs",
     "convert-sheets": "node scripts/convert-sheet.cjs --all",
+    "build-company-database": "node scripts/build-company-problem-database.cjs",
     "create-links": "node scripts/create_link.js",
     "verify-links": "node scripts/verify_links.js"
   },

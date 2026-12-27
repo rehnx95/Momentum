@@ -1,4 +1,14 @@
-import { ClipboardList, LayoutList, LogOut, Moon, Sun, User, UserPlus, Users } from "lucide-react";
+import {
+  ClipboardList,
+  Code2,
+  LayoutList,
+  LogOut,
+  Moon,
+  Sun,
+  User,
+  UserPlus,
+  Users,
+} from "lucide-react";
 import MomentumBrand from "./MomentumBrand";
 import OfflineSyncStatus from "./OfflineSyncStatus";
 import DailyPushButton from "../../features/notifications/components/DailyPushButton";
@@ -8,6 +18,7 @@ import { preloadForPath } from "../lib/preload";
 
 const NAV = [
   { id: "tracker", label: "Tracker", path: "/tracker", icon: LayoutList },
+  { id: "company-problems", label: "Practice", path: "/practice", icon: Code2 },
   { id: "daily-log", label: "Activity Log", path: "/daily-log", icon: ClipboardList },
   { id: "people", label: "People", path: "/people", icon: Users },
   { id: "profile", label: "Profile", path: "/profile", icon: User },
@@ -31,6 +42,7 @@ export default function AppHeader({
     ({ id }) =>
       id === "profile" ||
       (id === "tracker" && (navigationPreferences?.tracker ?? true)) ||
+      (id === "company-problems" && (navigationPreferences?.companyProblems ?? true)) ||
       (id === "daily-log" && (navigationPreferences?.dailyLog ?? true)) ||
       (id === "people" && (navigationPreferences?.people ?? true)),
   );

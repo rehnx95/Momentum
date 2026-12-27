@@ -38,6 +38,7 @@ describe("useNavigationPreferences", () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.preferences).toEqual({
       tracker: false,
+      companyProblems: true,
       dailyLog: true,
       people: false,
     });
@@ -50,6 +51,7 @@ describe("useNavigationPreferences", () => {
       {
         user_id: "user-1",
         show_tracker: false,
+        show_company_problems: true,
         show_daily_log: false,
         show_people: false,
       },

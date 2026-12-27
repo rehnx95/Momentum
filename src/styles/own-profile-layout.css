@@ -126,20 +126,25 @@
 
 .own-profile-layout .profile-navigation-tabs-list {
   display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: 100%;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1);
 }
 
 .own-profile-layout .profile-nav-tab {
   display: inline-flex;
+  flex: 1 0 auto;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -167,6 +172,30 @@
   flex-shrink: 0;
   width: 14px;
   height: 14px;
+}
+
+.own-profile-layout .profile-nav-tab span {
+  flex: none;
+}
+
+@media (min-width: 1024px) {
+  .own-profile-layout .profile-navigation-tabs-list { gap: var(--space-1); }
+  .own-profile-layout .profile-nav-tab {
+    gap: 0.125rem;
+    padding-inline: 0.125rem;
+    font-size: var(--font-size-xs);
+  }
+  .own-profile-layout .profile-nav-tab svg { width: 12px; height: 12px; }
+}
+
+@media (max-width: 639px) {
+  .own-profile-layout .profile-navigation-tabs-list { gap: var(--space-1); }
+  .own-profile-layout .profile-nav-tab {
+    gap: 0.125rem;
+    padding-inline: 0.125rem;
+    font-size: 0.625rem;
+  }
+  .own-profile-layout .profile-nav-tab svg { width: 11px; height: 11px; }
 }
 
 .own-profile-layout .profile-sheet-progress-inline {

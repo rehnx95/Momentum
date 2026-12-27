@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import AppHeader from "../../shared/components/AppHeader";
 import AppLoadingFallback from "../../shared/components/AppLoadingFallback";
 import TrackerDashboard from "./TrackerDashboard";
+import CompanyProblemsPage from "../company-problems/CompanyProblemsPage";
 import "../../styles/dashboard.css";
 import "../../styles/tracker-layout.css";
 import "../../styles/responsive/dashboard.css";
@@ -24,6 +25,7 @@ export default function AuthenticatedScreens({ context }) {
     chipActive,
     collapseAll,
     copiedProfileLink,
+    companyProblemsPage,
     copyPublicProfileLink,
     dailyLogPage,
     dailyStreak,
@@ -38,6 +40,10 @@ export default function AuthenticatedScreens({ context }) {
     handleRemoveSheet,
     handleSkip,
     handleToggle,
+    handleCompanyToggle,
+    handleCompanySkip,
+    companyProgressReady,
+    getState,
     handleUploadSheet,
     headerProps,
     hideSkipped,
@@ -107,6 +113,8 @@ export default function AuthenticatedScreens({ context }) {
     todayDateKey,
     todoCount,
     totalProblems,
+    trackerProblemIdsBySlug,
+    trackerSheetId,
     suggestRandomQuestion,
     toggleStep,
     toggleSub,
@@ -127,11 +135,20 @@ export default function AuthenticatedScreens({ context }) {
           ? "Edit profile"
           : dailyLogPage
             ? "Activity Log"
-            : showProfile
-              ? "Profile"
-              : "Tracker";
+            : companyProblemsPage
+              ? "Practice"
+              : showProfile
+                ? "Profile"
+                : "Tracker";
     document.title = `${label} | Momentum`;
-  }, [dailyLogPage, peopleSearchPage, selectedPublicUsername, showProfile, showSettings]);
+  }, [
+    companyProblemsPage,
+    dailyLogPage,
+    peopleSearchPage,
+    selectedPublicUsername,
+    showProfile,
+    showSettings,
+  ]);
 
   if (peopleSearchPage) {
     return (
@@ -217,6 +234,22 @@ export default function AuthenticatedScreens({ context }) {
         </div>
         {renderDialog()}
       </>
+    );
+  }
+
+  if (companyProblemsPage) {
+    return (
+      <CompanyProblemsPage
+        headerProps={headerProps}
+        theme={theme}
+        userId={user.id}
+        getState={getState}
+        onToggle={handleCompanyToggle}
+        onSkip={handleCompanySkip}
+        trackerProblemIdsBySlug={trackerProblemIdsBySlug}
+        trackerSheetId={trackerSheetId}
+        progressReady={companyProgressReady}
+      />
     );
   }
 

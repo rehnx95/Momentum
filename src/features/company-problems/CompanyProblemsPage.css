@@ -1,0 +1,212 @@
+.company-problems-selectors {
+  display: flex;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.company-problems-count {
+  flex: none;
+  white-space: nowrap;
+}
+
+.company-problems-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+.company-problems-page-size {
+  width: 9rem;
+  flex: 0 0 9rem;
+}
+
+.company-problems-pagination-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.company-problems-page-button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.company-problems-page-ellipsis {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  place-items: center;
+  color: var(--muted);
+}
+
+.company-problems-filter .custom-dropdown-trigger {
+  justify-content: flex-start;
+}
+
+.company-problems-filter .custom-dropdown-value {
+  flex: 1;
+}
+
+.company-problems-filter .custom-dropdown-trigger > svg:last-child {
+  margin-left: auto;
+}
+
+.company-problems-filter .custom-dropdown-menu,
+.company-problems-page-size .custom-dropdown-menu,
+.company-problem-form-dropdown .custom-dropdown-menu {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.company-problems-filter-company,
+.company-problems-filter-duration,
+.company-problems-filter-sort {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.company-problem-dialog {
+  width: min(100%, 34rem);
+  max-height: min(90vh, 50rem);
+  overflow-y: auto;
+}
+
+.company-problem-form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.company-problem-form label {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+}
+
+.company-problem-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.company-problem-form-dropdown {
+  width: 100%;
+}
+
+.company-problem-form-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+}
+
+.company-problems-progress {
+  width: 100%;
+}
+
+.company-problems-frequency {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  cursor: help;
+}
+
+.company-problems-frequency-anchor {
+  width: 3rem;
+}
+
+.company-problems-company-list {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.company-problems-company-preview {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-problems-company-more-anchor {
+  flex: none;
+}
+
+.company-problems-difficulty {
+  justify-self: center;
+}
+
+.app-tooltip.company-problems-company-tooltip {
+  max-width: min(24rem, calc(100vw - 1rem));
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.company-problems-company-tooltip-content {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 520px) {
+  .company-problems-selectors {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .company-problems-filter .custom-dropdown-trigger {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+
+  .company-problems-filter .custom-dropdown-trigger > svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+
+  .company-problems-pagination {
+    flex-wrap: wrap;
+  }
+
+  .company-problems-filter {
+    width: 100%;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .company-problem-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

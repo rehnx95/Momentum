@@ -50,6 +50,14 @@ describe("useAuthenticatedNavigation", () => {
     act(() => navigation.navigateTo("/daily-log"));
     expect(navigation.dailyLogPage).toBe(true);
 
+    act(() => navigation.navigateTo("/practice"));
+    expect(navigation.companyProblemsPage).toBe(true);
+    expect(window.location.pathname).toBe("/practice");
+
+    act(() => navigation.navigateTo("/companies"));
+    expect(navigation.companyProblemsPage).toBe(true);
+    expect(window.location.pathname).toBe("/practice");
+
     act(() => navigation.openPublicProfile("Rehan"));
     expect(navigation.selectedPublicUsername).toBe("rehan");
 

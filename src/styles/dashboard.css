@@ -33,6 +33,9 @@
 .tracker-dashboard-shell:not([data-theme="light"])
   .dashboard-content
   input[aria-label="Search problems"],
+.tracker-dashboard-shell:not([data-theme="light"])
+  .dashboard-content
+  input[aria-label="Search practice problems"],
 .tracker-dashboard-shell:not([data-theme="light"]) .tracker-side button {
   background-color: var(--page) !important;
 }
@@ -277,12 +280,20 @@
 
 /* tracker-progress-theme */
 .tracker-dashboard-shell:not([data-theme="light"]) .tracker-sheet-progress,
-.tracker-dashboard-shell:not([data-theme="light"]) .tracker-sheet-progress .rounded-lg.bg-\[var\(--surface-raised\)\],
-.tracker-dashboard-shell:not([data-theme="light"]) .tracker-sheet-progress .rounded-lg.bg-\[var\(--surface-hover\)\] {
+.tracker-dashboard-shell:not([data-theme="light"])
+  .tracker-sheet-progress
+  .rounded-lg.bg-\[var\(--surface-raised\)\],
+.tracker-dashboard-shell:not([data-theme="light"])
+  .tracker-sheet-progress
+  .rounded-lg.bg-\[var\(--surface-hover\)\] {
   background-color: var(--page) !important;
 }
 .tracker-dashboard-shell[data-theme="light"] .tracker-sheet-progress,
-.tracker-dashboard-shell[data-theme="light"] .tracker-sheet-progress .rounded-lg.bg-\[var\(--surface-raised\)\],
-.tracker-dashboard-shell[data-theme="light"] .tracker-sheet-progress .rounded-lg.bg-\[var\(--surface-hover\)\] {
+.tracker-dashboard-shell[data-theme="light"]
+  .tracker-sheet-progress
+  .rounded-lg.bg-\[var\(--surface-raised\)\],
+.tracker-dashboard-shell[data-theme="light"]
+  .tracker-sheet-progress
+  .rounded-lg.bg-\[var\(--surface-hover\)\] {
   background-color: var(--surface) !important;
 }

@@ -19,6 +19,36 @@ const guestFixtures = vi.hoisted(() => ({
       },
     ],
   },
+  practiceCollection: {
+    schema_version: 3,
+    companies: [{ id: "alpha", name: "Alpha" }],
+    durations: [{ id: "all", label: "All" }],
+    problems: [
+      {
+        id: "1",
+        progress_id: "two-sum",
+        title: "Two Sum",
+        leetcode_url: "https://leetcode.com/problems/two-sum/",
+        practice_url: null,
+        article_url: null,
+        youtube_url: null,
+        difficulty: "Easy",
+        companies: { alpha: { all: { frequency: 50 } } },
+      },
+    ],
+  },
+}));
+
+vi.mock("../company-problems/hooks/useCompanyProblemCollection", () => ({
+  default: () => ({
+    collection: guestFixtures.practiceCollection,
+    customProblems: [],
+    loading: false,
+    saving: false,
+    error: "",
+    setError: vi.fn(),
+    addProblem: vi.fn(),
+  }),
 }));
 
 vi.mock("../sheets/data/bootstrapBuiltInSheets", () => ({
@@ -72,6 +102,22 @@ describe("GuestApp", () => {
     expect(await screen.findByRole("checkbox", { name: "Mark Two Sum as not done" })).toBeTruthy();
     expect(screen.getByRole("img", { name: "1 of 1 problems solved, 0 skipped" })).toBeTruthy();
     expect(onAuthenticate).not.toHaveBeenCalled();
+  });
+
+  it("updates the Practice progress count when a guest solves a problem", async () => {
+    window.history.replaceState({}, "", "/practice");
+    render(<GuestApp onAuthenticate={vi.fn()} />);
+
+    const search = screen.getByRole("textbox", { name: "Search practice problems" });
+    fireEvent.change(search, { target: { value: "Two Sum" } });
+    const checkbox = await screen.findByRole("checkbox", { name: "Mark Two Sum as done" });
+    const progressGauge = screen.getByRole("img", { name: /problems solved/ });
+    const initialProgress = progressGauge.getAttribute("aria-label");
+    expect(initialProgress).toBe("0 of 1 problems solved, 0 skipped");
+
+    fireEvent.click(checkbox);
+
+    expect(await screen.findByRole("img", { name: "1 of 1 problems solved, 0 skipped" })).toBeTruthy();
   });
 
   it("keeps the guest People prompt closed after restoring focus to search", async () => {

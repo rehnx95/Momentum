@@ -1,67 +1,88 @@
 # Momentum
 
-### A personal workspace for learning, daily routines, and steady progress.
+### Your workspace for interview prep, daily focus, and visible progress.
 
-Momentum brings study roadmaps, time tracking, and progress insights together in
-one responsive app. Explore built-in tracks without an account, or sign in to
-sync your work, manage personal tracks, and connect with other learners.
+Built for students preparing for interviews and learners who want to make
+steady progress without juggling a roadmap, timer, and activity log across
+separate tools, Momentum brings the whole routine into one responsive app.
+Start exploring as a guest, then sign in when you want your work synced across
+devices.
 
-[**Open Momentum**](https://momentum-rehnx.vercel.app/) ·
-[Browse screenshots](#screenshots) ·
-[Developer setup](#run-momentum-locally)
+[Open the live app](https://momentum-rehnx.vercel.app/) ·
+[Explore screenshots](#screenshots) ·
+[Read the architecture](./docs/architecture.md) ·
+[Run it locally](#run-momentum-locally)
 
 [![CI](https://github.com/rehnx95/Momentum/actions/workflows/ci.yml/badge.svg)](https://github.com/rehnx95/Momentum/actions/workflows/ci.yml)
 
-## Features
+> **Plan your learning. Protect your focus. Make progress you can see.**
 
-### Learning tracks and problem tracker
+## What you can do
 
-- Follow the **DSA roadmap** (514 problems across 18 steps) or **Backend
-  roadmap** (153 problems across 14 steps), or upload your own plain-text
-  learning track.
-- Track each problem as to do, done, or skipped. Search and filter your list,
-  and pick a random problem from the items that match your filters. DSA rows
-  also link to each problem's available YouTube explanation, LeetCode page,
-  practice page, or article.
-- See completion and difficulty progress. Import, export, or reset progress
-  for a track.
+### Learn with a plan
 
-### Daily Log and timers
+Work through the **DSA roadmap** (514 problems across 18 steps), the **Backend
+roadmap** (153 problems across 14 steps), or bring your own plain-text track.
+Mark problems to do, done, or skipped; search, filter, and pick a random
+problem from the set you are currently studying. Track completion and
+difficulty progress, and back up or restore progress when you need to.
 
-- Log study, work, exercise, sleep, and other activities with timed entries,
-  quick-log actions, live timers, and customizable activity colors. Entries
-  autosave, with validation for time ranges and warnings for overlaps.
+### Prepare with company questions
 
-### Full Log and Trends
+The **Practice** library brings company interview questions into one searchable
+collection: **3,399 unique problems across 659 companies**, five duration
+ranges, and company-specific frequency records. Filter by company and duration,
+sort by frequency, and open available LeetCode, practice, article, and YouTube
+resources.
 
-- **Full Log** reviews each day's activities, sleep, and untracked time.
-- **Trends** compares recent 7- or 30-day periods, averages, and weekly totals.
+Practice and Tracker share solve/skip progress for matching DSA problems.
+Add your own problems as a guest or signed-in user; guest additions stay in
+your browser, while signed-in additions are saved to your account.
 
-### Profile and personalization
+### Build a consistent routine
 
-- Review learning progress, streaks, recent activity, and a yearly heatmap.
-- Back up and restore track progress, update your name and username, and choose
-  which app sections appear in navigation.
-- Customize the theme and activity colors. When Web Push is configured, enable
-  a daily reminder from Profile; it arrives at 11:00 PM in each subscribed
-  device's local timezone and opens the Daily Log.
+- **Daily Log:** Record study, work, exercise, sleep, and other activities with
+  timed entries, quick-log actions, live timers, and customizable colors.
+  Entries autosave, time ranges are validated, and overlapping activities are
+  flagged.
+- **Full Log:** Review past days, activity distribution, sleep, and untracked
+  time.
+- **Trends:** Compare recent 7- or 30-day periods, averages, and weekly totals.
+- **Profile:** Follow streaks, review a yearly activity heatmap and recent
+  progress, manage backups, customize the theme and activity colors, and
+  choose which sections appear in navigation. When Web Push is configured,
+  opt in to a daily reminder at 11 PM in the device's local timezone that
+  opens the Daily Log.
+- **People and public profiles:** Signed-in learners can find people by
+  username and view public progress. Email addresses and private Daily Log
+  entries are not exposed.
 
-### People search and public profiles
+### Keep your work yours
 
-Signed-in users can find learners by username and view their learning summaries
-and activity insights. Public profiles do not expose email addresses or private
-Daily Log entries.
+Explore built-in tracks without an account. Sign in with Google or email and
+password to sync progress, manage personal tracks, and use community features.
+Existing accounts can also sign in by username; guest data stays in the current
+browser and does not silently migrate into an account.
+Momentum is installable as a **Progressive Web App**; its app shell and
+previously loaded assets remain available offline, and supported offline edits
+are queued for sync when connectivity returns. The feedback shortcut opens a
+pre-addressed email draft.
 
-### Guest mode, accounts, and offline access
+## Engineering highlights
 
-Explore tracks as a guest and save work in the current browser, or sign in with
-Google or email and password to sync across devices. Existing accounts can also
-sign in by username; guest data is not synced to an account.
-
-Install Momentum as a **Progressive Web App** on desktop or mobile. After
-signing in online, the app shell and key screens remain available offline, and
-offline edits are queued for sync when connectivity returns. The feedback
-shortcut opens a pre-addressed email draft.
+- **One product for guests and accounts:** shared screens use separate local
+  and cloud persistence adapters, keeping the experience consistent without
+  mixing guest and account data.
+- **Reliable progress:** stable problem IDs preserve progress as built-in
+  tracks evolve; shared IDs keep Tracker and Practice aligned.
+- **Offline-aware data flows:** queued writes replay safely, and Daily Log
+  saves detect conflicts rather than silently overwriting newer data.
+- **Thoughtful access boundaries:** Supabase Auth and row-level security protect
+  account data; public profile reads use purpose-built database functions.
+- **An integrated interview-prep library:** structured learning tracks and
+  company questions are part of the same searchable experience.
+- **Automated quality checks:** Vitest, Testing Library, ESLint, and GitHub
+  Actions cover important behavior and production builds.
 
 ## Screenshots
 
@@ -124,15 +145,15 @@ Supabase configuration, see the [architecture guide](./docs/architecture.md).
 
 ## Development commands
 
-| Command            | Purpose                                 |
-| ------------------ | --------------------------------------- |
-| `npm run dev`      | Start the frontend development server   |
-| `npm run dev:test` | Start the test-mode server on port 5174 |
-| `npm run build`    | Create the production bundle in `dist/` |
-| `npm run preview`  | Preview the production bundle           |
-| `npm test`         | Run the Vitest suite                    |
-| `npm run lint`     | Check JavaScript and JSX with ESLint    |
-| `npm run format`   | Format the repository with Prettier     |
+| Command                          | Purpose                                    |
+| -------------------------------- | ------------------------------------------ |
+| `npm run dev`                    | Start the frontend development server      |
+| `npm run dev:test`               | Start the test-mode server on port 5174    |
+| `npm run build`                  | Create the production bundle in `dist/`    |
+| `npm run preview`                | Preview the production bundle              |
+| `npm test`                       | Run the Vitest suite                       |
+| `npm run lint`                   | Check JavaScript and JSX with ESLint       |
+| `npm run format`                 | Format the repository with Prettier        |
 
 Sample-data controls are available only in the test-mode server. Test mode uses
 the Supabase project configured in `.env`; it does not create an isolated
@@ -159,15 +180,20 @@ problems are reordered, so saved progress stays attached to the right problem.
 
 ## Built with
 
-React, Vite, Tailwind CSS, Supabase Auth and PostgreSQL, Vercel, and a custom
-service worker. Tests use Vitest and Testing Library; GitHub Actions runs the
-project checks on pushes and pull requests.
+| Area | Technology |
+| --- | --- |
+| Interface | React 18, JavaScript, Tailwind CSS, shared responsive CSS, Lucide |
+| Build | Vite |
+| Authentication and data | Supabase Auth, PostgREST, PostgreSQL, row-level security |
+| Hosting and APIs | Vercel static hosting and serverless functions |
+| Offline support | Service worker, browser storage, IndexedDB mutation queue |
+| Quality | Vitest, Testing Library, ESLint, GitHub Actions |
 
 ## More information
 
-- [Architecture, security, and deployment](./docs/architecture.md)
-- [Built-in track sources](./source/)
-- [Development history](./docs/archive/commit-history.md)
+- [System architecture, data flows, security, and deployment](./docs/architecture.md)
+- [Built-in learning-track sources](./source/)
+- [Company-question source files](./source/company-problems/)
 
 ## License
 

@@ -11,13 +11,17 @@ export default function NavigationPreferences({
         <h2>Navigation preferences</h2>
       </header>
       {error && (
-        <p role="alert" className="rounded-lg border border-danger bg-panel p-3 text-sm text-danger">
+        <p
+          role="alert"
+          className="rounded-lg border border-danger bg-panel p-3 text-sm text-danger"
+        >
           {error}
         </p>
       )}
       <div className="profile-navigation-list">
         {[
           { key: "tracker", label: "Tracker" },
+          { key: "companyProblems", label: "Practice" },
           { key: "dailyLog", label: "Activity Log" },
           { key: "people", label: "People" },
         ].map(({ key, label }) => (
