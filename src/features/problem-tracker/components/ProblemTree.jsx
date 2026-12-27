@@ -167,7 +167,7 @@ export const ProblemRow = memo(function ProblemRow({
       ? prob.company_name.split(", ")
       : [];
   const actionGridColumns = showCompanyMetadata
-    ? "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem]"
+    ? "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem] mobile:grid-cols-[3rem_1.5rem_1.25rem_1.25rem_1.25rem_1.25rem]"
     : showBuiltinMetadata
       ? hasArticleColumn && hasLeetCodeColumn
         ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]"

@@ -197,6 +197,9 @@ describe("ProblemRow", () => {
     expect(actionGroup.className).toContain(
       "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem]",
     );
+    expect(actionGroup.className).toContain(
+      "mobile:grid-cols-[3rem_1.5rem_1.25rem_1.25rem_1.25rem_1.25rem]",
+    );
     expect(actionGroup.className).toContain("gap-x-1");
     expect(actionGroup.className).toContain("mobile:gap-x-0");
     expect(actionGroup.children).toHaveLength(6);
