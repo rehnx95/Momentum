@@ -129,6 +129,47 @@ afterEach(() => {
 });
 
 describe("CompanyProblemsPage", () => {
+  it("shows top companies as cards and opens the full company list", () => {
+    const largeCompanyDatabase = {
+      ...database,
+      companies: [
+        ...database.companies,
+        { id: "amazon", name: "Amazon" },
+        { id: "microsoft", name: "Microsoft" },
+        { id: "google", name: "Google" },
+        { id: "meta", name: "Meta" },
+        { id: "uber", name: "Uber" },
+        { id: "atlassian", name: "Atlassian" },
+        { id: "adobe", name: "Adobe" },
+        { id: "goldman-sachs", name: "Goldman Sachs" },
+        { id: "flipkart", name: "Flipkart" },
+        { id: "phonepe", name: "PhonePe" },
+      ],
+    };
+    renderPage({ collection: largeCompanyDatabase });
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Filter by company" }));
+    expect(document.querySelectorAll('[role="option"]')).toHaveLength(11);
+    fireEvent.click(screen.getByRole("button", { name: "Show full list" }));
+
+    expect(screen.getByRole("heading", { name: "All companies" })).toBeTruthy();
+    expect(screen.getByRole("searchbox", { name: "Search companies" })).toBeTruthy();
+    expect(document.querySelectorAll(".company-directory-card")).toHaveLength(12);
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Sort companies" }));
+    expect(screen.getByRole("option", { name: "Highest questions" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "Lowest questions" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("option", { name: "Highest questions" }));
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search companies" }), {
+      target: { value: "Amazon" },
+    });
+    expect(document.querySelectorAll(".company-directory-card")).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to practice" }));
+    expect(screen.queryByRole("heading", { name: "All companies" })).toBeNull();
+  });
+
   it("renders the custom icon-led filters with the reference labels", () => {
     renderPage();
 

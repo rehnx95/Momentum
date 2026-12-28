@@ -42,6 +42,37 @@ const FILTER_OPTIONS = [
   { id: "todo", label: "To do" },
 ];
 
+const TOP_COMPANY_NAMES = [
+  "Amazon",
+  "Microsoft",
+  "Google",
+  "Meta",
+  "Uber",
+  "Atlassian",
+  "Adobe",
+  "Goldman Sachs",
+  "Flipkart",
+  "PhonePe",
+];
+
+function normalizeCompanyName(name) {
+  return name.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function getFixedTopCompanies(companies) {
+  const companiesByName = new Map(
+    companies.map((company) => [normalizeCompanyName(company.name), company]),
+  );
+  const topCompanies = TOP_COMPANY_NAMES
+    .map((name) => companiesByName.get(normalizeCompanyName(name)))
+    .filter(Boolean);
+  const topCompanyIds = new Set(topCompanies.map((company) => company.id));
+  return {
+    topCompanies,
+    remainingCompanies: companies.filter((company) => !topCompanyIds.has(company.id)),
+  };
+}
+
 function getLeetCodeSlug(url) {
   try {
     return new URL(url).pathname.match(/^\/problems\/([^/]+)\/?$/i)?.[1]?.toLowerCase() || "";
@@ -156,6 +187,281 @@ function CompanyFilter({ label, icon, className, value, onChange, disabled, opti
   );
 }
 
+function CompanyPicker({ collection, customProblems, value, onChange, onShowFullList }) {
+  const [open, setOpen] = useState(false);
+  const pickerRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnOutsidePointer = (event) => {
+      if (!pickerRef.current?.contains(event.target)) setOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  const rankedCompanies = useMemo(() => {
+    const counts = new Map();
+    const frequencies = new Map();
+    for (const problem of mergeProblemRecords([...collection.problems, ...customProblems])) {
+      for (const [companyId, durations] of Object.entries(problem.companies)) {
+        counts.set(companyId, (counts.get(companyId) || 0) + 1);
+        const frequency = durations.all?.frequency;
+        if (Number.isFinite(frequency)) {
+          frequencies.set(companyId, (frequencies.get(companyId) || 0) + frequency);
+        }
+      }
+    }
+    return collection.companies
+      .map((company) => ({
+        ...company,
+        problemCount: counts.get(company.id) || 0,
+        totalFrequency: frequencies.get(company.id) || 0,
+      }))
+      .sort(
+        (first, second) =>
+          second.problemCount - first.problemCount ||
+          second.totalFrequency - first.totalFrequency ||
+          first.name.localeCompare(second.name),
+      );
+  }, [collection, customProblems]);
+
+  const selectedCompany =
+    value === "all" ? null : collection.companies.find((company) => company.id === value);
+  const fixedTopCompanies = getFixedTopCompanies(collection.companies);
+  const topCompanyIds = new Set(fixedTopCompanies.topCompanies.map((company) => company.id));
+  const topCompanies = [
+    ...fixedTopCompanies.topCompanies,
+    ...rankedCompanies
+      .filter((company) => !topCompanyIds.has(company.id))
+      .slice(0, Math.max(0, 10 - fixedTopCompanies.topCompanies.length)),
+  ];
+
+  const chooseCompany = (companyId) => {
+    onChange(companyId);
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  return (
+    <div className="custom-dropdown company-problems-filter company-problems-filter-company" ref={pickerRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        role="combobox"
+        className="custom-dropdown-trigger"
+        aria-label="Filter by company"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+      >
+        <Building2 className="custom-dropdown-leading-icon" size={15} aria-hidden="true" />
+        <span className="custom-dropdown-value">
+          {selectedCompany?.name || "All companies"}
+        </span>
+        <ChevronRight
+          className={open ? "company-picker-chevron company-picker-chevron-open" : "company-picker-chevron"}
+          size={15}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <div
+          className="custom-dropdown-menu company-picker-menu"
+          role="listbox"
+          aria-label="Filter by company"
+        >
+          <button
+            type="button"
+            role="option"
+            className={`custom-dropdown-option company-picker-all-option${value === "all" ? " active" : ""}`}
+            aria-selected={value === "all"}
+            onClick={() => chooseCompany("all")}
+          >
+            All companies
+          </button>
+          {topCompanies.map((company) => (
+            <button
+              key={company.id}
+              type="button"
+              role="option"
+              className={`custom-dropdown-option${value === company.id ? " active" : ""}`}
+              aria-selected={value === company.id}
+              onClick={() => chooseCompany(company.id)}
+            >
+              {company.name}
+            </button>
+          ))}
+          {collection.companies.length > topCompanies.length && (
+            <button
+              type="button"
+              className="company-picker-full-list"
+              onClick={() => {
+                setOpen(false);
+                onShowFullList();
+              }}
+            >
+              Show full list
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CompanyDirectory({
+  collection,
+  customProblems,
+  value,
+  onChange,
+  onBack,
+}) {
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("top");
+
+  const rankedCompanies = useMemo(() => {
+    const counts = new Map();
+    const frequencies = new Map();
+    for (const problem of mergeProblemRecords([...collection.problems, ...customProblems])) {
+      for (const [companyId, durations] of Object.entries(problem.companies)) {
+        counts.set(companyId, (counts.get(companyId) || 0) + 1);
+        const frequency = durations.all?.frequency;
+        if (Number.isFinite(frequency)) {
+          frequencies.set(companyId, (frequencies.get(companyId) || 0) + frequency);
+        }
+      }
+    }
+    return collection.companies
+      .map((company) => ({
+        ...company,
+        problemCount: counts.get(company.id) || 0,
+        totalFrequency: frequencies.get(company.id) || 0,
+      }));
+  }, [collection, customProblems]);
+
+  const visibleCompanies = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    const filtered = rankedCompanies.filter((company) =>
+      company.name.toLocaleLowerCase().includes(query),
+    );
+    if (sort === "alphabetical") {
+      return [...filtered].sort((first, second) => first.name.localeCompare(second.name));
+    }
+    if (sort === "highest") {
+      return [...filtered].sort(
+        (first, second) =>
+          second.problemCount - first.problemCount ||
+          second.totalFrequency - first.totalFrequency ||
+          first.name.localeCompare(second.name),
+      );
+    }
+    if (sort === "lowest") {
+      return [...filtered].sort(
+        (first, second) =>
+          first.problemCount - second.problemCount ||
+          first.totalFrequency - second.totalFrequency ||
+          first.name.localeCompare(second.name),
+      );
+    }
+    const dynamicRanked = [...filtered].sort(
+      (first, second) =>
+        second.problemCount - first.problemCount ||
+        second.totalFrequency - first.totalFrequency ||
+        first.name.localeCompare(second.name),
+    );
+    const fixedTop = getFixedTopCompanies(filtered);
+    const topIds = new Set(fixedTop.topCompanies.map((company) => company.id));
+    return [
+      ...fixedTop.topCompanies,
+      ...dynamicRanked.filter((company) => !topIds.has(company.id)),
+    ];
+  }, [rankedCompanies, search, sort]);
+
+  return (
+    <section className="company-directory" aria-labelledby="company-directory-title">
+      <div className="company-directory-head">
+        <button
+          type="button"
+          className="company-directory-back"
+          onClick={onBack}
+        >
+          <ChevronLeft size={16} aria-hidden="true" />
+          Back to practice
+        </button>
+        <div>
+          <p className="company-directory-eyebrow">Company practice</p>
+          <h1 id="company-directory-title">All companies</h1>
+        </div>
+      </div>
+      <div className="company-directory-tools">
+        <label className="company-directory-search">
+          <span className="sr-only">Search companies</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search companies"
+          />
+        </label>
+        <Dropdown
+          ariaLabel="Sort companies"
+          className="company-directory-sort"
+          onChange={setSort}
+          options={[
+            { value: "top", label: "Top 10" },
+            { value: "alphabetical", label: "Alphabetical" },
+            { value: "highest", label: "Highest questions" },
+            { value: "lowest", label: "Lowest questions" },
+          ]}
+          value={sort}
+        />
+      </div>
+      <div className="company-directory-grid">
+        {visibleCompanies.map((company, index) => (
+          <button
+            key={company.id}
+            type="button"
+            className={`company-directory-card${value === company.id ? " active" : ""}`}
+            onClick={() => {
+              onChange(company.id);
+              onBack();
+            }}
+          >
+            <span className="company-directory-card-icon">
+              <Building2 size={20} aria-hidden="true" />
+            </span>
+            <span className="company-directory-card-copy">
+              <strong>{company.name}</strong>
+              <small>
+                {company.problemCount.toLocaleString()}{" "}
+                {company.problemCount === 1 ? "problem" : "problems"}
+              </small>
+            </span>
+            {sort === "top" && index < 10 && (
+              <span className="company-directory-rank">#{index + 1}</span>
+            )}
+          </button>
+        ))}
+      </div>
+      {!visibleCompanies.length && (
+        <p className="company-directory-empty">No companies match your search.</p>
+      )}
+    </section>
+  );
+}
+
 function ProgressSummary({ done, skipped, total, difficultyStats }) {
   return (
     <aside className="tracker-side company-problems-progress">
@@ -225,6 +531,7 @@ export default function CompanyProblemsPage({
     updateViewState({ randomProblemId: value }, { resetPage: false });
   const deferredSearch = useDeferredValue(search);
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showCompanyDirectory, setShowCompanyDirectory] = useState(false);
   const [formError, setFormError] = useState("");
   const restoredScrollKey = useRef("");
 
@@ -427,23 +734,26 @@ export default function CompanyProblemsPage({
         <AppHeader active="company-problems" {...headerProps} />
         <main className="dashboard-main app-page min-h-0">
           <section className="dashboard-content min-w-0">
-            <div className="page-head company-problems-head">
-              {collection && (
-                <div className="company-problems-selectors">
-                  <CompanyFilter
-                    label="Filter by company"
-                    icon={Building2}
-                    className="company-problems-filter-company"
-                    value={companyFilter}
-                    onChange={setCompanyFilter}
-                    options={[
-                      { value: "all", label: "All companies" },
-                      ...collection.companies.map((company) => ({
-                        value: company.id,
-                        label: company.name,
-                      })),
-                    ]}
-                  />
+            {showCompanyDirectory && collection ? (
+              <CompanyDirectory
+                collection={collection}
+                customProblems={customProblems}
+                value={companyFilter}
+                onChange={setCompanyFilter}
+                onBack={() => setShowCompanyDirectory(false)}
+              />
+            ) : (
+              <>
+                <div className="page-head company-problems-head">
+                  {collection && (
+                    <div className="company-problems-selectors">
+                      <CompanyPicker
+                        collection={collection}
+                        customProblems={customProblems}
+                        value={companyFilter}
+                        onChange={setCompanyFilter}
+                        onShowFullList={() => setShowCompanyDirectory(true)}
+                      />
                   <CompanyFilter
                     label="Filter by duration"
                     icon={CalendarDays}
@@ -690,6 +1000,8 @@ export default function CompanyProblemsPage({
                     </nav>
                   </div>
                 )}
+              </>
+            )}
               </>
             )}
           </section>

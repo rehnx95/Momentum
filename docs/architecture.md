@@ -320,16 +320,19 @@ SELECT vault.create_secret(
 );
 ```
 
-Schedule the function once per minute:
+Schedule the function every five minutes:
 
 ```sql
 SELECT cron.unschedule(jobid)
 FROM cron.job
-WHERE jobname = 'send-due-reminders-every-minute';
+WHERE jobname IN (
+  'send-due-reminders-every-minute',
+  'send-due-reminders-every-five-minutes'
+);
 
 SELECT cron.schedule(
-  'send-due-reminders-every-minute',
-  '* * * * *',
+  'send-due-reminders-every-five-minutes',
+  '*/5 * * * *',
   $job$
     SELECT net.http_post(
       url := (
