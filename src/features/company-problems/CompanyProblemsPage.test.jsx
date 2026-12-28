@@ -178,6 +178,7 @@ describe("CompanyProblemsPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show full list" }));
 
     expect(screen.getByRole("heading", { name: "All companies" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Practice progress" })).toBeNull();
     expect(screen.getByRole("searchbox", { name: "Search companies" })).toBeTruthy();
     expect(document.querySelectorAll(".company-directory-card")).toHaveLength(12);
 

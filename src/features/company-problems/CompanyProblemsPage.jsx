@@ -1025,7 +1025,7 @@ export default function CompanyProblemsPage({
               </>
             )}
           </section>
-          {collection && (
+          {collection && !showCompanyDirectory && (
             <ProgressSummary
               done={totals.done}
               skipped={totals.skipped}
