@@ -54,10 +54,17 @@ export default function AddCompanyProblemDialog({
       setFormError("Enter a valid LeetCode problem URL.");
       return;
     }
-    if (link.hostname !== "leetcode.com" || !/^\/problems\/[^/]+\/?$/i.test(link.pathname)) {
+    const hostname = link.hostname.toLocaleLowerCase();
+    const problemPath = link.pathname.match(/^\/problems\/([^/]+)(?:\/(?:description))?\/?$/i);
+    if (!["leetcode.com", "www.leetcode.com"].includes(hostname) || !problemPath) {
       setFormError("Use a LeetCode problem URL, such as leetcode.com/problems/two-sum.");
       return;
     }
+    link.protocol = "https:";
+    link.hostname = "leetcode.com";
+    link.pathname = `/problems/${problemPath[1]}/`;
+    link.search = "";
+    link.hash = "";
     if (!title || title.length > 200) {
       setFormError("Enter a problem title between 1 and 200 characters.");
       return;

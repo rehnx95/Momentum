@@ -4,12 +4,16 @@ import {
   loadCompanyProblemDatabase,
 } from "../data/companyProblemDatabase";
 import { supabase } from "../../../shared/lib/supabase";
+import { COMPANY_PROBLEMS_ADMIN_ID } from "../config";
 
 const GUEST_PROBLEMS_KEY = "momentum:guest:company-problems";
 const CUSTOM_COLUMNS = "id, title, leetcode_url, difficulty, company, duration, progress_id";
+const SHARED_COLUMNS = CUSTOM_COLUMNS;
 const CUSTOM_CACHE_TTL = 60_000;
 const customProblemsCache = new Map();
 const customProblemsRequests = new Map();
+let sharedProblemsCache = null;
+let sharedProblemsRequest = null;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -21,12 +25,6 @@ function readGuestProblems() {
     throw new Error("Saved practice problems have an invalid format.");
   }
   return stored;
-}
-
-function createId() {
-  return (
-    globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`
-  );
 }
 
 function normalizeCustomProblem(problem, companies, idPrefix) {
@@ -73,6 +71,36 @@ function cacheCustomProblems(userId, problems) {
   });
 }
 
+function getCachedSharedProblems() {
+  return sharedProblemsCache;
+}
+
+function cacheSharedProblems(problems) {
+  sharedProblemsCache = { problems, cachedAt: Date.now() };
+}
+
+function loadSharedProblemRows() {
+  if (!supabase) return Promise.resolve([]);
+  if (sharedProblemsRequest) return sharedProblemsRequest;
+
+  sharedProblemsRequest = (async () => {
+    const { data, error } = await supabase
+      .from("company_problems")
+      .select(SHARED_COLUMNS)
+      .order("created_at", { ascending: true });
+    if (error) throw error;
+    return data || [];
+  })()
+    .then((rows) => {
+      cacheSharedProblems(rows);
+      return rows;
+    })
+    .finally(() => {
+      sharedProblemsRequest = null;
+    });
+  return sharedProblemsRequest;
+}
+
 function loadCustomProblemRows(userId) {
   const key = getCustomCacheKey(userId);
   const pending = customProblemsRequests.get(key);
@@ -94,9 +122,10 @@ function loadCustomProblemRows(userId) {
 
 export default function useCompanyProblemCollection(userId) {
   const [collection, setCollection] = useState(getCachedCompanyProblemDatabase);
-  const [customProblems, setCustomProblems] = useState(
+  const [personalProblems, setPersonalProblems] = useState(
     () => getCachedCustomProblems(userId)?.problems || [],
   );
+  const [sharedProblems, setSharedProblems] = useState([]);
   const [loading, setLoading] = useState(() => {
     const cachedCustom = getCachedCustomProblems(userId);
     return !(getCachedCompanyProblemDatabase() && hasFreshCustomProblems(userId, cachedCustom));
@@ -112,12 +141,32 @@ export default function useCompanyProblemCollection(userId) {
     const cachedCustomIsFresh = hasFreshCustomProblems(userId, cachedCustom);
     if (cachedDatabase) setCollection(cachedDatabase);
     else setCollection(null);
-    if (cachedCustom) setCustomProblems(cachedCustom.problems);
-    else setCustomProblems([]);
+    if (cachedCustom) setPersonalProblems(cachedCustom.problems);
+    else setPersonalProblems([]);
+    setSharedProblems([]);
     setLoading(!hasCachedCollection || !cachedCustomIsFresh);
     setError("");
 
     if (hasCachedCollection && cachedCustomIsFresh) {
+      const refreshSharedProblems = async () => {
+        try {
+          const rows = await loadSharedProblemRows();
+          if (active) {
+            setSharedProblems(
+              rows.map((problem) =>
+                normalizeCustomProblem(problem, cachedDatabase.companies, "shared-"),
+              ),
+            );
+          }
+        } catch (loadError) {
+          if (!active) return;
+          console.error("Failed to load shared company problems:", loadError);
+          setError("Could not load shared company problems. Check your connection and database migration.");
+        } finally {
+          if (active) setLoading(false);
+        }
+      };
+      void refreshSharedProblems();
       return () => {
         active = false;
       };
@@ -128,17 +177,24 @@ export default function useCompanyProblemCollection(userId) {
         const customRowsPromise = userId
           ? loadCustomProblemRows(userId)
           : Promise.resolve(readGuestProblems());
-        const [database, customRows] = await Promise.all([
-          loadCompanyProblemDatabase(),
+        const database = await loadCompanyProblemDatabase();
+        if (!active) return;
+        setCollection(database);
+
+        const [customRows, sharedRows] = await Promise.all([
           customRowsPromise,
+          loadSharedProblemRows(),
         ]);
         const loadedCustomProblems = customRows.map((problem) =>
           normalizeCustomProblem(problem, database.companies, userId ? "custom-" : ""),
         );
+        const loadedSharedProblems = sharedRows.map((problem) =>
+          normalizeCustomProblem(problem, database.companies, "shared-"),
+        );
         cacheCustomProblems(userId, loadedCustomProblems);
         if (!active) return;
-        setCollection(database);
-        setCustomProblems(loadedCustomProblems);
+        setPersonalProblems(loadedCustomProblems);
+        setSharedProblems(loadedSharedProblems);
       } catch (loadError) {
         if (!active) return;
         console.error("Failed to load practice problems:", loadError);
@@ -161,49 +217,44 @@ export default function useCompanyProblemCollection(userId) {
   const addProblem = useCallback(
     async (problem) => {
       if (!collection) return null;
+      if (userId !== COMPANY_PROBLEMS_ADMIN_ID) {
+        setError("Only the company problems administrator can add shared problems.");
+        return null;
+      }
       setSaving(true);
       setError("");
       try {
-        if (userId) {
-          if (!supabase) throw new Error("The database connection is unavailable.");
-          const { data, error: insertError } = await supabase
-            .from("user_company_problems")
-            .insert({ user_id: userId, ...problem })
-            .select(CUSTOM_COLUMNS)
-            .single();
-          if (insertError) throw insertError;
-          const addedProblem = normalizeCustomProblem(data, collection.companies, "custom-");
-          const nextProblems = [...customProblems, addedProblem];
-          cacheCustomProblems(userId, nextProblems);
-          setCustomProblems(nextProblems);
-          return addedProblem;
-        }
-
-        const guestProblem = {
-          id: `guest-${createId()}`,
-          ...problem,
-        };
-        const addedProblem = normalizeCustomProblem(guestProblem, collection.companies, "");
-        const nextProblems = [...customProblems, guestProblem];
-        localStorage.setItem(GUEST_PROBLEMS_KEY, JSON.stringify(nextProblems));
-        const normalizedProblems = [...customProblems, addedProblem];
-        cacheCustomProblems(userId, normalizedProblems);
-        setCustomProblems(normalizedProblems);
+        if (!supabase) throw new Error("The database connection is unavailable.");
+        const { data, error: insertError } = await supabase
+          .from("company_problems")
+          .insert({ ...problem })
+          .select(SHARED_COLUMNS)
+          .single();
+        if (insertError) throw insertError;
+        const addedProblem = normalizeCustomProblem(data, collection.companies, "shared-");
+        cacheSharedProblems([...(getCachedSharedProblems()?.problems || []), data]);
+        setSharedProblems([...sharedProblems, addedProblem]);
         return addedProblem;
       } catch (saveError) {
         console.error("Failed to save a company problem:", saveError);
         setError(
-          userId
-            ? "Could not save this problem. Check your connection and try again."
-            : "Could not save this problem in this browser. Check available storage and try again.",
+          "Could not save this problem for everyone. Check your connection and the shared company-problems database migration.",
         );
         return null;
       } finally {
         setSaving(false);
       }
     },
-    [collection, customProblems, userId],
+    [collection, sharedProblems, userId],
   );
 
-  return { collection, customProblems, loading, saving, error, setError, addProblem };
+  return {
+    collection,
+    customProblems: [...sharedProblems, ...personalProblems],
+    loading,
+    saving,
+    error,
+    setError,
+    addProblem,
+  };
 }

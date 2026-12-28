@@ -24,6 +24,7 @@ import { ProblemRow } from "../problem-tracker/components/ProblemTree";
 import TrackerSearch from "../dashboard/components/TrackerSearch";
 import AddCompanyProblemDialog from "./components/AddCompanyProblemDialog";
 import useCompanyProblemCollection from "./hooks/useCompanyProblemCollection";
+import { COMPANY_PROBLEMS_ADMIN_ID } from "./config";
 import usePracticeViewState, {
   readPracticeScrollPosition,
   savePracticeScrollPosition,
@@ -75,7 +76,13 @@ function getFixedTopCompanies(companies) {
 
 function getLeetCodeSlug(url) {
   try {
-    return new URL(url).pathname.match(/^\/problems\/([^/]+)\/?$/i)?.[1]?.toLowerCase() || "";
+    const hostname = new URL(url).hostname.toLocaleLowerCase();
+    if (!["leetcode.com", "www.leetcode.com"].includes(hostname)) return "";
+    return (
+      new URL(url).pathname
+        .match(/^\/problems\/([^/]+)(?:\/(?:description))?\/?$/i)?.[1]
+        ?.toLowerCase() || ""
+    );
   } catch {
     return "";
   }
@@ -505,6 +512,7 @@ export default function CompanyProblemsPage({
   } = usePracticeViewState(userId);
   const { collection, customProblems, loading, saving, error, setError, addProblem } =
     useCompanyProblemCollection(userId);
+  const canAddCompanyProblems = userId === COMPANY_PROBLEMS_ADMIN_ID;
   const {
     companyFilter,
     durationFilter,
@@ -692,6 +700,11 @@ export default function CompanyProblemsPage({
   }, [currentPage, pageCount, setCurrentPage]);
 
   const handleAddProblem = async (problem) => {
+    if (!canAddCompanyProblems) {
+      setFormError("Only the company problems administrator can add shared problems.");
+      return null;
+    }
+
     const slug = getLeetCodeSlug(problem.leetcode_url);
     const exists =
       collection?.problems.some(
@@ -744,8 +757,8 @@ export default function CompanyProblemsPage({
               />
             ) : (
               <>
-                <div className="page-head company-problems-head">
-                  {collection && (
+                {collection && (
+                  <div className="page-head company-problems-head">
                     <div className="company-problems-selectors">
                       <CompanyPicker
                         collection={collection}
@@ -754,39 +767,44 @@ export default function CompanyProblemsPage({
                         onChange={setCompanyFilter}
                         onShowFullList={() => setShowCompanyDirectory(true)}
                       />
-                  <CompanyFilter
-                    label="Filter by duration"
-                    icon={CalendarDays}
-                    className="company-problems-filter-duration"
-                    value={durationFilter}
-                    onChange={setDurationFilter}
-                    options={collection.durations.map((duration) => ({
-                      value: duration.id,
-                      label: duration.id === "all" ? "Any time" : duration.label,
-                    }))}
-                  />
-                  <CompanyFilter
-                    label="Sort by frequency"
-                    icon={ArrowDownWideNarrow}
-                    className="company-problems-filter-sort"
-                    value={sortOrder}
-                    onChange={setSortOrder}
-                    options={[
-                      { value: "frequency-desc", label: "Most frequent" },
-                      { value: "frequency-asc", label: "Least frequent" },
-                    ]}
-                  />
-                </div>
-              )}
-              <TrackerSearch
-                value={search}
-                onChange={setSearch}
-                ariaLabel="Search practice problems"
-              />
-            </div>
+                      <CompanyFilter
+                        label="Filter by duration"
+                        icon={CalendarDays}
+                        className="company-problems-filter-duration"
+                        value={durationFilter}
+                        onChange={setDurationFilter}
+                        options={collection.durations.map((duration) => ({
+                          value: duration.id,
+                          label: duration.id === "all" ? "Any time" : duration.label,
+                        }))}
+                      />
+                      <CompanyFilter
+                        label="Sort by frequency"
+                        icon={ArrowDownWideNarrow}
+                        className="company-problems-filter-sort"
+                        value={sortOrder}
+                        onChange={setSortOrder}
+                        options={[
+                          { value: "frequency-desc", label: "Most frequent" },
+                          { value: "frequency-asc", label: "Least frequent" },
+                        ]}
+                      />
+                    </div>
+                    <TrackerSearch
+                      value={search}
+                      onChange={setSearch}
+                      ariaLabel="Search practice problems"
+                    />
+                  </div>
+                )}
             {error && (
               <p role="alert" className="mb-4 rounded-lg border border-danger bg-panel p-3 text-sm">
                 {error}
+              </p>
+            )}
+            {loading && collection && (
+              <p role="status" className="mb-4 text-sm text-muted">
+                Syncing company problem collections…
               </p>
             )}
             {!collection && !error && (
@@ -868,21 +886,23 @@ export default function CompanyProblemsPage({
                         </span>
                       )}
                     </div>
-                    <Tooltip label="Add problem" portal>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormError("");
-                          setError("");
-                          setShowAddDialog(true);
-                        }}
-                        disabled={!collection || loading || saving}
-                        aria-label="Add problem"
-                        className="grid h-8 w-8 place-items-center rounded-lg transition-colors hover:bg-rowHover hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        <Plus size={16} aria-hidden="true" />
-                      </button>
-                    </Tooltip>
+                    {canAddCompanyProblems && (
+                      <Tooltip label="Add problem" portal>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormError("");
+                            setError("");
+                            setShowAddDialog(true);
+                          }}
+                          disabled={!collection || loading || saving}
+                          aria-label="Add problem"
+                          className="grid h-8 w-8 place-items-center rounded-lg transition-colors hover:bg-rowHover hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <Plus size={16} aria-hidden="true" />
+                        </button>
+                      </Tooltip>
+                    )}
                     <span className="company-problems-count text-sm text-muted tabular-nums">
                       {filteredProblems.length.toLocaleString()} problems
                     </span>
@@ -1015,7 +1035,7 @@ export default function CompanyProblemsPage({
           )}
         </main>
       </div>
-      {showAddDialog && collection && (
+      {showAddDialog && canAddCompanyProblems && collection && (
         <AddCompanyProblemDialog
           companies={collection.companies}
           durations={collection.durations}

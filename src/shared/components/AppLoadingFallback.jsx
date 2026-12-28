@@ -276,9 +276,9 @@ function ProgressCardSkeleton({ showReset = true }) {
   );
 }
 
-function PracticeSkeleton() {
+function PracticeSkeleton({ fullScreen }) {
   return (
-    <div className="sk-tracker sk-practice">
+    <div className={`sk-tracker sk-practice${fullScreen ? "" : " sk-practice-inline"}`}>
       <div className="sk-tracker-main">
         <div className="sk-practice-head">
           <div className="sk-practice-selectors">
@@ -335,7 +335,7 @@ function PracticeSkeleton() {
           </span>
         </div>
       </div>
-      <ProgressCardSkeleton showReset={false} />
+      {fullScreen && <ProgressCardSkeleton showReset={false} />}
     </div>
   );
 }
@@ -717,7 +717,7 @@ export default function AppLoadingFallback({
       {fullScreen && <HeaderSkeleton active={active} />}
       <Content className="sk-page" aria-hidden="true">
         {variant === "practice" ? (
-          <PracticeSkeleton />
+          <PracticeSkeleton fullScreen={fullScreen} />
         ) : variant === "daily-log" ? (
           <DailyLogSkeleton guest={guest} />
         ) : variant === "profile" ? (

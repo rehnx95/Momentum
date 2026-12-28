@@ -26,6 +26,7 @@ vi.mock("../problem-tracker/components/ProblemTree", () => ({
 }));
 
 import CompanyProblemsPage from "./CompanyProblemsPage";
+import { COMPANY_PROBLEMS_ADMIN_ID } from "./config";
 
 const database = {
   schema_version: 3,
@@ -69,12 +70,12 @@ const database = {
   ],
 };
 
-function renderPage({ progress = {}, collection = database, ...props } = {}) {
+function renderPage({ progress = {}, collection = database, loading = false, ...props } = {}) {
   const addProblem = vi.fn().mockResolvedValue({ id: "custom-added" });
   collectionMock.mockReturnValue({
     collection,
     customProblems: [],
-    loading: false,
+    loading,
     saving: false,
     error: "",
     setError: vi.fn(),
@@ -87,6 +88,7 @@ function renderPage({ progress = {}, collection = database, ...props } = {}) {
     <CompanyProblemsPage
       headerProps={{}}
       theme="dark"
+      userId={COMPANY_PROBLEMS_ADMIN_ID}
       getState={getState}
       onToggle={onToggle}
       onSkip={onSkip}
@@ -125,10 +127,33 @@ function createLargeDatabase(problemCount) {
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  window.history.replaceState({}, "", "/");
   vi.clearAllMocks();
 });
 
 describe("CompanyProblemsPage", () => {
+  it("does not show add controls to non-admin users", () => {
+    renderPage({ userId: "another-user" });
+
+    expect(screen.queryByRole("button", { name: "Add problem" })).toBeNull();
+  });
+
+  it("keeps loaded problems visible while company collections sync", () => {
+    renderPage({ loading: true });
+
+    expect(screen.getAllByTestId("company-problem-row")).toHaveLength(2);
+    expect(screen.getByRole("status").textContent).toContain("Syncing company problem collections");
+  });
+
+  it("uses a single-column practice skeleton without duplicating the live search field", () => {
+    window.history.replaceState({}, "", "/practice");
+    renderPage({ collection: null, loading: true });
+
+    expect(document.querySelector(".sk-practice-inline")).toBeTruthy();
+    expect(document.querySelector(".sk-practice-inline .sk-tracker-side")).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Search practice problems" })).toBeNull();
+  });
+
   it("shows top companies as cards and opens the full company list", () => {
     const largeCompanyDatabase = {
       ...database,
@@ -354,7 +379,7 @@ describe("CompanyProblemsPage", () => {
     expect(screen.getByLabelText("LeetCode URL").className).toContain("company-problem-form-input");
     expect(screen.getByLabelText("LeetCode URL").className).toContain("bg-page");
     fireEvent.change(screen.getByLabelText("LeetCode URL"), {
-      target: { value: "https://leetcode.com/problems/new-problem/" },
+      target: { value: "https://www.leetcode.com/problems/new-problem/description/" },
     });
     expect(
       screen

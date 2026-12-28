@@ -270,6 +270,7 @@
   align-items: start;
   gap: var(--space-5);
 }
+.sk-tracker.sk-practice-inline { grid-template-columns: minmax(0, 1fr); }
 .sk-tracker-main { display: grid; min-width: 0; align-content: start; gap: var(--space-3); }
 .sk-tracker-side {
   position: static;

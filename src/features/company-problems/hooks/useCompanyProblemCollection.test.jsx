@@ -8,6 +8,7 @@ const supabaseMock = vi.hoisted(() => ({ from: vi.fn() }));
 vi.mock("../../../shared/lib/supabase", () => ({ supabase: supabaseMock }));
 
 import useCompanyProblemCollection from "./useCompanyProblemCollection";
+import { COMPANY_PROBLEMS_ADMIN_ID } from "../config";
 
 const database = {
   schema_version: 3,
@@ -26,6 +27,14 @@ function mockDatabaseFetch() {
   );
 }
 
+function createRowsQuery(rows = []) {
+  const query = {
+    select: vi.fn(() => query),
+    order: vi.fn().mockResolvedValue({ data: rows, error: null }),
+  };
+  return query;
+}
+
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -34,13 +43,15 @@ afterEach(() => {
 });
 
 describe("useCompanyProblemCollection", () => {
-  it("saves guest additions in local storage", async () => {
+  it("rejects additions from non-admin users", async () => {
     mockDatabaseFetch();
+    supabaseMock.from.mockReturnValue(createRowsQuery());
     const { result } = renderHook(() => useCompanyProblemCollection(null));
     await waitFor(() => expect(result.current.loading).toBe(false));
 
+    let added;
     await act(async () => {
-      await result.current.addProblem({
+      added = await result.current.addProblem({
         title: "New Problem",
         leetcode_url: "https://leetcode.com/problems/new-problem/",
         difficulty: "Hard",
@@ -50,16 +61,12 @@ describe("useCompanyProblemCollection", () => {
       });
     });
 
-    expect(result.current.customProblems).toHaveLength(1);
-    expect(result.current.customProblems[0]).toMatchObject({
-      title: "New Problem",
-      companies: { alpha: { all: { frequency: 0 } } },
-      progress_id: "leetcode-new-problem",
-    });
-    expect(JSON.parse(localStorage.getItem("momentum:guest:company-problems"))).toHaveLength(1);
+    expect(added).toBeNull();
+    expect(result.current.error).toContain("administrator");
+    expect(localStorage.getItem("momentum:guest:company-problems")).toBeNull();
   });
 
-  it("stores signed-in additions in the user's private Supabase collection", async () => {
+  it("stores admin additions in the shared Supabase collection", async () => {
     mockDatabaseFetch();
     const loadedQuery = {
       select: vi.fn(() => loadedQuery),
@@ -67,7 +74,7 @@ describe("useCompanyProblemCollection", () => {
       order: vi.fn().mockResolvedValue({ data: [], error: null }),
     };
     const insertedRow = {
-      id: "saved-problem",
+      id: "shared-problem",
       title: "New Problem",
       leetcode_url: "https://leetcode.com/problems/new-problem/",
       difficulty: "Hard",
@@ -80,8 +87,14 @@ describe("useCompanyProblemCollection", () => {
       select: vi.fn(() => insertQuery),
       single: vi.fn().mockResolvedValue({ data: insertedRow, error: null }),
     };
-    supabaseMock.from.mockReturnValueOnce(loadedQuery).mockReturnValueOnce(insertQuery);
-    const { result } = renderHook(() => useCompanyProblemCollection("user-1"));
+    const sharedQuery = createRowsQuery();
+    let sharedTableCalls = 0;
+    supabaseMock.from.mockImplementation((table) => {
+      if (table === "user_company_problems") return loadedQuery;
+      sharedTableCalls += 1;
+      return sharedTableCalls === 1 ? sharedQuery : insertQuery;
+    });
+    const { result } = renderHook(() => useCompanyProblemCollection(COMPANY_PROBLEMS_ADMIN_ID));
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     await act(async () => {
@@ -96,9 +109,48 @@ describe("useCompanyProblemCollection", () => {
     });
 
     expect(insertQuery.insert).toHaveBeenCalledWith(
-      expect.objectContaining({ user_id: "user-1", progress_id: "leetcode-new-problem" }),
+      expect.objectContaining({ progress_id: "leetcode-new-problem" }),
     );
-    expect(result.current.customProblems[0].id).toBe("custom-saved-problem");
+    expect(result.current.customProblems[0].id).toBe("shared-shared-problem");
+  });
+
+  it("loads shared additions for all users", async () => {
+    mockDatabaseFetch();
+    const sharedQuery = createRowsQuery([
+      {
+        id: "public-problem",
+        title: "Shared Problem",
+        leetcode_url: "https://leetcode.com/problems/shared-problem/",
+        difficulty: "Easy",
+        company: "alpha",
+        duration: "all",
+        progress_id: "leetcode-shared-problem",
+      },
+    ]);
+    supabaseMock.from.mockReturnValue(sharedQuery);
+    const { result } = renderHook(() => useCompanyProblemCollection(null));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.customProblems).toEqual(
+      expect.arrayContaining([expect.objectContaining({ title: "Shared Problem" })]),
+    );
+  });
+
+  it("shows built-in problems while remote company rows are still loading", async () => {
+    mockDatabaseFetch();
+    const pendingUserQuery = {
+      select: vi.fn(() => pendingUserQuery),
+      eq: vi.fn(() => pendingUserQuery),
+      order: vi.fn(() => new Promise(() => {})),
+    };
+    const sharedQuery = createRowsQuery();
+    supabaseMock.from.mockImplementation((table) =>
+      table === "user_company_problems" ? pendingUserQuery : sharedQuery,
+    );
+    const { result } = renderHook(() => useCompanyProblemCollection("slow-user"));
+
+    await waitFor(() => expect(result.current.collection).toBe(database));
+    expect(result.current.loading).toBe(true);
   });
 
   it("reuses the cached database and custom problems when Practice remounts", async () => {
@@ -108,7 +160,10 @@ describe("useCompanyProblemCollection", () => {
       eq: vi.fn(() => loadedQuery),
       order: vi.fn().mockResolvedValue({ data: [], error: null }),
     };
-    supabaseMock.from.mockReturnValueOnce(loadedQuery);
+    const sharedQuery = createRowsQuery();
+    supabaseMock.from.mockImplementation((table) =>
+      table === "user_company_problems" ? loadedQuery : sharedQuery,
+    );
 
     const firstMount = renderHook(() => useCompanyProblemCollection("cache-user"));
     await waitFor(() => expect(firstMount.result.current.loading).toBe(false));
@@ -118,7 +173,8 @@ describe("useCompanyProblemCollection", () => {
     const secondMount = renderHook(() => useCompanyProblemCollection("cache-user"));
     expect(secondMount.result.current.loading).toBe(false);
     expect(secondMount.result.current.collection).toBe(database);
-    expect(supabaseMock.from).toHaveBeenCalledOnce();
+    expect(supabaseMock.from).toHaveBeenCalledWith("user_company_problems");
+    expect(supabaseMock.from).toHaveBeenCalledWith("company_problems");
     expect(fetch).toHaveBeenCalledTimes(fetchCallsAfterFirstMount);
   });
 });
