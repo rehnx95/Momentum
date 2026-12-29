@@ -325,7 +325,7 @@ export default function useAuthentication() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: window.location.origin,
+          redirectTo: `${window.location.origin}/`,
           queryParams: { prompt: "select_account" },
         },
       });
@@ -420,7 +420,7 @@ export default function useAuthentication() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: window.location.origin },
+        options: { emailRedirectTo: `${window.location.origin}/` },
       });
       if (error) throw error;
       if (!data.user) throw new Error("Sign-up did not return a user.");

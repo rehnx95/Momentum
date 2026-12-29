@@ -802,7 +802,7 @@ export default function CompanyProblemsPage({
                 {error}
               </p>
             )}
-            
+              
             {!collection && !error && (
               <div className="py-8">
                 <AppLoadingFallback fullScreen={false} />
