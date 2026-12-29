@@ -8,7 +8,7 @@
           "value": "momentum-rehnx\\.vercel\\.app"
         }
       ],
-      "destination": "https://trymomentum.dpdns.org*",
+      "destination": "https://trymomentum.dpdns.org/:path*",
       "permanent": true
     }
   ],
