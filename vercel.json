@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "momentum-rehnx\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://trymomentum.dpdns.org*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
