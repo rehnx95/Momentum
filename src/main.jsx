@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { Analytics } from "@vercel/analytics/react";
 import "./styles/index.css";
 import "./styles/shared-components.css";
 import "./styles/interaction-layout.css";
@@ -11,6 +12,7 @@ import FeedbackButton from "./shared/components/FeedbackButton";
 import { preloadForPath } from "./shared/lib/preload";
 import { clearPointerFocusOnClick } from "./shared/utils/pointerFocus";
 import { initPwaIntegration } from "./pwa/pwaIntegration";
+
 initPwaIntegration();
 
 function PointerFocusReset() {
@@ -132,6 +134,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <AppErrorBoundary>
       <App />
       <FeedbackButton placement="floating" />
+      <Analytics />
     </AppErrorBoundary>
   </React.StrictMode>,
 );
