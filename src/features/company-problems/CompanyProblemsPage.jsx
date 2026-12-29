@@ -802,11 +802,7 @@ export default function CompanyProblemsPage({
                 {error}
               </p>
             )}
-            {loading && collection && (
-              <p role="status" className="mb-4 text-sm text-muted">
-                Syncing company problem collections…
-              </p>
-            )}
+            
             {!collection && !error && (
               <div className="py-8">
                 <AppLoadingFallback fullScreen={false} />
