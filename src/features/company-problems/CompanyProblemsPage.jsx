@@ -810,6 +810,11 @@ export default function CompanyProblemsPage({
             )}
             {collection && (
               <>
+                {loading && (
+                  <p role="status" className="mb-3 text-sm text-muted">
+                    Syncing company problem collections...
+                  </p>
+                )}
                 <div className="tracker-controls">
                   <div className="tracker-filter-set">
                     <div className="tracker-filter-group" role="group" aria-label="Filter problems">

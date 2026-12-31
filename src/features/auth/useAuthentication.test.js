@@ -442,7 +442,7 @@ describe("useAuthentication", () => {
     expect(authMocks.signUp).toHaveBeenCalledWith({
       email: "test@example.com",
       password: "password123",
-      options: { emailRedirectTo: window.location.origin },
+      options: { emailRedirectTo: `${window.location.origin}/` },
     });
     await waitFor(() => expect(result.current.appState).toBe(AppState.AUTHENTICATED));
     expect(result.current.user).toEqual(user);

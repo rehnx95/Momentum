@@ -65,6 +65,20 @@ describe("bootstrapBuiltInSheets", () => {
     ]);
   });
 
+  it("keeps Advanced Strings inside the Strings step as hard problems", async () => {
+    const dsa = await loadBuiltInSheet("dsa");
+
+    expect(dsa.sheet.steps.some((step) => step.id === "s18")).toBe(false);
+    const strings = dsa.sheet.steps.find((step) => step.id === "s5");
+    expect(strings.title).toBe("Strings");
+    const advanced = strings.subsections.find(
+      (subsection) => subsection.id === "s5-5.3",
+    );
+    expect(advanced.title).toBe("Advanced Strings");
+    expect(advanced.problems).toHaveLength(10);
+    expect(advanced.problems.every((problem) => problem.difficulty === "Hard")).toBe(true);
+  });
+
   it.each(["dsa", "backend"])("uses a consistent metadata schema for %s", async (id) => {
     const sheet = await loadBuiltInSheet(id);
     const problems = sheet.sheet.steps.flatMap((step) =>

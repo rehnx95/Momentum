@@ -152,7 +152,7 @@ Step 4 — Binary Search 1D and 2D and Search Space
 128. Search a 2D Matrix II (LC 240)
 129. Find a Peak Element II (LC 1901)
 130. Matrix Median
-Step 5 — Strings Basic and Medium
+Step 5 — Strings
 
 5.1 — Basic and Easy String Problems
 131. Reverse String (LC 344)
@@ -176,6 +176,18 @@ Step 5 — Strings Basic and Medium
 148. Sum of Beauty of All Substrings (LC 1781)
 149. Minimum Bracket Reversals
 150. Count and Say (LC 38)
+5.3 — Advanced Strings
+151. Longest Common Prefix (LC 14)
+152. Subsets (LC 78)
+153. Hashing in Strings (Theory)
+154. Rabin Karp Algorithm
+155. Z-Function
+156. Find the Index of the First Occurrence in a String (LC 28)
+157. Find All Anagrams in a String (LC 438)
+158. Shortest Palindrome (LC 214)
+159. Longest Happy Prefix (LC 1392)
+160. String to Integer (atoi) (LC 8)
+
 Step 6 — Linked List
 
 6.1 — Learn Single LL
@@ -598,16 +610,3 @@ Step 17 — Tries
 502. Bit Prerequisites for Problems
 503. Maximum XOR of Two Numbers in an Array (LC 421)
 504. Maximum XOR With an Element From Array (LC 1707)
-Step 18 — Advanced Strings
-
-18.1 — Hard Problems
-505. Longest Common Prefix (LC 14)
-506. Subsets (LC 78)
-507. Hashing in Strings (Theory)
-508. Rabin Karp Algorithm
-509. Z-Function
-510. Find the Index of the First Occurrence in a String (LC 28)
-511. Find All Anagrams in a String (LC 438)
-512. Shortest Palindrome (LC 214)
-513. Longest Happy Prefix (LC 1392)
-514. String to Integer (atoi) (LC 8)
