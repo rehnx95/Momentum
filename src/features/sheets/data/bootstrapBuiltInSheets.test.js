@@ -65,7 +65,7 @@ describe("bootstrapBuiltInSheets", () => {
     ]);
   });
 
-  it("keeps the ten advanced problems in a Hard Problems subsection without changing tags", async () => {
+  it("moves the ten advanced problems without changing their stable IDs or tags", async () => {
     const dsa = await loadBuiltInSheet("dsa");
 
     expect(dsa.sheet.steps.some((step) => step.id === "s18")).toBe(false);
@@ -76,6 +76,18 @@ describe("bootstrapBuiltInSheets", () => {
     );
     expect(hardProblems.title).toBe("Hard Problems");
     expect(hardProblems.problems).toHaveLength(10);
+    expect(hardProblems.problems.map((problem) => problem.id)).toEqual([
+      "s18-18.1-p505",
+      "s18-18.1-p506",
+      "s18-18.1-p507",
+      "s18-18.1-p508",
+      "s18-18.1-p509",
+      "s18-18.1-p510",
+      "s18-18.1-p511",
+      "s18-18.1-p512",
+      "s18-18.1-p513",
+      "s18-18.1-p514",
+    ]);
     expect(hardProblems.problems.map((problem) => problem.difficulty)).toEqual([
       "Easy",
       "Medium",
@@ -102,13 +114,7 @@ describe("bootstrapBuiltInSheets", () => {
           JSON.stringify(["difficulty", "id", "links", "title"]),
       ),
     ).toBe(true);
-    let problemNumber = 0;
-    const expectedProblemIds = sheet.sheet.steps.flatMap((step) =>
-      step.subsections.flatMap((subsection) =>
-        subsection.problems.map(() => `${subsection.id}-p${++problemNumber}`),
-      ),
-    );
-    expect(problems.map((problem) => problem.id)).toEqual(expectedProblemIds);
+    expect(problems.every((problem) => /^.+-p\d+$/.test(problem.id))).toBe(true);
     expect(new Set(problems.map((problem) => problem.id)).size).toBe(problems.length);
     expect(
       problems.every((problem) => ["Easy", "Medium", "Hard"].includes(problem.difficulty)),
@@ -130,19 +136,19 @@ describe("bootstrapBuiltInSheets", () => {
       step.subsections.flatMap((subsection) => subsection.problems),
     );
 
-    expect(problems).toHaveLength(514);
+    expect(problems).toHaveLength(512);
     expect(
       problems.filter((problem) => problem.links.some((link) => link.type === "youtube")),
     ).toHaveLength(398);
     expect(
       problems.filter((problem) => problem.links.some((link) => link.type === "leetcode")),
-    ).toHaveLength(304);
+    ).toHaveLength(302);
     expect(
       problems.filter((problem) => problem.links.some((link) => link.type === "practice")),
-    ).toHaveLength(407);
+    ).toHaveLength(405);
     expect(
       problems.filter((problem) => problem.links.some((link) => link.type === "article")),
-    ).toHaveLength(314);
+    ).toHaveLength(312);
     expect(problems.find((problem) => problem.title === "Two Sum").links).toEqual([
       { type: "youtube", url: "https://youtu.be/UXDSeD9mN-k" },
       {
@@ -152,6 +158,10 @@ describe("bootstrapBuiltInSheets", () => {
       { type: "leetcode", url: "https://leetcode.com/problems/two-sum/" },
       { type: "practice", url: "https://takeuforward.org/practice/dsa/two-sum" },
     ]);
+    expect(problems.some((problem) => problem.id === "s5-5.1-p136")).toBe(false);
+    expect(problems.some((problem) => problem.id === "s5-5.2-p145")).toBe(false);
+    expect(problems.some((problem) => problem.id === "s18-18.1-p505")).toBe(true);
+    expect(problems.some((problem) => problem.id === "s18-18.1-p514")).toBe(true);
     expect(problems.find((problem) => problem.title === "Koko Eating Bananas").links).toContainEqual({
       type: "practice",
       url: "https://takeuforward.org/practice/dsa/koko-eating-bananas",

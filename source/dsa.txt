@@ -160,7 +160,6 @@ Step 5 — Strings
 133. Remove Outermost Parentheses (LC 1021)
 134. Reverse Words in a String (LC 151)
 135. Largest Odd Number in String (LC 1903)
-136. Longest Common Prefix (LC 14)
 137. Isomorphic Strings (LC 205)
 138. Valid Anagram (LC 242)
 139. Sort Characters By Frequency (LC 451)
@@ -170,23 +169,22 @@ Step 5 — Strings
 143. Rotate String (LC 796)
 144. Reverse Words in a String III (LC 557)
 5.2 — Medium String Problems
-145. String to Integer (atoi) (LC 8)
 146. Count Number of Substrings
 147. Longest Palindromic Substring (LC 5)
 148. Sum of Beauty of All Substrings (LC 1781)
 149. Minimum Bracket Reversals
 150. Count and Say (LC 38)
 5.3 — Hard Problems
-151. Longest Common Prefix (LC 14) [Easy]
-152. Subsets (LC 78) [Medium]
-153. Hashing in Strings (Theory) [Medium]
-154. Rabin Karp Algorithm [Hard]
-155. Z-Function [Hard]
-156. Find the Index of the First Occurrence in a String (LC 28) [Easy]
-157. Find All Anagrams in a String (LC 438) [Medium]
-158. Shortest Palindrome (LC 214) [Hard]
-159. Longest Happy Prefix (LC 1392) [Hard]
-160. String to Integer (atoi) (LC 8) [Medium]
+505. Longest Common Prefix (LC 14) [Easy]
+506. Subsets (LC 78) [Medium]
+507. Hashing in Strings (Theory) [Medium]
+508. Rabin Karp Algorithm [Hard]
+509. Z-Function [Hard]
+510. Find the Index of the First Occurrence in a String (LC 28) [Easy]
+511. Find All Anagrams in a String (LC 438) [Medium]
+512. Shortest Palindrome (LC 214) [Hard]
+513. Longest Happy Prefix (LC 1392) [Hard]
+514. String to Integer (atoi) (LC 8) [Medium]
 
 Step 6 — Linked List
 

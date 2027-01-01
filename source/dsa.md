@@ -165,7 +165,6 @@ Striver's A2Z DSA Sheet — LeetCode Edition
 - 133. [Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses/) [Easy] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/remove-outermost-parentheses>) [Practice](<https://takeuforward.org/practice/dsa/remove-outermost-parentheses>)
 - 134. [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/reverse-every-word-in-a-string>)
 - 135. [Largest Odd Number in String](https://leetcode.com/problems/largest-odd-number-in-string/) [Easy]
-- 136. [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) [Easy] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/longest-common-prefix-in-an-array-of-strings>) [Practice](<https://takeuforward.org/practice/dsa/longest-common-prefix>)
 - 137. [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) [Easy] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/isomorphic-strings>) [Practice](<https://takeuforward.org/practice/dsa/isomorphic-string>)
 - 138. [Valid Anagram](https://leetcode.com/problems/valid-anagram/) [Easy] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/check-if-two-strings-are-anagrams>) [Practice](<https://takeuforward.org/practice/dsa/valid-anagram>)
 - 139. [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/sort-characters-by-frequency>) [Practice](<https://takeuforward.org/practice/dsa/sort-characters-by-frequency>)
@@ -175,23 +174,22 @@ Striver's A2Z DSA Sheet — LeetCode Edition
 - 143. [Rotate String](https://leetcode.com/problems/rotate-string/) [Easy] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/rotate-string-check-for-a-valid-rotation>) [Practice](<https://takeuforward.org/practice/dsa/rotate-string>)
 - 144. [Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/) [Easy] [Practice](<https://takeuforward.org/practice/dsa/reverse-every-word-in-a-string>)
 ### 5.2 — Medium String Problems
-- 145. [String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/string-to-integer-atoi>) [Practice](<https://takeuforward.org/practice/dsa/string-to-integer-atoi>)
 - 146. Count Number of Substrings [Medium] [Practice](<https://takeuforward.org/practice/dsa/count-number-of-substring>)
 - 147. [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/longest-palindromic-substring>) [Practice](<https://takeuforward.org/practice/dsa/longest-palindromic-substring>)
 - 148. [Sum of Beauty of All Substrings](https://leetcode.com/problems/sum-of-beauty-of-all-substrings/) [Medium] [Practice](<https://takeuforward.org/practice/dsa/sum-of-beauty-of-all-substrings>)
 - 149. Minimum Bracket Reversals [Medium] [Practice](<https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced>)
 - 150. [Count and Say](https://leetcode.com/problems/count-and-say/) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/count-and-say>) [Practice](<https://takeuforward.org/practice/dsa/count-and-say>)
 ### 5.3 — Hard Problems
-- 151. [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) [Easy] [Practice](<https://takeuforward.org/practice/dsa/longest-common-prefix>)
-- 152. [Subsets](https://leetcode.com/problems/subsets/) [Medium]
-- 153. Hashing in Strings (Theory) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash>)
-- 154. Rabin Karp Algorithm [Hard] [Practice](<https://takeuforward.org/practice/dsa/rabin-karp-algorithm>)
-- 155. Z-Function [Hard] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/z-function>) [Practice](<https://takeuforward.org/practice/dsa/z-function>)
-- 156. [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) [Easy] [Practice](<https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array>)
-- 157. [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) [Medium]
-- 158. [Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/) [Hard] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-palindrome>) [Practice](<https://takeuforward.org/practice/dsa/shortest-palindrome>)
-- 159. [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) [Hard] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/longest-happy-prefix>) [Practice](<https://takeuforward.org/practice/dsa/longest-happy-prefix>)
-- 160. [String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/) [Medium] [Practice](<https://takeuforward.org/practice/dsa/string-to-integer-atoi>)
+- 505. [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) [Easy] [Practice](<https://takeuforward.org/practice/dsa/longest-common-prefix>)
+- 506. [Subsets](https://leetcode.com/problems/subsets/) [Medium]
+- 507. Hashing in Strings (Theory) [Medium] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash>)
+- 508. Rabin Karp Algorithm [Hard] [Practice](<https://takeuforward.org/practice/dsa/rabin-karp-algorithm>)
+- 509. Z-Function [Hard] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/z-function>) [Practice](<https://takeuforward.org/practice/dsa/z-function>)
+- 510. [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) [Easy] [Practice](<https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array>)
+- 511. [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) [Medium]
+- 512. [Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/) [Hard] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-palindrome>) [Practice](<https://takeuforward.org/practice/dsa/shortest-palindrome>)
+- 513. [Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) [Hard] [Article](<https://takeuforward.org/blogs/data-structure-and-algorithm/longest-happy-prefix>) [Practice](<https://takeuforward.org/practice/dsa/longest-happy-prefix>)
+- 514. [String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/) [Medium] [Practice](<https://takeuforward.org/practice/dsa/string-to-integer-atoi>)
 
 ## Step 6 — Linked List
 

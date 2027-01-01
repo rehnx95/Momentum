@@ -2549,7 +2549,7 @@
     },
     {
       "id": "s5",
-      "title": "Strings Basic and Medium",
+      "title": "Strings",
       "subsections": [
         {
           "id": "s5-5.1",
@@ -2631,25 +2631,6 @@
                 {
                   "type": "leetcode",
                   "url": "https://leetcode.com/problems/largest-odd-number-in-string/"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.1-p136",
-              "title": "Longest Common Prefix",
-              "difficulty": "Easy",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-common-prefix-in-an-array-of-strings"
-                },
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/longest-common-prefix/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/longest-common-prefix"
                 }
               ]
             },
@@ -2800,25 +2781,6 @@
           "title": "Medium String Problems",
           "problems": [
             {
-              "id": "s5-5.2-p145",
-              "title": "String to Integer (atoi)",
-              "difficulty": "Medium",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-to-integer-atoi"
-                },
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/string-to-integer-atoi/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/string-to-integer-atoi"
-                }
-              ]
-            },
-            {
               "id": "s5-5.2-p146",
               "title": "Count Number of Substrings",
               "difficulty": "Medium",
@@ -2890,6 +2852,154 @@
                 {
                   "type": "practice",
                   "url": "https://takeuforward.org/practice/dsa/count-and-say"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-5.3",
+          "title": "Hard Problems",
+          "problems": [
+            {
+              "id": "s18-18.1-p505",
+              "title": "Longest Common Prefix",
+              "difficulty": "Easy",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/longest-common-prefix/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/longest-common-prefix"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p506",
+              "title": "Subsets",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/subsets/"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p507",
+              "title": "Hashing in Strings (Theory)",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p508",
+              "title": "Rabin Karp Algorithm",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p509",
+              "title": "Z-Function",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/z-function"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/z-function"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p510",
+              "title": "Find the Index of the First Occurrence in a String",
+              "difficulty": "Easy",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p511",
+              "title": "Find All Anagrams in a String",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p512",
+              "title": "Shortest Palindrome",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-palindrome"
+                },
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/shortest-palindrome/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/shortest-palindrome"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p513",
+              "title": "Longest Happy Prefix",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-happy-prefix"
+                },
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/longest-happy-prefix/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/longest-happy-prefix"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p514",
+              "title": "String to Integer (atoi)",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/string-to-integer-atoi/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/string-to-integer-atoi"
                 }
               ]
             }
@@ -9576,160 +9686,6 @@
                 {
                   "type": "practice",
                   "url": "https://takeuforward.org/practice/dsa/maximum-xor-with-an-element-from-an-array"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "s18",
-      "title": "Advanced Strings",
-      "subsections": [
-        {
-          "id": "s18-18.1",
-          "title": "Hard Problems",
-          "problems": [
-            {
-              "id": "s18-18.1-p505",
-              "title": "Longest Common Prefix",
-              "difficulty": "Easy",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/longest-common-prefix/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/longest-common-prefix"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p506",
-              "title": "Subsets",
-              "difficulty": "Medium",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/subsets/"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p507",
-              "title": "Hashing in Strings (Theory)",
-              "difficulty": "Medium",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p508",
-              "title": "Rabin Karp Algorithm",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p509",
-              "title": "Z-Function",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/z-function"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/z-function"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p510",
-              "title": "Find the Index of the First Occurrence in a String",
-              "difficulty": "Easy",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p511",
-              "title": "Find All Anagrams in a String",
-              "difficulty": "Medium",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p512",
-              "title": "Shortest Palindrome",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-palindrome"
-                },
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/shortest-palindrome/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/shortest-palindrome"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p513",
-              "title": "Longest Happy Prefix",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-happy-prefix"
-                },
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/longest-happy-prefix/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/longest-happy-prefix"
-                }
-              ]
-            },
-            {
-              "id": "s18-18.1-p514",
-              "title": "String to Integer (atoi)",
-              "difficulty": "Medium",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/string-to-integer-atoi/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/string-to-integer-atoi"
                 }
               ]
             }
