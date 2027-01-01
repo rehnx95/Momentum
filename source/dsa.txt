@@ -176,17 +176,17 @@ Step 5 — Strings
 148. Sum of Beauty of All Substrings (LC 1781)
 149. Minimum Bracket Reversals
 150. Count and Say (LC 38)
-5.3 — Advanced Strings
-151. Longest Common Prefix (LC 14)
-152. Subsets (LC 78)
-153. Hashing in Strings (Theory)
-154. Rabin Karp Algorithm
-155. Z-Function
-156. Find the Index of the First Occurrence in a String (LC 28)
-157. Find All Anagrams in a String (LC 438)
-158. Shortest Palindrome (LC 214)
-159. Longest Happy Prefix (LC 1392)
-160. String to Integer (atoi) (LC 8)
+5.3 — Hard Problems
+151. Longest Common Prefix (LC 14) [Easy]
+152. Subsets (LC 78) [Medium]
+153. Hashing in Strings (Theory) [Medium]
+154. Rabin Karp Algorithm [Hard]
+155. Z-Function [Hard]
+156. Find the Index of the First Occurrence in a String (LC 28) [Easy]
+157. Find All Anagrams in a String (LC 438) [Medium]
+158. Shortest Palindrome (LC 214) [Hard]
+159. Longest Happy Prefix (LC 1392) [Hard]
+160. String to Integer (atoi) (LC 8) [Medium]
 
 Step 6 — Linked List
 

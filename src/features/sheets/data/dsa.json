@@ -2549,7 +2549,7 @@
     },
     {
       "id": "s5",
-      "title": "Strings",
+      "title": "Strings Basic and Medium",
       "subsections": [
         {
           "id": "s5-5.1",
@@ -2894,154 +2894,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "s5-5.3",
-          "title": "Advanced Strings",
-          "problems": [
-            {
-              "id": "s5-5.3-p151",
-              "title": "Longest Common Prefix",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/longest-common-prefix/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/longest-common-prefix"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p152",
-              "title": "Subsets",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/subsets/"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p153",
-              "title": "Hashing in Strings (Theory)",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p154",
-              "title": "Rabin Karp Algorithm",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p155",
-              "title": "Z-Function",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/z-function"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/z-function"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p156",
-              "title": "Find the Index of the First Occurrence in a String",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p157",
-              "title": "Find All Anagrams in a String",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p158",
-              "title": "Shortest Palindrome",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-palindrome"
-                },
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/shortest-palindrome/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/shortest-palindrome"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p159",
-              "title": "Longest Happy Prefix",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "article",
-                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-happy-prefix"
-                },
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/longest-happy-prefix/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/longest-happy-prefix"
-                }
-              ]
-            },
-            {
-              "id": "s5-5.3-p160",
-              "title": "String to Integer (atoi)",
-              "difficulty": "Hard",
-              "links": [
-                {
-                  "type": "leetcode",
-                  "url": "https://leetcode.com/problems/string-to-integer-atoi/"
-                },
-                {
-                  "type": "practice",
-                  "url": "https://takeuforward.org/practice/dsa/string-to-integer-atoi"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -3054,7 +2906,7 @@
           "title": "Learn Single LL",
           "problems": [
             {
-              "id": "s6-6.1-p161",
+              "id": "s6-6.1-p151",
               "title": "Introduction to Linked List and struct",
               "difficulty": "Easy",
               "links": [
@@ -3069,7 +2921,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p162",
+              "id": "s6-6.1-p152",
               "title": "Traversal in Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3084,7 +2936,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p163",
+              "id": "s6-6.1-p153",
               "title": "Inserting a Node in Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3095,7 +2947,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p164",
+              "id": "s6-6.1-p154",
               "title": "Insertion at the Head of Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3114,7 +2966,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p165",
+              "id": "s6-6.1-p155",
               "title": "Insertion at the Tail of Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3129,7 +2981,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p166",
+              "id": "s6-6.1-p156",
               "title": "Insertion at the Kth Position of Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3148,7 +3000,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p167",
+              "id": "s6-6.1-p157",
               "title": "Insertion before the Value X in Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3167,7 +3019,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p168",
+              "id": "s6-6.1-p158",
               "title": "Deleting a Node in Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3178,7 +3030,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p169",
+              "id": "s6-6.1-p159",
               "title": "Deletion of the Head of Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3193,7 +3045,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p170",
+              "id": "s6-6.1-p160",
               "title": "Deletion of the Tail of Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3208,7 +3060,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p171",
+              "id": "s6-6.1-p161",
               "title": "Deletion of the Kth Element of Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3223,7 +3075,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p172",
+              "id": "s6-6.1-p162",
               "title": "Delete the Element with Value X",
               "difficulty": "Easy",
               "links": [
@@ -3238,7 +3090,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p173",
+              "id": "s6-6.1-p163",
               "title": "Find the Length of the Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3253,7 +3105,7 @@
               ]
             },
             {
-              "id": "s6-6.1-p174",
+              "id": "s6-6.1-p164",
               "title": "Search an Element in the LL",
               "difficulty": "Easy",
               "links": [
@@ -3274,7 +3126,7 @@
           "title": "Learn Doubly LL",
           "problems": [
             {
-              "id": "s6-6.2-p175",
+              "id": "s6-6.2-p165",
               "title": "Introduction to Doubly Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3289,7 +3141,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p176",
+              "id": "s6-6.2-p166",
               "title": "Convert Array to Doubly Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3304,7 +3156,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p177",
+              "id": "s6-6.2-p167",
               "title": "Insert a Node in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3315,7 +3167,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p178",
+              "id": "s6-6.2-p168",
               "title": "Insert Node before Head in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3330,7 +3182,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p179",
+              "id": "s6-6.2-p169",
               "title": "Insert Node before Tail in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3345,7 +3197,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p180",
+              "id": "s6-6.2-p170",
               "title": "Insert Node before Kth Node in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3360,7 +3212,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p181",
+              "id": "s6-6.2-p171",
               "title": "Insert before Given Node in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3375,7 +3227,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p182",
+              "id": "s6-6.2-p172",
               "title": "Delete a Node in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3386,7 +3238,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p183",
+              "id": "s6-6.2-p173",
               "title": "Delete Head of DLL",
               "difficulty": "Easy",
               "links": [
@@ -3401,7 +3253,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p184",
+              "id": "s6-6.2-p174",
               "title": "Delete Tail of DLL",
               "difficulty": "Easy",
               "links": [
@@ -3416,7 +3268,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p185",
+              "id": "s6-6.2-p175",
               "title": "Delete Kth Element of DLL",
               "difficulty": "Easy",
               "links": [
@@ -3431,7 +3283,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p186",
+              "id": "s6-6.2-p176",
               "title": "Remove Given Node in DLL",
               "difficulty": "Easy",
               "links": [
@@ -3446,7 +3298,7 @@
               ]
             },
             {
-              "id": "s6-6.2-p187",
+              "id": "s6-6.2-p177",
               "title": "Reverse a DLL",
               "difficulty": "Easy",
               "links": [
@@ -3467,7 +3319,7 @@
           "title": "Medium Problems of LL",
           "problems": [
             {
-              "id": "s6-6.3-p188",
+              "id": "s6-6.3-p178",
               "title": "Middle of the Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3490,7 +3342,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p189",
+              "id": "s6-6.3-p179",
               "title": "Reverse Linked List (Iterative)",
               "difficulty": "Easy",
               "links": [
@@ -3513,7 +3365,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p190",
+              "id": "s6-6.3-p180",
               "title": "Reverse Linked List (Recursive)",
               "difficulty": "Easy",
               "links": [
@@ -3532,7 +3384,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p191",
+              "id": "s6-6.3-p181",
               "title": "Linked List Cycle",
               "difficulty": "Easy",
               "links": [
@@ -3555,7 +3407,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p192",
+              "id": "s6-6.3-p182",
               "title": "Linked List Cycle II",
               "difficulty": "Medium",
               "links": [
@@ -3578,7 +3430,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p193",
+              "id": "s6-6.3-p183",
               "title": "Length of Loop in LL",
               "difficulty": "Easy",
               "links": [
@@ -3597,7 +3449,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p194",
+              "id": "s6-6.3-p184",
               "title": "Palindrome Linked List",
               "difficulty": "Easy",
               "links": [
@@ -3620,7 +3472,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p195",
+              "id": "s6-6.3-p185",
               "title": "Odd Even Linked List",
               "difficulty": "Medium",
               "links": [
@@ -3643,7 +3495,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p196",
+              "id": "s6-6.3-p186",
               "title": "Remove Nth Node From End of List",
               "difficulty": "Medium",
               "links": [
@@ -3666,7 +3518,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p197",
+              "id": "s6-6.3-p187",
               "title": "Delete the Middle Node of a Linked List",
               "difficulty": "Medium",
               "links": [
@@ -3689,7 +3541,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p198",
+              "id": "s6-6.3-p188",
               "title": "Sort List",
               "difficulty": "Medium",
               "links": [
@@ -3712,7 +3564,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p199",
+              "id": "s6-6.3-p189",
               "title": "Sort a LL of 0s 1s and 2s",
               "difficulty": "Medium",
               "links": [
@@ -3731,7 +3583,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p200",
+              "id": "s6-6.3-p190",
               "title": "Intersection of Two Linked Lists",
               "difficulty": "Easy",
               "links": [
@@ -3754,7 +3606,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p201",
+              "id": "s6-6.3-p191",
               "title": "Plus One Linked List",
               "difficulty": "Medium",
               "links": [
@@ -3777,7 +3629,7 @@
               ]
             },
             {
-              "id": "s6-6.3-p202",
+              "id": "s6-6.3-p192",
               "title": "Add Two Numbers",
               "difficulty": "Medium",
               "links": [
@@ -3806,7 +3658,7 @@
           "title": "Medium Problems of DLL",
           "problems": [
             {
-              "id": "s6-6.4-p203",
+              "id": "s6-6.4-p193",
               "title": "Delete all Occurrences of a Key in DLL",
               "difficulty": "Medium",
               "links": [
@@ -3825,7 +3677,7 @@
               ]
             },
             {
-              "id": "s6-6.4-p204",
+              "id": "s6-6.4-p194",
               "title": "Find Pairs with Given Sum in DLL",
               "difficulty": "Medium",
               "links": [
@@ -3844,7 +3696,7 @@
               ]
             },
             {
-              "id": "s6-6.4-p205",
+              "id": "s6-6.4-p195",
               "title": "Remove Duplicates from Sorted DLL",
               "difficulty": "Easy",
               "links": [
@@ -3873,7 +3725,7 @@
           "title": "Hard Problems of LL",
           "problems": [
             {
-              "id": "s6-6.5-p206",
+              "id": "s6-6.5-p196",
               "title": "Reverse Nodes in k-Group",
               "difficulty": "Hard",
               "links": [
@@ -3896,7 +3748,7 @@
               ]
             },
             {
-              "id": "s6-6.5-p207",
+              "id": "s6-6.5-p197",
               "title": "Rotate List",
               "difficulty": "Medium",
               "links": [
@@ -3919,7 +3771,7 @@
               ]
             },
             {
-              "id": "s6-6.5-p208",
+              "id": "s6-6.5-p198",
               "title": "Merge Two Sorted Lists",
               "difficulty": "Easy",
               "links": [
@@ -3942,7 +3794,7 @@
               ]
             },
             {
-              "id": "s6-6.5-p209",
+              "id": "s6-6.5-p199",
               "title": "Flattening of a LL",
               "difficulty": "Medium",
               "links": [
@@ -3961,7 +3813,7 @@
               ]
             },
             {
-              "id": "s6-6.5-p210",
+              "id": "s6-6.5-p200",
               "title": "Copy List with Random Pointer",
               "difficulty": "Medium",
               "links": [
@@ -3996,7 +3848,7 @@
           "title": "Get a Strong Hold",
           "problems": [
             {
-              "id": "s7-7.1-p211",
+              "id": "s7-7.1-p201",
               "title": "String to Integer (atoi)",
               "difficulty": "Medium",
               "links": [
@@ -4011,7 +3863,7 @@
               ]
             },
             {
-              "id": "s7-7.1-p212",
+              "id": "s7-7.1-p202",
               "title": "Pow(x, n)",
               "difficulty": "Medium",
               "links": [
@@ -4030,7 +3882,7 @@
               ]
             },
             {
-              "id": "s7-7.1-p213",
+              "id": "s7-7.1-p203",
               "title": "Count Good Numbers",
               "difficulty": "Medium",
               "links": [
@@ -4053,13 +3905,13 @@
               ]
             },
             {
-              "id": "s7-7.1-p214",
+              "id": "s7-7.1-p204",
               "title": "Sort a Stack Using Recursion",
               "difficulty": "Medium",
               "links": []
             },
             {
-              "id": "s7-7.1-p215",
+              "id": "s7-7.1-p205",
               "title": "Reverse a Stack Using Recursion",
               "difficulty": "Medium",
               "links": []
@@ -4071,19 +3923,19 @@
           "title": "Subsequences Pattern",
           "problems": [
             {
-              "id": "s7-7.2-p216",
+              "id": "s7-7.2-p206",
               "title": "Learn All Patterns of Subsequences (Theory)",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s7-7.2-p217",
+              "id": "s7-7.2-p207",
               "title": "Generate all Binary Strings",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s7-7.2-p218",
+              "id": "s7-7.2-p208",
               "title": "Generate Parentheses",
               "difficulty": "Medium",
               "links": [
@@ -4098,7 +3950,7 @@
               ]
             },
             {
-              "id": "s7-7.2-p219",
+              "id": "s7-7.2-p209",
               "title": "Subsets",
               "difficulty": "Medium",
               "links": [
@@ -4109,13 +3961,13 @@
               ]
             },
             {
-              "id": "s7-7.2-p220",
+              "id": "s7-7.2-p210",
               "title": "Subsequence with Sum K",
               "difficulty": "Medium",
               "links": []
             },
             {
-              "id": "s7-7.2-p221",
+              "id": "s7-7.2-p211",
               "title": "Check if there Exists a Subsequence with Sum K",
               "difficulty": "Medium",
               "links": [
@@ -4126,7 +3978,7 @@
               ]
             },
             {
-              "id": "s7-7.2-p222",
+              "id": "s7-7.2-p212",
               "title": "Count all Subsequences with Sum K",
               "difficulty": "Medium",
               "links": [
@@ -4143,7 +3995,7 @@
           "title": "Trying out all Combos",
           "problems": [
             {
-              "id": "s7-7.3-p223",
+              "id": "s7-7.3-p213",
               "title": "Combination Sum",
               "difficulty": "Medium",
               "links": [
@@ -4162,7 +4014,7 @@
               ]
             },
             {
-              "id": "s7-7.3-p224",
+              "id": "s7-7.3-p214",
               "title": "Combination Sum II",
               "difficulty": "Medium",
               "links": [
@@ -4177,7 +4029,7 @@
               ]
             },
             {
-              "id": "s7-7.3-p225",
+              "id": "s7-7.3-p215",
               "title": "Combination Sum III",
               "difficulty": "Medium",
               "links": [
@@ -4192,13 +4044,13 @@
               ]
             },
             {
-              "id": "s7-7.3-p226",
+              "id": "s7-7.3-p216",
               "title": "Subset Sum I",
               "difficulty": "Medium",
               "links": []
             },
             {
-              "id": "s7-7.3-p227",
+              "id": "s7-7.3-p217",
               "title": "Subsets II",
               "difficulty": "Medium",
               "links": [
@@ -4213,7 +4065,7 @@
               ]
             },
             {
-              "id": "s7-7.3-p228",
+              "id": "s7-7.3-p218",
               "title": "Letter Combinations of a Phone Number",
               "difficulty": "Medium",
               "links": [
@@ -4234,7 +4086,7 @@
           "title": "Hard Problems",
           "problems": [
             {
-              "id": "s7-7.4-p229",
+              "id": "s7-7.4-p219",
               "title": "Permutations",
               "difficulty": "Medium",
               "links": [
@@ -4245,7 +4097,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p230",
+              "id": "s7-7.4-p220",
               "title": "Palindrome Partitioning",
               "difficulty": "Medium",
               "links": [
@@ -4264,7 +4116,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p231",
+              "id": "s7-7.4-p221",
               "title": "Word Search",
               "difficulty": "Medium",
               "links": [
@@ -4279,7 +4131,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p232",
+              "id": "s7-7.4-p222",
               "title": "N-Queens",
               "difficulty": "Hard",
               "links": [
@@ -4290,7 +4142,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p233",
+              "id": "s7-7.4-p223",
               "title": "Rat in a Maze",
               "difficulty": "Medium",
               "links": [
@@ -4305,7 +4157,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p234",
+              "id": "s7-7.4-p224",
               "title": "M Coloring Problem",
               "difficulty": "Medium",
               "links": [
@@ -4316,7 +4168,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p235",
+              "id": "s7-7.4-p225",
               "title": "Sudoku Solver",
               "difficulty": "Hard",
               "links": [
@@ -4331,7 +4183,7 @@
               ]
             },
             {
-              "id": "s7-7.4-p236",
+              "id": "s7-7.4-p226",
               "title": "Expression Add Operators",
               "difficulty": "Hard",
               "links": [
@@ -4358,7 +4210,7 @@
           "title": "Learn Bit Manipulation",
           "problems": [
             {
-              "id": "s8-8.1-p237",
+              "id": "s8-8.1-p227",
               "title": "Introduction to Bit Manipulation / Bits and Tricks",
               "difficulty": "Easy",
               "links": [
@@ -4369,7 +4221,7 @@
               ]
             },
             {
-              "id": "s8-8.1-p238",
+              "id": "s8-8.1-p228",
               "title": "Check if the i-th Bit is Set or Not",
               "difficulty": "Easy",
               "links": [
@@ -4380,7 +4232,7 @@
               ]
             },
             {
-              "id": "s8-8.1-p239",
+              "id": "s8-8.1-p229",
               "title": "Check if a Number is Odd or Even",
               "difficulty": "Easy",
               "links": [
@@ -4395,7 +4247,7 @@
               ]
             },
             {
-              "id": "s8-8.1-p240",
+              "id": "s8-8.1-p230",
               "title": "Power of Two",
               "difficulty": "Easy",
               "links": [
@@ -4410,7 +4262,7 @@
               ]
             },
             {
-              "id": "s8-8.1-p241",
+              "id": "s8-8.1-p231",
               "title": "Number of 1 Bits",
               "difficulty": "Easy",
               "links": [
@@ -4429,31 +4281,31 @@
               ]
             },
             {
-              "id": "s8-8.1-p242",
+              "id": "s8-8.1-p232",
               "title": "Set the Ith Bit",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s8-8.1-p243",
+              "id": "s8-8.1-p233",
               "title": "Clear the Ith Bit",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s8-8.1-p244",
+              "id": "s8-8.1-p234",
               "title": "Toggle the Ith Bit",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s8-8.1-p245",
+              "id": "s8-8.1-p235",
               "title": "Remove the Last Set Bit",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s8-8.1-p246",
+              "id": "s8-8.1-p236",
               "title": "Set/Unset the Rightmost Unset Bit",
               "difficulty": "Easy",
               "links": [
@@ -4464,7 +4316,7 @@
               ]
             },
             {
-              "id": "s8-8.1-p247",
+              "id": "s8-8.1-p237",
               "title": "Swap Two Numbers",
               "difficulty": "Easy",
               "links": [
@@ -4481,7 +4333,7 @@
           "title": "Interview Problems",
           "problems": [
             {
-              "id": "s8-8.2-p248",
+              "id": "s8-8.2-p238",
               "title": "Divide Two Integers",
               "difficulty": "Medium",
               "links": [
@@ -4500,7 +4352,7 @@
               ]
             },
             {
-              "id": "s8-8.2-p249",
+              "id": "s8-8.2-p239",
               "title": "Minimum Bit Flips to Convert Number",
               "difficulty": "Easy",
               "links": [
@@ -4519,13 +4371,13 @@
               ]
             },
             {
-              "id": "s8-8.2-p250",
+              "id": "s8-8.2-p240",
               "title": "Count the Number of Set Bits in a Range",
               "difficulty": "Medium",
               "links": []
             },
             {
-              "id": "s8-8.2-p251",
+              "id": "s8-8.2-p241",
               "title": "Single Number",
               "difficulty": "Easy",
               "links": [
@@ -4544,7 +4396,7 @@
               ]
             },
             {
-              "id": "s8-8.2-p252",
+              "id": "s8-8.2-p242",
               "title": "Single Number II",
               "difficulty": "Medium",
               "links": [
@@ -4563,7 +4415,7 @@
               ]
             },
             {
-              "id": "s8-8.2-p253",
+              "id": "s8-8.2-p243",
               "title": "Single Number III",
               "difficulty": "Medium",
               "links": [
@@ -4582,7 +4434,7 @@
               ]
             },
             {
-              "id": "s8-8.2-p254",
+              "id": "s8-8.2-p244",
               "title": "Subsets",
               "difficulty": "Medium",
               "links": [
@@ -4597,7 +4449,7 @@
               ]
             },
             {
-              "id": "s8-8.2-p255",
+              "id": "s8-8.2-p245",
               "title": "XOR of Numbers in a Given Range",
               "difficulty": "Easy",
               "links": [
@@ -4618,7 +4470,7 @@
           "title": "Advanced Maths",
           "problems": [
             {
-              "id": "s8-8.3-p256",
+              "id": "s8-8.3-p246",
               "title": "Count Primes",
               "difficulty": "Medium",
               "links": [
@@ -4641,7 +4493,7 @@
               ]
             },
             {
-              "id": "s8-8.3-p257",
+              "id": "s8-8.3-p247",
               "title": "Print Prime Factors of a Number",
               "difficulty": "Easy",
               "links": [
@@ -4660,7 +4512,7 @@
               ]
             },
             {
-              "id": "s8-8.3-p258",
+              "id": "s8-8.3-p248",
               "title": "Divisors of a Number",
               "difficulty": "Easy",
               "links": [
@@ -4675,7 +4527,7 @@
               ]
             },
             {
-              "id": "s8-8.3-p259",
+              "id": "s8-8.3-p249",
               "title": "Count Primes in Range L to R",
               "difficulty": "Medium",
               "links": [
@@ -4694,7 +4546,7 @@
               ]
             },
             {
-              "id": "s8-8.3-p260",
+              "id": "s8-8.3-p250",
               "title": "Pow(x, n)",
               "difficulty": "Medium",
               "links": [
@@ -4725,7 +4577,7 @@
           "title": "Learning",
           "problems": [
             {
-              "id": "s9-9.1-p261",
+              "id": "s9-9.1-p251",
               "title": "Implementation Using Different Data Structures",
               "difficulty": "Easy",
               "links": [
@@ -4736,7 +4588,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p262",
+              "id": "s9-9.1-p252",
               "title": "Implement Stack Using Arrays",
               "difficulty": "Easy",
               "links": [
@@ -4755,7 +4607,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p263",
+              "id": "s9-9.1-p253",
               "title": "Implement Queue Using Arrays",
               "difficulty": "Easy",
               "links": [
@@ -4774,7 +4626,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p264",
+              "id": "s9-9.1-p254",
               "title": "Implement Stack using Queues",
               "difficulty": "Easy",
               "links": [
@@ -4789,7 +4641,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p265",
+              "id": "s9-9.1-p255",
               "title": "Implement Queue using Stacks",
               "difficulty": "Easy",
               "links": [
@@ -4808,7 +4660,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p266",
+              "id": "s9-9.1-p256",
               "title": "Implement Stack Using Linked List",
               "difficulty": "Easy",
               "links": [
@@ -4827,7 +4679,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p267",
+              "id": "s9-9.1-p257",
               "title": "Implement Queue Using Linked List",
               "difficulty": "Easy",
               "links": [
@@ -4842,7 +4694,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p268",
+              "id": "s9-9.1-p258",
               "title": "Valid Parentheses",
               "difficulty": "Easy",
               "links": [
@@ -4865,7 +4717,7 @@
               ]
             },
             {
-              "id": "s9-9.1-p269",
+              "id": "s9-9.1-p259",
               "title": "Min Stack",
               "difficulty": "Medium",
               "links": [
@@ -4890,7 +4742,7 @@
           "title": "Prefix Infix Postfix Conversion",
           "problems": [
             {
-              "id": "s9-9.2-p270",
+              "id": "s9-9.2-p260",
               "title": "Infix to Postfix Conversion",
               "difficulty": "Medium",
               "links": [
@@ -4905,7 +4757,7 @@
               ]
             },
             {
-              "id": "s9-9.2-p271",
+              "id": "s9-9.2-p261",
               "title": "Prefix to Infix Conversion",
               "difficulty": "Medium",
               "links": [
@@ -4920,7 +4772,7 @@
               ]
             },
             {
-              "id": "s9-9.2-p272",
+              "id": "s9-9.2-p262",
               "title": "Prefix to Postfix Conversion",
               "difficulty": "Medium",
               "links": [
@@ -4935,7 +4787,7 @@
               ]
             },
             {
-              "id": "s9-9.2-p273",
+              "id": "s9-9.2-p263",
               "title": "Postfix to Prefix Conversion",
               "difficulty": "Medium",
               "links": [
@@ -4950,7 +4802,7 @@
               ]
             },
             {
-              "id": "s9-9.2-p274",
+              "id": "s9-9.2-p264",
               "title": "Postfix to Infix Conversion",
               "difficulty": "Medium",
               "links": [
@@ -4965,7 +4817,7 @@
               ]
             },
             {
-              "id": "s9-9.2-p275",
+              "id": "s9-9.2-p265",
               "title": "Infix to Prefix Conversion",
               "difficulty": "Medium",
               "links": [
@@ -4986,7 +4838,7 @@
           "title": "Monotonic Stack and Queue",
           "problems": [
             {
-              "id": "s9-9.3-p276",
+              "id": "s9-9.3-p266",
               "title": "Next Greater Element I",
               "difficulty": "Easy",
               "links": [
@@ -5009,7 +4861,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p277",
+              "id": "s9-9.3-p267",
               "title": "Next Greater Element II",
               "difficulty": "Medium",
               "links": [
@@ -5032,7 +4884,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p278",
+              "id": "s9-9.3-p268",
               "title": "Next Smaller Element",
               "difficulty": "Medium",
               "links": [
@@ -5047,7 +4899,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p279",
+              "id": "s9-9.3-p269",
               "title": "Number of NGEs to the Right",
               "difficulty": "Medium",
               "links": [
@@ -5058,7 +4910,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p280",
+              "id": "s9-9.3-p270",
               "title": "Trapping Rain Water",
               "difficulty": "Hard",
               "links": [
@@ -5081,7 +4933,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p281",
+              "id": "s9-9.3-p271",
               "title": "Sum of Subarray Minimums",
               "difficulty": "Medium",
               "links": [
@@ -5104,7 +4956,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p282",
+              "id": "s9-9.3-p272",
               "title": "Asteroid Collision",
               "difficulty": "Medium",
               "links": [
@@ -5127,7 +4979,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p283",
+              "id": "s9-9.3-p273",
               "title": "Sum of Subarray Ranges",
               "difficulty": "Medium",
               "links": [
@@ -5150,7 +5002,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p284",
+              "id": "s9-9.3-p274",
               "title": "Remove K Digits",
               "difficulty": "Medium",
               "links": [
@@ -5173,7 +5025,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p285",
+              "id": "s9-9.3-p275",
               "title": "Largest Rectangle in Histogram",
               "difficulty": "Hard",
               "links": [
@@ -5192,7 +5044,7 @@
               ]
             },
             {
-              "id": "s9-9.3-p286",
+              "id": "s9-9.3-p276",
               "title": "Maximal Rectangle",
               "difficulty": "Hard",
               "links": [
@@ -5217,7 +5069,7 @@
           "title": "Implementation Problems",
           "problems": [
             {
-              "id": "s9-9.4-p287",
+              "id": "s9-9.4-p277",
               "title": "LRU Cache",
               "difficulty": "Medium",
               "links": [
@@ -5236,7 +5088,7 @@
               ]
             },
             {
-              "id": "s9-9.4-p288",
+              "id": "s9-9.4-p278",
               "title": "LFU Cache",
               "difficulty": "Hard",
               "links": [
@@ -5255,7 +5107,7 @@
               ]
             },
             {
-              "id": "s9-9.4-p289",
+              "id": "s9-9.4-p279",
               "title": "Online Stock Span",
               "difficulty": "Medium",
               "links": [
@@ -5278,7 +5130,7 @@
               ]
             },
             {
-              "id": "s9-9.4-p290",
+              "id": "s9-9.4-p280",
               "title": "Find the Celebrity",
               "difficulty": "Medium",
               "links": [
@@ -5309,7 +5161,7 @@
           "title": "Medium Problems",
           "problems": [
             {
-              "id": "s10-10.1-p291",
+              "id": "s10-10.1-p281",
               "title": "Sliding Window Pattern and Template (Theory)",
               "difficulty": "Easy",
               "links": [
@@ -5320,7 +5172,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p292",
+              "id": "s10-10.1-p282",
               "title": "Longest Substring Without Repeating Characters",
               "difficulty": "Medium",
               "links": [
@@ -5343,7 +5195,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p293",
+              "id": "s10-10.1-p283",
               "title": "Max Consecutive Ones III",
               "difficulty": "Medium",
               "links": [
@@ -5366,7 +5218,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p294",
+              "id": "s10-10.1-p284",
               "title": "Fruit Into Baskets",
               "difficulty": "Medium",
               "links": [
@@ -5389,7 +5241,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p295",
+              "id": "s10-10.1-p285",
               "title": "Longest Repeating Character Replacement",
               "difficulty": "Medium",
               "links": [
@@ -5412,7 +5264,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p296",
+              "id": "s10-10.1-p286",
               "title": "Binary Subarrays With Sum",
               "difficulty": "Medium",
               "links": [
@@ -5435,7 +5287,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p297",
+              "id": "s10-10.1-p287",
               "title": "Count Number of Nice Subarrays",
               "difficulty": "Medium",
               "links": [
@@ -5458,7 +5310,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p298",
+              "id": "s10-10.1-p288",
               "title": "Number of Substrings Containing All Three Characters",
               "difficulty": "Medium",
               "links": [
@@ -5481,7 +5333,7 @@
               ]
             },
             {
-              "id": "s10-10.1-p299",
+              "id": "s10-10.1-p289",
               "title": "Maximum Points You Can Obtain from Cards",
               "difficulty": "Medium",
               "links": [
@@ -5510,7 +5362,7 @@
           "title": "Hard Problems",
           "problems": [
             {
-              "id": "s10-10.2-p300",
+              "id": "s10-10.2-p290",
               "title": "Longest Substring with At Most K Distinct Characters",
               "difficulty": "Medium",
               "links": [
@@ -5533,7 +5385,7 @@
               ]
             },
             {
-              "id": "s10-10.2-p301",
+              "id": "s10-10.2-p291",
               "title": "Substrings of Size Three with Distinct Characters",
               "difficulty": "Easy",
               "links": [
@@ -5544,7 +5396,7 @@
               ]
             },
             {
-              "id": "s10-10.2-p302",
+              "id": "s10-10.2-p292",
               "title": "Minimum Window Substring",
               "difficulty": "Hard",
               "links": [
@@ -5567,7 +5419,7 @@
               ]
             },
             {
-              "id": "s10-10.2-p303",
+              "id": "s10-10.2-p293",
               "title": "Minimum Window Subsequence",
               "difficulty": "Hard",
               "links": [
@@ -5582,7 +5434,7 @@
               ]
             },
             {
-              "id": "s10-10.2-p304",
+              "id": "s10-10.2-p294",
               "title": "Subarrays with K Different Integers",
               "difficulty": "Hard",
               "links": [
@@ -5605,7 +5457,7 @@
               ]
             },
             {
-              "id": "s10-10.2-p305",
+              "id": "s10-10.2-p295",
               "title": "Sliding Window Maximum",
               "difficulty": "Hard",
               "links": [
@@ -5640,7 +5492,7 @@
           "title": "Learning",
           "problems": [
             {
-              "id": "s11-11.1-p306",
+              "id": "s11-11.1-p296",
               "title": "Introduction to Heap",
               "difficulty": "Easy",
               "links": [
@@ -5651,7 +5503,7 @@
               ]
             },
             {
-              "id": "s11-11.1-p307",
+              "id": "s11-11.1-p297",
               "title": "Heapify Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -5662,7 +5514,7 @@
               ]
             },
             {
-              "id": "s11-11.1-p308",
+              "id": "s11-11.1-p298",
               "title": "Build Heap from a Given Array",
               "difficulty": "Medium",
               "links": [
@@ -5673,13 +5525,13 @@
               ]
             },
             {
-              "id": "s11-11.1-p309",
+              "id": "s11-11.1-p299",
               "title": "Min Heap and Max Heap Implementation",
               "difficulty": "Medium",
               "links": []
             },
             {
-              "id": "s11-11.1-p310",
+              "id": "s11-11.1-p300",
               "title": "Check if an Array Represents a Min Heap",
               "difficulty": "Easy",
               "links": [
@@ -5690,7 +5542,7 @@
               ]
             },
             {
-              "id": "s11-11.1-p311",
+              "id": "s11-11.1-p301",
               "title": "Convert Min Heap to Max Heap",
               "difficulty": "Medium",
               "links": [
@@ -5701,7 +5553,7 @@
               ]
             },
             {
-              "id": "s11-11.1-p312",
+              "id": "s11-11.1-p302",
               "title": "Heap Sort",
               "difficulty": "Medium",
               "links": [
@@ -5722,7 +5574,7 @@
           "title": "Medium Problems",
           "problems": [
             {
-              "id": "s11-11.2-p313",
+              "id": "s11-11.2-p303",
               "title": "Kth Largest Element in an Array",
               "difficulty": "Medium",
               "links": [
@@ -5741,7 +5593,7 @@
               ]
             },
             {
-              "id": "s11-11.2-p314",
+              "id": "s11-11.2-p304",
               "title": "Kth Smallest Element in a Sorted Matrix",
               "difficulty": "Medium",
               "links": [
@@ -5752,13 +5604,13 @@
               ]
             },
             {
-              "id": "s11-11.2-p315",
+              "id": "s11-11.2-p305",
               "title": "Sort K Sorted Array",
               "difficulty": "Medium",
               "links": []
             },
             {
-              "id": "s11-11.2-p316",
+              "id": "s11-11.2-p306",
               "title": "Merge k Sorted Lists",
               "difficulty": "Hard",
               "links": [
@@ -5781,7 +5633,7 @@
               ]
             },
             {
-              "id": "s11-11.2-p317",
+              "id": "s11-11.2-p307",
               "title": "Rank Transform of an Array",
               "difficulty": "Easy",
               "links": [
@@ -5800,7 +5652,7 @@
               ]
             },
             {
-              "id": "s11-11.2-p318",
+              "id": "s11-11.2-p308",
               "title": "Task Scheduler",
               "difficulty": "Medium",
               "links": [
@@ -5819,7 +5671,7 @@
               ]
             },
             {
-              "id": "s11-11.2-p319",
+              "id": "s11-11.2-p309",
               "title": "Hand of Straights",
               "difficulty": "Medium",
               "links": [
@@ -5840,7 +5692,7 @@
           "title": "Hard Problems",
           "problems": [
             {
-              "id": "s11-11.3-p320",
+              "id": "s11-11.3-p310",
               "title": "Design Twitter",
               "difficulty": "Medium",
               "links": [
@@ -5855,7 +5707,7 @@
               ]
             },
             {
-              "id": "s11-11.3-p321",
+              "id": "s11-11.3-p311",
               "title": "Minimum Cost to Connect Sticks",
               "difficulty": "Medium",
               "links": [
@@ -5874,7 +5726,7 @@
               ]
             },
             {
-              "id": "s11-11.3-p322",
+              "id": "s11-11.3-p312",
               "title": "Kth Largest Element in a Stream",
               "difficulty": "Easy",
               "links": [
@@ -5893,13 +5745,13 @@
               ]
             },
             {
-              "id": "s11-11.3-p323",
+              "id": "s11-11.3-p313",
               "title": "Maximum Sum Combinations",
               "difficulty": "Hard",
               "links": []
             },
             {
-              "id": "s11-11.3-p324",
+              "id": "s11-11.3-p314",
               "title": "Find Median from Data Stream",
               "difficulty": "Hard",
               "links": [
@@ -5918,7 +5770,7 @@
               ]
             },
             {
-              "id": "s11-11.3-p325",
+              "id": "s11-11.3-p315",
               "title": "Top K Frequent Elements",
               "difficulty": "Medium",
               "links": [
@@ -5949,7 +5801,7 @@
           "title": "Easy Problems",
           "problems": [
             {
-              "id": "s12-12.1-p326",
+              "id": "s12-12.1-p316",
               "title": "Assign Cookies",
               "difficulty": "Easy",
               "links": [
@@ -5972,7 +5824,7 @@
               ]
             },
             {
-              "id": "s12-12.1-p327",
+              "id": "s12-12.1-p317",
               "title": "Fractional Knapsack",
               "difficulty": "Medium",
               "links": [
@@ -5987,13 +5839,13 @@
               ]
             },
             {
-              "id": "s12-12.1-p328",
+              "id": "s12-12.1-p318",
               "title": "Greedy Algorithm to Find Minimum Number of Coins",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s12-12.1-p329",
+              "id": "s12-12.1-p319",
               "title": "Lemonade Change",
               "difficulty": "Easy",
               "links": [
@@ -6016,7 +5868,7 @@
               ]
             },
             {
-              "id": "s12-12.1-p330",
+              "id": "s12-12.1-p320",
               "title": "Valid Parenthesis String",
               "difficulty": "Medium",
               "links": [
@@ -6037,7 +5889,7 @@
           "title": "Medium and Hard Problems",
           "problems": [
             {
-              "id": "s12-12.2-p331",
+              "id": "s12-12.2-p321",
               "title": "N Meetings in One Room",
               "difficulty": "Easy",
               "links": [
@@ -6056,7 +5908,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p332",
+              "id": "s12-12.2-p322",
               "title": "Jump Game",
               "difficulty": "Medium",
               "links": [
@@ -6079,7 +5931,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p333",
+              "id": "s12-12.2-p323",
               "title": "Jump Game II",
               "difficulty": "Medium",
               "links": [
@@ -6102,7 +5954,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p334",
+              "id": "s12-12.2-p324",
               "title": "Meeting Rooms II",
               "difficulty": "Medium",
               "links": [
@@ -6121,7 +5973,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p335",
+              "id": "s12-12.2-p325",
               "title": "Job Sequencing Problem",
               "difficulty": "Medium",
               "links": [
@@ -6140,7 +5992,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p336",
+              "id": "s12-12.2-p326",
               "title": "Candy",
               "difficulty": "Hard",
               "links": [
@@ -6163,7 +6015,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p337",
+              "id": "s12-12.2-p327",
               "title": "Program for Shortest Job First",
               "difficulty": "Easy",
               "links": [
@@ -6178,7 +6030,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p338",
+              "id": "s12-12.2-p328",
               "title": "Largest Number",
               "difficulty": "Medium",
               "links": [
@@ -6189,7 +6041,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p339",
+              "id": "s12-12.2-p329",
               "title": "Non-overlapping Intervals",
               "difficulty": "Medium",
               "links": [
@@ -6212,7 +6064,7 @@
               ]
             },
             {
-              "id": "s12-12.2-p340",
+              "id": "s12-12.2-p330",
               "title": "Insert Interval",
               "difficulty": "Medium",
               "links": [
@@ -6247,7 +6099,7 @@
           "title": "Traversals",
           "problems": [
             {
-              "id": "s13-13.1-p341",
+              "id": "s13-13.1-p331",
               "title": "Introduction to Trees",
               "difficulty": "Easy",
               "links": [
@@ -6262,7 +6114,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p342",
+              "id": "s13-13.1-p332",
               "title": "Binary Tree Representation in C++",
               "difficulty": "Easy",
               "links": [
@@ -6273,7 +6125,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p343",
+              "id": "s13-13.1-p333",
               "title": "Binary Tree Traversals in C++",
               "difficulty": "Easy",
               "links": [
@@ -6284,7 +6136,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p344",
+              "id": "s13-13.1-p334",
               "title": "Binary Tree Preorder Traversal",
               "difficulty": "Easy",
               "links": [
@@ -6303,7 +6155,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p345",
+              "id": "s13-13.1-p335",
               "title": "Binary Tree Inorder Traversal",
               "difficulty": "Easy",
               "links": [
@@ -6322,7 +6174,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p346",
+              "id": "s13-13.1-p336",
               "title": "Binary Tree Postorder Traversal",
               "difficulty": "Easy",
               "links": [
@@ -6341,7 +6193,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p347",
+              "id": "s13-13.1-p337",
               "title": "Binary Tree Level Order Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6364,7 +6216,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p348",
+              "id": "s13-13.1-p338",
               "title": "Binary Tree Preorder Traversal (Iterative)",
               "difficulty": "Easy",
               "links": [
@@ -6379,7 +6231,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p349",
+              "id": "s13-13.1-p339",
               "title": "Binary Tree Inorder Traversal (Iterative)",
               "difficulty": "Easy",
               "links": [
@@ -6394,7 +6246,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p350",
+              "id": "s13-13.1-p340",
               "title": "Binary Tree Postorder Traversal (Iterative, 2 Stacks)",
               "difficulty": "Easy",
               "links": [
@@ -6409,7 +6261,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p351",
+              "id": "s13-13.1-p341",
               "title": "Binary Tree Postorder Traversal (Iterative, 1 Stack)",
               "difficulty": "Easy",
               "links": [
@@ -6424,7 +6276,7 @@
               ]
             },
             {
-              "id": "s13-13.1-p352",
+              "id": "s13-13.1-p342",
               "title": "Preorder Inorder Postorder in a Single Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6441,7 +6293,7 @@
           "title": "Medium Problems",
           "problems": [
             {
-              "id": "s13-13.2-p353",
+              "id": "s13-13.2-p343",
               "title": "Maximum Depth of Binary Tree",
               "difficulty": "Easy",
               "links": [
@@ -6460,7 +6312,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p354",
+              "id": "s13-13.2-p344",
               "title": "Balanced Binary Tree",
               "difficulty": "Easy",
               "links": [
@@ -6483,7 +6335,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p355",
+              "id": "s13-13.2-p345",
               "title": "Diameter of Binary Tree",
               "difficulty": "Easy",
               "links": [
@@ -6506,7 +6358,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p356",
+              "id": "s13-13.2-p346",
               "title": "Binary Tree Maximum Path Sum",
               "difficulty": "Hard",
               "links": [
@@ -6529,7 +6381,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p357",
+              "id": "s13-13.2-p347",
               "title": "Same Tree",
               "difficulty": "Easy",
               "links": [
@@ -6552,7 +6404,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p358",
+              "id": "s13-13.2-p348",
               "title": "Binary Tree Zigzag Level Order Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6571,7 +6423,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p359",
+              "id": "s13-13.2-p349",
               "title": "Boundary of Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6594,7 +6446,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p360",
+              "id": "s13-13.2-p350",
               "title": "Vertical Order Traversal of a Binary Tree",
               "difficulty": "Hard",
               "links": [
@@ -6617,7 +6469,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p361",
+              "id": "s13-13.2-p351",
               "title": "Top View of Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6636,7 +6488,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p362",
+              "id": "s13-13.2-p352",
               "title": "Bottom View of Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6655,7 +6507,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p363",
+              "id": "s13-13.2-p353",
               "title": "Binary Tree Right Side View",
               "difficulty": "Medium",
               "links": [
@@ -6678,7 +6530,7 @@
               ]
             },
             {
-              "id": "s13-13.2-p364",
+              "id": "s13-13.2-p354",
               "title": "Symmetric Tree",
               "difficulty": "Easy",
               "links": [
@@ -6707,7 +6559,7 @@
           "title": "Hard Problems",
           "problems": [
             {
-              "id": "s13-13.3-p365",
+              "id": "s13-13.3-p355",
               "title": "Root to Node Path in Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6722,7 +6574,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p366",
+              "id": "s13-13.3-p356",
               "title": "Lowest Common Ancestor of a Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6745,7 +6597,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p367",
+              "id": "s13-13.3-p357",
               "title": "Maximum Width of Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6764,7 +6616,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p368",
+              "id": "s13-13.3-p358",
               "title": "Check for Children Sum Property",
               "difficulty": "Medium",
               "links": [
@@ -6779,7 +6631,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p369",
+              "id": "s13-13.3-p359",
               "title": "All Nodes Distance K in Binary Tree",
               "difficulty": "Medium",
               "links": [
@@ -6802,7 +6654,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p370",
+              "id": "s13-13.3-p360",
               "title": "Amount of Time for Binary Tree to Be Infected",
               "difficulty": "Medium",
               "links": [
@@ -6825,7 +6677,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p371",
+              "id": "s13-13.3-p361",
               "title": "Count Complete Tree Nodes",
               "difficulty": "Medium",
               "links": [
@@ -6848,7 +6700,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p372",
+              "id": "s13-13.3-p362",
               "title": "Requirements to Construct a Unique Binary Tree",
               "difficulty": "Easy",
               "links": [
@@ -6867,7 +6719,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p373",
+              "id": "s13-13.3-p363",
               "title": "Construct Binary Tree from Preorder and Inorder Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6890,7 +6742,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p374",
+              "id": "s13-13.3-p364",
               "title": "Construct Binary Tree from Inorder and Postorder Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6909,7 +6761,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p375",
+              "id": "s13-13.3-p365",
               "title": "Serialize and Deserialize Binary Tree",
               "difficulty": "Hard",
               "links": [
@@ -6932,7 +6784,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p376",
+              "id": "s13-13.3-p366",
               "title": "Morris Preorder Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6951,7 +6803,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p377",
+              "id": "s13-13.3-p367",
               "title": "Morris Inorder Traversal",
               "difficulty": "Medium",
               "links": [
@@ -6970,7 +6822,7 @@
               ]
             },
             {
-              "id": "s13-13.3-p378",
+              "id": "s13-13.3-p368",
               "title": "Flatten Binary Tree to Linked List",
               "difficulty": "Medium",
               "links": [
@@ -7005,7 +6857,7 @@
           "title": "Concepts",
           "problems": [
             {
-              "id": "s14-14.1-p379",
+              "id": "s14-14.1-p369",
               "title": "Introduction to BST",
               "difficulty": "Easy",
               "links": [
@@ -7020,7 +6872,7 @@
               ]
             },
             {
-              "id": "s14-14.1-p380",
+              "id": "s14-14.1-p370",
               "title": "Search in a Binary Search Tree",
               "difficulty": "Easy",
               "links": [
@@ -7039,13 +6891,13 @@
               ]
             },
             {
-              "id": "s14-14.1-p381",
+              "id": "s14-14.1-p371",
               "title": "Find Min and Max in BST",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s14-14.1-p382",
+              "id": "s14-14.1-p372",
               "title": "Ceil in a BST",
               "difficulty": "Medium",
               "links": [
@@ -7064,7 +6916,7 @@
               ]
             },
             {
-              "id": "s14-14.1-p383",
+              "id": "s14-14.1-p373",
               "title": "Floor in a BST",
               "difficulty": "Medium",
               "links": [
@@ -7089,7 +6941,7 @@
           "title": "Practice Problems",
           "problems": [
             {
-              "id": "s14-14.2-p384",
+              "id": "s14-14.2-p374",
               "title": "Insert into a Binary Search Tree",
               "difficulty": "Medium",
               "links": [
@@ -7112,7 +6964,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p385",
+              "id": "s14-14.2-p375",
               "title": "Delete Node in a BST",
               "difficulty": "Medium",
               "links": [
@@ -7135,7 +6987,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p386",
+              "id": "s14-14.2-p376",
               "title": "Kth Smallest Element in a BST",
               "difficulty": "Medium",
               "links": [
@@ -7158,7 +7010,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p387",
+              "id": "s14-14.2-p377",
               "title": "Validate Binary Search Tree",
               "difficulty": "Medium",
               "links": [
@@ -7181,7 +7033,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p388",
+              "id": "s14-14.2-p378",
               "title": "Lowest Common Ancestor of a Binary Search Tree",
               "difficulty": "Medium",
               "links": [
@@ -7204,7 +7056,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p389",
+              "id": "s14-14.2-p379",
               "title": "Construct Binary Search Tree from Preorder Traversal",
               "difficulty": "Medium",
               "links": [
@@ -7227,7 +7079,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p390",
+              "id": "s14-14.2-p380",
               "title": "Inorder Successor in BST",
               "difficulty": "Medium",
               "links": [
@@ -7250,7 +7102,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p391",
+              "id": "s14-14.2-p381",
               "title": "Binary Search Tree Iterator",
               "difficulty": "Medium",
               "links": [
@@ -7273,7 +7125,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p392",
+              "id": "s14-14.2-p382",
               "title": "Two Sum IV - Input is a BST",
               "difficulty": "Easy",
               "links": [
@@ -7296,7 +7148,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p393",
+              "id": "s14-14.2-p383",
               "title": "Recover Binary Search Tree",
               "difficulty": "Medium",
               "links": [
@@ -7319,7 +7171,7 @@
               ]
             },
             {
-              "id": "s14-14.2-p394",
+              "id": "s14-14.2-p384",
               "title": "Largest BST Subtree",
               "difficulty": "Medium",
               "links": [
@@ -7354,7 +7206,7 @@
           "title": "Learning",
           "problems": [
             {
-              "id": "s15-15.1-p395",
+              "id": "s15-15.1-p385",
               "title": "Graph and Types",
               "difficulty": "Easy",
               "links": [
@@ -7369,7 +7221,7 @@
               ]
             },
             {
-              "id": "s15-15.1-p396",
+              "id": "s15-15.1-p386",
               "title": "Graph Representation in C++",
               "difficulty": "Easy",
               "links": [
@@ -7380,7 +7232,7 @@
               ]
             },
             {
-              "id": "s15-15.1-p397",
+              "id": "s15-15.1-p387",
               "title": "Graph Representation in Java",
               "difficulty": "Easy",
               "links": [
@@ -7391,7 +7243,7 @@
               ]
             },
             {
-              "id": "s15-15.1-p398",
+              "id": "s15-15.1-p388",
               "title": "Connected Components Logic",
               "difficulty": "Easy",
               "links": [
@@ -7410,7 +7262,7 @@
               ]
             },
             {
-              "id": "s15-15.1-p399",
+              "id": "s15-15.1-p389",
               "title": "BFS Traversal",
               "difficulty": "Easy",
               "links": [
@@ -7421,7 +7273,7 @@
               ]
             },
             {
-              "id": "s15-15.1-p400",
+              "id": "s15-15.1-p390",
               "title": "DFS Traversal",
               "difficulty": "Easy",
               "links": [
@@ -7438,7 +7290,7 @@
           "title": "Problems on BFS and DFS",
           "problems": [
             {
-              "id": "s15-15.2-p401",
+              "id": "s15-15.2-p391",
               "title": "Number of Provinces",
               "difficulty": "Medium",
               "links": [
@@ -7461,7 +7313,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p402",
+              "id": "s15-15.2-p392",
               "title": "Number of Islands",
               "difficulty": "Medium",
               "links": [
@@ -7480,7 +7332,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p403",
+              "id": "s15-15.2-p393",
               "title": "Rotting Oranges",
               "difficulty": "Medium",
               "links": [
@@ -7503,7 +7355,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p404",
+              "id": "s15-15.2-p394",
               "title": "Flood Fill",
               "difficulty": "Easy",
               "links": [
@@ -7526,7 +7378,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p405",
+              "id": "s15-15.2-p395",
               "title": "Cycle Detection in Undirected Graph using BFS",
               "difficulty": "Medium",
               "links": [
@@ -7545,7 +7397,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p406",
+              "id": "s15-15.2-p396",
               "title": "Cycle Detection in Undirected Graph using DFS",
               "difficulty": "Medium",
               "links": [
@@ -7564,7 +7416,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p407",
+              "id": "s15-15.2-p397",
               "title": "01 Matrix",
               "difficulty": "Medium",
               "links": [
@@ -7587,7 +7439,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p408",
+              "id": "s15-15.2-p398",
               "title": "Surrounded Regions",
               "difficulty": "Medium",
               "links": [
@@ -7610,7 +7462,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p409",
+              "id": "s15-15.2-p399",
               "title": "Number of Enclaves",
               "difficulty": "Medium",
               "links": [
@@ -7633,7 +7485,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p410",
+              "id": "s15-15.2-p400",
               "title": "Word Ladder",
               "difficulty": "Hard",
               "links": [
@@ -7656,7 +7508,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p411",
+              "id": "s15-15.2-p401",
               "title": "Word Ladder II",
               "difficulty": "Hard",
               "links": [
@@ -7679,7 +7531,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p412",
+              "id": "s15-15.2-p402",
               "title": "Number of Distinct Islands",
               "difficulty": "Medium",
               "links": [
@@ -7702,7 +7554,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p413",
+              "id": "s15-15.2-p403",
               "title": "Bipartite Check using BFS",
               "difficulty": "Medium",
               "links": [
@@ -7721,7 +7573,7 @@
               ]
             },
             {
-              "id": "s15-15.2-p414",
+              "id": "s15-15.2-p404",
               "title": "Bipartite Check using DFS",
               "difficulty": "Medium",
               "links": [
@@ -7746,7 +7598,7 @@
           "title": "Topo Sort and Problems",
           "problems": [
             {
-              "id": "s15-15.3-p415",
+              "id": "s15-15.3-p405",
               "title": "Topological Sort using DFS",
               "difficulty": "Medium",
               "links": [
@@ -7761,7 +7613,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p416",
+              "id": "s15-15.3-p406",
               "title": "Topological Sort using BFS Kahn's Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -7776,7 +7628,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p417",
+              "id": "s15-15.3-p407",
               "title": "Cycle Detection in Directed Graph using BFS",
               "difficulty": "Medium",
               "links": [
@@ -7795,7 +7647,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p418",
+              "id": "s15-15.3-p408",
               "title": "Cycle Detection in Directed Graph using DFS",
               "difficulty": "Medium",
               "links": [
@@ -7814,7 +7666,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p419",
+              "id": "s15-15.3-p409",
               "title": "Course Schedule",
               "difficulty": "Medium",
               "links": [
@@ -7837,7 +7689,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p420",
+              "id": "s15-15.3-p410",
               "title": "Course Schedule II",
               "difficulty": "Medium",
               "links": [
@@ -7860,7 +7712,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p421",
+              "id": "s15-15.3-p411",
               "title": "Find Eventual Safe States",
               "difficulty": "Medium",
               "links": [
@@ -7883,7 +7735,7 @@
               ]
             },
             {
-              "id": "s15-15.3-p422",
+              "id": "s15-15.3-p412",
               "title": "Alien Dictionary",
               "difficulty": "Hard",
               "links": [
@@ -7912,7 +7764,7 @@
           "title": "Shortest Path Algorithms",
           "problems": [
             {
-              "id": "s15-15.4-p423",
+              "id": "s15-15.4-p413",
               "title": "Shortest Path in DAG",
               "difficulty": "Medium",
               "links": [
@@ -7931,7 +7783,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p424",
+              "id": "s15-15.4-p414",
               "title": "Shortest Path in Undirected Graph with Unit Weights",
               "difficulty": "Medium",
               "links": [
@@ -7950,7 +7802,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p425",
+              "id": "s15-15.4-p415",
               "title": "Dijkstra's Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -7969,7 +7821,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p426",
+              "id": "s15-15.4-p416",
               "title": "Print Shortest Path (Dijkstra's)",
               "difficulty": "Hard",
               "links": [
@@ -7988,7 +7840,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p427",
+              "id": "s15-15.4-p417",
               "title": "Shortest Path in Binary Matrix",
               "difficulty": "Medium",
               "links": [
@@ -8003,7 +7855,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p428",
+              "id": "s15-15.4-p418",
               "title": "Path With Minimum Effort",
               "difficulty": "Medium",
               "links": [
@@ -8026,7 +7878,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p429",
+              "id": "s15-15.4-p419",
               "title": "Cheapest Flights Within K Stops",
               "difficulty": "Medium",
               "links": [
@@ -8045,7 +7897,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p430",
+              "id": "s15-15.4-p420",
               "title": "Network Delay Time",
               "difficulty": "Medium",
               "links": [
@@ -8064,7 +7916,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p431",
+              "id": "s15-15.4-p421",
               "title": "Number of Ways to Arrive at Destination",
               "difficulty": "Medium",
               "links": [
@@ -8087,7 +7939,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p432",
+              "id": "s15-15.4-p422",
               "title": "Minimum Multiplications to Reach End",
               "difficulty": "Medium",
               "links": [
@@ -8106,7 +7958,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p433",
+              "id": "s15-15.4-p423",
               "title": "Bellman Ford Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -8125,7 +7977,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p434",
+              "id": "s15-15.4-p424",
               "title": "Floyd Warshall Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -8140,7 +7992,7 @@
               ]
             },
             {
-              "id": "s15-15.4-p435",
+              "id": "s15-15.4-p425",
               "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
               "difficulty": "Medium",
               "links": [
@@ -8169,7 +8021,7 @@
           "title": "MST and Disjoint Set",
           "problems": [
             {
-              "id": "s15-15.5-p436",
+              "id": "s15-15.5-p426",
               "title": "Minimum Spanning Tree",
               "difficulty": "Medium",
               "links": [
@@ -8184,7 +8036,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p437",
+              "id": "s15-15.5-p427",
               "title": "Prim's Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -8195,7 +8047,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p438",
+              "id": "s15-15.5-p428",
               "title": "Disjoint Set Union by Rank and Path Compression",
               "difficulty": "Medium",
               "links": [
@@ -8210,7 +8062,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p439",
+              "id": "s15-15.5-p429",
               "title": "Disjoint Set Union by Size",
               "difficulty": "Medium",
               "links": [
@@ -8225,7 +8077,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p440",
+              "id": "s15-15.5-p430",
               "title": "Kruskal's Algorithm",
               "difficulty": "Medium",
               "links": [
@@ -8236,7 +8088,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p441",
+              "id": "s15-15.5-p431",
               "title": "Number of Operations to Make Network Connected",
               "difficulty": "Medium",
               "links": [
@@ -8255,7 +8107,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p442",
+              "id": "s15-15.5-p432",
               "title": "Most Stones Removed with Same Row or Column",
               "difficulty": "Medium",
               "links": [
@@ -8278,7 +8130,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p443",
+              "id": "s15-15.5-p433",
               "title": "Accounts Merge",
               "difficulty": "Medium",
               "links": [
@@ -8297,7 +8149,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p444",
+              "id": "s15-15.5-p434",
               "title": "Number of Islands II",
               "difficulty": "Hard",
               "links": [
@@ -8316,7 +8168,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p445",
+              "id": "s15-15.5-p435",
               "title": "Making A Large Island",
               "difficulty": "Hard",
               "links": [
@@ -8339,7 +8191,7 @@
               ]
             },
             {
-              "id": "s15-15.5-p446",
+              "id": "s15-15.5-p436",
               "title": "Swim in Rising Water",
               "difficulty": "Hard",
               "links": [
@@ -8360,7 +8212,7 @@
           "title": "Other Algorithms",
           "problems": [
             {
-              "id": "s15-15.6-p447",
+              "id": "s15-15.6-p437",
               "title": "Critical Connections in a Network",
               "difficulty": "Hard",
               "links": [
@@ -8383,7 +8235,7 @@
               ]
             },
             {
-              "id": "s15-15.6-p448",
+              "id": "s15-15.6-p438",
               "title": "Articulation Points in Graph",
               "difficulty": "Hard",
               "links": [
@@ -8402,7 +8254,7 @@
               ]
             },
             {
-              "id": "s15-15.6-p449",
+              "id": "s15-15.6-p439",
               "title": "Kosaraju's Algorithm for SCC",
               "difficulty": "Hard",
               "links": [
@@ -8421,7 +8273,7 @@
               ]
             },
             {
-              "id": "s15-15.6-p450",
+              "id": "s15-15.6-p440",
               "title": "Tarjan's Algorithm for SCC",
               "difficulty": "Hard",
               "links": []
@@ -8439,7 +8291,7 @@
           "title": "1D DP",
           "problems": [
             {
-              "id": "s16-16.1-p451",
+              "id": "s16-16.1-p441",
               "title": "Introduction to DP",
               "difficulty": "Easy",
               "links": [
@@ -8454,7 +8306,7 @@
               ]
             },
             {
-              "id": "s16-16.1-p452",
+              "id": "s16-16.1-p442",
               "title": "Climbing Stairs",
               "difficulty": "Easy",
               "links": [
@@ -8477,7 +8329,7 @@
               ]
             },
             {
-              "id": "s16-16.1-p453",
+              "id": "s16-16.1-p443",
               "title": "Frog Jump",
               "difficulty": "Easy",
               "links": [
@@ -8496,7 +8348,7 @@
               ]
             },
             {
-              "id": "s16-16.1-p454",
+              "id": "s16-16.1-p444",
               "title": "Frog Jump with K Distances",
               "difficulty": "Medium",
               "links": [
@@ -8515,7 +8367,7 @@
               ]
             },
             {
-              "id": "s16-16.1-p455",
+              "id": "s16-16.1-p445",
               "title": "House Robber",
               "difficulty": "Medium",
               "links": [
@@ -8538,7 +8390,7 @@
               ]
             },
             {
-              "id": "s16-16.1-p456",
+              "id": "s16-16.1-p446",
               "title": "House Robber II",
               "difficulty": "Medium",
               "links": [
@@ -8557,7 +8409,7 @@
               ]
             },
             {
-              "id": "s16-16.1-p457",
+              "id": "s16-16.1-p447",
               "title": "Ninja's Training",
               "difficulty": "Medium",
               "links": [
@@ -8582,7 +8434,7 @@
           "title": "2D and Grid DP",
           "problems": [
             {
-              "id": "s16-16.2-p458",
+              "id": "s16-16.2-p448",
               "title": "Unique Paths",
               "difficulty": "Medium",
               "links": [
@@ -8605,7 +8457,7 @@
               ]
             },
             {
-              "id": "s16-16.2-p459",
+              "id": "s16-16.2-p449",
               "title": "Unique Paths II",
               "difficulty": "Medium",
               "links": [
@@ -8628,7 +8480,7 @@
               ]
             },
             {
-              "id": "s16-16.2-p460",
+              "id": "s16-16.2-p450",
               "title": "Minimum Path Sum",
               "difficulty": "Medium",
               "links": [
@@ -8643,7 +8495,7 @@
               ]
             },
             {
-              "id": "s16-16.2-p461",
+              "id": "s16-16.2-p451",
               "title": "Triangle",
               "difficulty": "Medium",
               "links": [
@@ -8666,7 +8518,7 @@
               ]
             },
             {
-              "id": "s16-16.2-p462",
+              "id": "s16-16.2-p452",
               "title": "Minimum Falling Path Sum",
               "difficulty": "Medium",
               "links": [
@@ -8689,7 +8541,7 @@
               ]
             },
             {
-              "id": "s16-16.2-p463",
+              "id": "s16-16.2-p453",
               "title": "Cherry Pickup II",
               "difficulty": "Hard",
               "links": [
@@ -8714,7 +8566,7 @@
           "title": "DP on Subsequences",
           "problems": [
             {
-              "id": "s16-16.3-p464",
+              "id": "s16-16.3-p454",
               "title": "Subset Sum Equal to Target",
               "difficulty": "Medium",
               "links": [
@@ -8733,7 +8585,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p465",
+              "id": "s16-16.3-p455",
               "title": "Partition Equal Subset Sum",
               "difficulty": "Medium",
               "links": [
@@ -8756,7 +8608,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p466",
+              "id": "s16-16.3-p456",
               "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
               "difficulty": "Hard",
               "links": [
@@ -8775,7 +8627,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p467",
+              "id": "s16-16.3-p457",
               "title": "Count Subsets with Sum K",
               "difficulty": "Medium",
               "links": [
@@ -8798,7 +8650,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p468",
+              "id": "s16-16.3-p458",
               "title": "Count Partitions with Given Difference",
               "difficulty": "Medium",
               "links": [
@@ -8821,7 +8673,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p469",
+              "id": "s16-16.3-p459",
               "title": "0/1 Knapsack",
               "difficulty": "Medium",
               "links": [
@@ -8840,7 +8692,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p470",
+              "id": "s16-16.3-p460",
               "title": "Coin Change",
               "difficulty": "Medium",
               "links": [
@@ -8863,7 +8715,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p471",
+              "id": "s16-16.3-p461",
               "title": "Target Sum",
               "difficulty": "Medium",
               "links": [
@@ -8882,7 +8734,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p472",
+              "id": "s16-16.3-p462",
               "title": "Coin Change II",
               "difficulty": "Medium",
               "links": [
@@ -8905,7 +8757,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p473",
+              "id": "s16-16.3-p463",
               "title": "Unbounded Knapsack",
               "difficulty": "Medium",
               "links": [
@@ -8924,7 +8776,7 @@
               ]
             },
             {
-              "id": "s16-16.3-p474",
+              "id": "s16-16.3-p464",
               "title": "Rod Cutting Problem",
               "difficulty": "Medium",
               "links": [
@@ -8949,7 +8801,7 @@
           "title": "DP on Strings",
           "problems": [
             {
-              "id": "s16-16.4-p475",
+              "id": "s16-16.4-p465",
               "title": "Longest Common Subsequence",
               "difficulty": "Medium",
               "links": [
@@ -8972,7 +8824,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p476",
+              "id": "s16-16.4-p466",
               "title": "Print Longest Common Subsequence",
               "difficulty": "Medium",
               "links": [
@@ -8987,7 +8839,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p477",
+              "id": "s16-16.4-p467",
               "title": "Maximum Length of Repeated Subarray",
               "difficulty": "Medium",
               "links": [
@@ -9006,7 +8858,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p478",
+              "id": "s16-16.4-p468",
               "title": "Longest Palindromic Subsequence",
               "difficulty": "Medium",
               "links": [
@@ -9029,7 +8881,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p479",
+              "id": "s16-16.4-p469",
               "title": "Palindromic Substrings",
               "difficulty": "Medium",
               "links": [
@@ -9040,7 +8892,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p480",
+              "id": "s16-16.4-p470",
               "title": "Minimum Insertion Steps to Make a String Palindrome",
               "difficulty": "Hard",
               "links": [
@@ -9059,7 +8911,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p481",
+              "id": "s16-16.4-p471",
               "title": "Delete Operation for Two Strings",
               "difficulty": "Medium",
               "links": [
@@ -9078,7 +8930,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p482",
+              "id": "s16-16.4-p472",
               "title": "Shortest Common Supersequence",
               "difficulty": "Hard",
               "links": [
@@ -9097,7 +8949,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p483",
+              "id": "s16-16.4-p473",
               "title": "Distinct Subsequences",
               "difficulty": "Hard",
               "links": [
@@ -9116,7 +8968,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p484",
+              "id": "s16-16.4-p474",
               "title": "Edit Distance",
               "difficulty": "Medium",
               "links": [
@@ -9135,7 +8987,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p485",
+              "id": "s16-16.4-p475",
               "title": "Wildcard Matching",
               "difficulty": "Hard",
               "links": [
@@ -9154,7 +9006,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p486",
+              "id": "s16-16.4-p476",
               "title": "Word Break",
               "difficulty": "Medium",
               "links": [
@@ -9169,7 +9021,7 @@
               ]
             },
             {
-              "id": "s16-16.4-p487",
+              "id": "s16-16.4-p477",
               "title": "Count Palindromic Subsequences",
               "difficulty": "Hard",
               "links": [
@@ -9190,7 +9042,7 @@
           "title": "DP on Stocks",
           "problems": [
             {
-              "id": "s16-16.5-p488",
+              "id": "s16-16.5-p478",
               "title": "Best Time to Buy and Sell Stock",
               "difficulty": "Easy",
               "links": [
@@ -9213,7 +9065,7 @@
               ]
             },
             {
-              "id": "s16-16.5-p489",
+              "id": "s16-16.5-p479",
               "title": "Best Time to Buy and Sell Stock II",
               "difficulty": "Medium",
               "links": [
@@ -9236,7 +9088,7 @@
               ]
             },
             {
-              "id": "s16-16.5-p490",
+              "id": "s16-16.5-p480",
               "title": "Best Time to Buy and Sell Stock III",
               "difficulty": "Hard",
               "links": [
@@ -9259,7 +9111,7 @@
               ]
             },
             {
-              "id": "s16-16.5-p491",
+              "id": "s16-16.5-p481",
               "title": "Best Time to Buy and Sell Stock IV",
               "difficulty": "Hard",
               "links": [
@@ -9282,7 +9134,7 @@
               ]
             },
             {
-              "id": "s16-16.5-p492",
+              "id": "s16-16.5-p482",
               "title": "Best Time to Buy and Sell Stock with Cooldown",
               "difficulty": "Medium",
               "links": [
@@ -9305,7 +9157,7 @@
               ]
             },
             {
-              "id": "s16-16.5-p493",
+              "id": "s16-16.5-p483",
               "title": "Best Time to Buy and Sell Stock with Transaction Fee",
               "difficulty": "Medium",
               "links": [
@@ -9334,7 +9186,7 @@
           "title": "DP on Longest Increasing Subsequence",
           "problems": [
             {
-              "id": "s16-16.6-p494",
+              "id": "s16-16.6-p484",
               "title": "Longest Increasing Subsequence",
               "difficulty": "Medium",
               "links": [
@@ -9357,7 +9209,7 @@
               ]
             },
             {
-              "id": "s16-16.6-p495",
+              "id": "s16-16.6-p485",
               "title": "Print LIS",
               "difficulty": "Medium",
               "links": [
@@ -9376,7 +9228,7 @@
               ]
             },
             {
-              "id": "s16-16.6-p496",
+              "id": "s16-16.6-p486",
               "title": "Longest Increasing Subsequence using Binary Search",
               "difficulty": "Medium",
               "links": [
@@ -9391,7 +9243,7 @@
               ]
             },
             {
-              "id": "s16-16.6-p497",
+              "id": "s16-16.6-p487",
               "title": "Largest Divisible Subset",
               "difficulty": "Medium",
               "links": [
@@ -9414,7 +9266,7 @@
               ]
             },
             {
-              "id": "s16-16.6-p498",
+              "id": "s16-16.6-p488",
               "title": "Longest String Chain",
               "difficulty": "Medium",
               "links": [
@@ -9433,7 +9285,7 @@
               ]
             },
             {
-              "id": "s16-16.6-p499",
+              "id": "s16-16.6-p489",
               "title": "Longest Bitonic Subsequence",
               "difficulty": "Medium",
               "links": [
@@ -9448,7 +9300,7 @@
               ]
             },
             {
-              "id": "s16-16.6-p500",
+              "id": "s16-16.6-p490",
               "title": "Number of Longest Increasing Subsequence",
               "difficulty": "Medium",
               "links": [
@@ -9473,7 +9325,7 @@
           "title": "MCM and Partition DP",
           "problems": [
             {
-              "id": "s16-16.7-p501",
+              "id": "s16-16.7-p491",
               "title": "Matrix Chain Multiplication",
               "difficulty": "Hard",
               "links": [
@@ -9488,7 +9340,7 @@
               ]
             },
             {
-              "id": "s16-16.7-p502",
+              "id": "s16-16.7-p492",
               "title": "Minimum Cost to Cut a Stick",
               "difficulty": "Hard",
               "links": [
@@ -9507,7 +9359,7 @@
               ]
             },
             {
-              "id": "s16-16.7-p503",
+              "id": "s16-16.7-p493",
               "title": "Burst Balloons",
               "difficulty": "Hard",
               "links": [
@@ -9526,7 +9378,7 @@
               ]
             },
             {
-              "id": "s16-16.7-p504",
+              "id": "s16-16.7-p494",
               "title": "Palindrome Partitioning II",
               "difficulty": "Hard",
               "links": [
@@ -9549,7 +9401,7 @@
               ]
             },
             {
-              "id": "s16-16.7-p505",
+              "id": "s16-16.7-p495",
               "title": "Partition Array for Maximum Sum",
               "difficulty": "Medium",
               "links": [
@@ -9568,7 +9420,7 @@
               ]
             },
             {
-              "id": "s16-16.7-p506",
+              "id": "s16-16.7-p496",
               "title": "Count Square Submatrices with All Ones",
               "difficulty": "Medium",
               "links": [
@@ -9591,7 +9443,7 @@
               ]
             },
             {
-              "id": "s16-16.7-p507",
+              "id": "s16-16.7-p497",
               "title": "Evaluate Boolean Expression to True",
               "difficulty": "Hard",
               "links": [
@@ -9614,7 +9466,7 @@
           "title": "Theory and Implementation",
           "problems": [
             {
-              "id": "s17-17.1-p508",
+              "id": "s17-17.1-p498",
               "title": "Implement Trie (Prefix Tree)",
               "difficulty": "Medium",
               "links": [
@@ -9629,7 +9481,7 @@
               ]
             },
             {
-              "id": "s17-17.1-p509",
+              "id": "s17-17.1-p499",
               "title": "Implement Trie II",
               "difficulty": "Medium",
               "links": [
@@ -9646,7 +9498,7 @@
           "title": "Problems",
           "problems": [
             {
-              "id": "s17-17.2-p510",
+              "id": "s17-17.2-p500",
               "title": "Longest Word in Dictionary",
               "difficulty": "Medium",
               "links": [
@@ -9665,7 +9517,7 @@
               ]
             },
             {
-              "id": "s17-17.2-p511",
+              "id": "s17-17.2-p501",
               "title": "Number of Distinct Substrings in a String",
               "difficulty": "Medium",
               "links": [
@@ -9684,13 +9536,13 @@
               ]
             },
             {
-              "id": "s17-17.2-p512",
+              "id": "s17-17.2-p502",
               "title": "Bit Prerequisites for Problems",
               "difficulty": "Easy",
               "links": []
             },
             {
-              "id": "s17-17.2-p513",
+              "id": "s17-17.2-p503",
               "title": "Maximum XOR of Two Numbers in an Array",
               "difficulty": "Medium",
               "links": [
@@ -9709,7 +9561,7 @@
               ]
             },
             {
-              "id": "s17-17.2-p514",
+              "id": "s17-17.2-p504",
               "title": "Maximum XOR With an Element From Array",
               "difficulty": "Hard",
               "links": [
@@ -9724,6 +9576,160 @@
                 {
                   "type": "practice",
                   "url": "https://takeuforward.org/practice/dsa/maximum-xor-with-an-element-from-an-array"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "title": "Advanced Strings",
+      "subsections": [
+        {
+          "id": "s18-18.1",
+          "title": "Hard Problems",
+          "problems": [
+            {
+              "id": "s18-18.1-p505",
+              "title": "Longest Common Prefix",
+              "difficulty": "Easy",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/longest-common-prefix/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/longest-common-prefix"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p506",
+              "title": "Subsets",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/subsets/"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p507",
+              "title": "Hashing in Strings (Theory)",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p508",
+              "title": "Rabin Karp Algorithm",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p509",
+              "title": "Z-Function",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/z-function"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/z-function"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p510",
+              "title": "Find the Index of the First Occurrence in a String",
+              "difficulty": "Easy",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p511",
+              "title": "Find All Anagrams in a String",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p512",
+              "title": "Shortest Palindrome",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-palindrome"
+                },
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/shortest-palindrome/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/shortest-palindrome"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p513",
+              "title": "Longest Happy Prefix",
+              "difficulty": "Hard",
+              "links": [
+                {
+                  "type": "article",
+                  "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-happy-prefix"
+                },
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/longest-happy-prefix/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/longest-happy-prefix"
+                }
+              ]
+            },
+            {
+              "id": "s18-18.1-p514",
+              "title": "String to Integer (atoi)",
+              "difficulty": "Medium",
+              "links": [
+                {
+                  "type": "leetcode",
+                  "url": "https://leetcode.com/problems/string-to-integer-atoi/"
+                },
+                {
+                  "type": "practice",
+                  "url": "https://takeuforward.org/practice/dsa/string-to-integer-atoi"
                 }
               ]
             }
