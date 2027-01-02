@@ -7,7 +7,6 @@ import ProblemNotesDialog from "./ProblemNotesDialog";
 export function ProgressBar({ done, total }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
-    <>
     <div
       className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
       role="progressbar"
@@ -26,29 +25,6 @@ export function ProgressBar({ done, total }) {
         }}
       />
     </div>
-    {localNotesOpen && (
-      <ProblemNotesDialog
-        problem={prob}
-        value={localNotes}
-        onClose={() => setLocalNotesOpen(false)}
-        onSave={(id, value) => {
-          setLocalNotes(value);
-          try {
-            const stored = JSON.parse(
-              localStorage.getItem("momentum:learning-notes") || "{}",
-            );
-            const next = stored && typeof stored === "object" ? { ...stored } : {};
-            if (value.trim()) next[id] = value;
-            else delete next[id];
-            localStorage.setItem("momentum:learning-notes", JSON.stringify(next));
-          } catch {
-            // ignore storage errors
-          }
-          setLocalNotesOpen(false);
-        }}
-      />
-    )}
-    </>
   );
 }
 
@@ -225,6 +201,7 @@ export const ProblemRow = memo(function ProblemRow({
       : "grid-cols-[1.25rem_1.25rem_1.25rem]";
 
   return (
+    <>
     <div
       className={`problem-row group flex items-center gap-3 py-2 pl-3 pr-1 rounded-lg transition-colors duration-200 ${isSkip ? "opacity-50 bg-skippedRow" : ""}`}
     >
@@ -399,6 +376,29 @@ export const ProblemRow = memo(function ProblemRow({
         </Tooltip>
       </div>
     </div>
+    {localNotesOpen && (
+      <ProblemNotesDialog
+        problem={prob}
+        value={localNotes}
+        onClose={() => setLocalNotesOpen(false)}
+        onSave={(id, value) => {
+          setLocalNotes(value);
+          try {
+            const stored = JSON.parse(
+              localStorage.getItem("momentum:learning-notes") || "{}",
+            );
+            const next = stored && typeof stored === "object" ? { ...stored } : {};
+            if (value.trim()) next[id] = value;
+            else delete next[id];
+            localStorage.setItem("momentum:learning-notes", JSON.stringify(next));
+          } catch {
+            // ignore storage errors
+          }
+          setLocalNotesOpen(false);
+        }}
+      />
+    )}
+    </>
   );
 });
 

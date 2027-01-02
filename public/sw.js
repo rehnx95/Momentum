@@ -1,4 +1,4 @@
-const CACHE_NAME = "momentum-app-shell";
+const CACHE_NAME = "momentum-app-shell-v2";
 const PRECACHE_ENTRIES = ["index.html", "AuthenticatedApp", "DailyTracker"];
 
 async function getPrecacheUrls() {
@@ -45,7 +45,17 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(
+        names
+          .filter((name) => name.startsWith("momentum-app-shell") && name !== CACHE_NAME)
+          .map((name) => caches.delete(name)),
+      );
+      await self.clients.claim();
+    })(),
+  );
 });
 
 self.addEventListener("fetch", (event) => {
@@ -88,9 +98,8 @@ self.addEventListener("fetch", (event) => {
   }
   if (!url.pathname.startsWith("/assets/")) return;
   event.respondWith(
-    caches.match(request, { ignoreVary: true }).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-      return fetch(request).then(async (response) => {
+    fetch(request)
+      .then(async (response) => {
         if (response.ok) {
           try {
             const cache = await caches.open(CACHE_NAME);
@@ -100,8 +109,11 @@ self.addEventListener("fetch", (event) => {
           }
         }
         return response;
-      });
-    }),
+      })
+      .catch(async () => {
+        const cachedResponse = await caches.match(request, { ignoreVary: true });
+        return cachedResponse || Response.error();
+      }),
   );
 });
 
