@@ -53,6 +53,27 @@ async function syncProgressMutation(mutation) {
   throw new Error(`Unknown progress operation: ${operation}`);
 }
 
+async function syncProblemMetadataMutation(mutation) {
+  const { operation, row } = mutation.payload;
+  if (operation === "upsert") {
+    const { error } = await supabase
+      .from("problem_metadata")
+      .upsert(row, { onConflict: "user_id,problem_id" });
+    if (error) throw error;
+    return;
+  }
+  if (operation === "delete") {
+    const { error } = await supabase
+      .from("problem_metadata")
+      .delete()
+      .eq("user_id", mutation.userId)
+      .eq("problem_id", row.problem_id);
+    if (error) throw error;
+    return;
+  }
+  throw new Error(`Unknown problem metadata operation: ${operation}`);
+}
+
 async function syncDailyLogMutation(mutation, previousLocalUpdatedAt) {
   const { row, expectedUpdatedAt } = mutation.payload;
   const expected = previousLocalUpdatedAt || expectedUpdatedAt;
@@ -217,6 +238,7 @@ async function syncDailyLogTimerMutation(mutation) {
 
 async function applyMutation(mutation, recentDailyLogVersions) {
   if (mutation.type === "progress") return syncProgressMutation(mutation);
+  if (mutation.type === "problem-metadata") return syncProblemMetadataMutation(mutation);
   if (mutation.type === "daily-log") {
     return syncDailyLogMutation(mutation, recentDailyLogVersions.get(mutation.entityId));
   }

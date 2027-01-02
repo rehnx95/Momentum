@@ -7,6 +7,7 @@ const FILTER_OPTIONS = [
   { value: "done", label: "Done" },
   { value: "skipped", label: "Skipped" },
   { value: "todo", label: "To do" },
+  { value: "starred", label: "Starred" },
 ];
 
 export default function TrackerControls({

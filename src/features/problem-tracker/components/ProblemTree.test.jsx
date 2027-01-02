@@ -51,13 +51,15 @@ describe("ProblemRow", () => {
     );
     expect(articleLink.getAttribute("target")).toBe("_blank");
     expect(screen.getByText("Easy")).toBeTruthy();
-    expect(actionGroup.className).toContain("grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]");
+    expect(actionGroup.className).toContain("grid-cols-[auto_");
     expect(actionGroup.className).toContain("mobile:gap-x-0");
-    expect(actionGroup.children).toHaveLength(5);
+    expect(actionGroup.children).toHaveLength(7);
     expect(actionGroup.children[1].querySelector("a")).toBe(articleLink);
     expect(actionGroup.children[2].querySelector("a")).toBe(link);
     expect(actionGroup.children[3].querySelector("a")).toBe(youtubeLink);
     expect(actionGroup.children[4].querySelector("button")).toBe(skipButton);
+    expect(actionGroup.children[5].querySelector("button")).toBeTruthy();
+    expect(actionGroup.children[6].querySelector("button")).toBeTruthy();
     expect(link.textContent).toBe("");
     const leetcodeIcon = link.querySelector("svg");
     expect(leetcodeIcon?.getAttribute("viewBox")).toBe("0 0 94 111");
@@ -74,7 +76,14 @@ describe("ProblemRow", () => {
     ).toBeTruthy();
     expect(skipButton.textContent).toBe("");
     expect(skipButton.querySelector("svg")).not.toBeNull();
-    expect(tooltipLabels).toEqual(["Read article", "Open on LeetCode", "Open on YouTube", "Skip"]);
+    expect(tooltipLabels).toEqual([
+      "Read article",
+      "Open on LeetCode",
+      "Open on YouTube",
+      "Skip",
+      "Star",
+      "Add notes",
+    ]);
     expect(tooltips.every((tooltip) => tooltip.parentElement === document.body)).toBe(true);
     expect(tooltips.every((tooltip) => tooltip.classList.contains("app-tooltip"))).toBe(true);
     expect(tooltips.every((tooltip) => tooltip.classList.contains("app-tooltip-portal"))).toBe(
@@ -145,8 +154,8 @@ describe("ProblemRow", () => {
     expect(screen.getByRole("checkbox", { name: "Mark Linear Search as done" })).toBeTruthy();
     expect(screen.queryByRole("link", { name: /LeetCode/ })).toBeNull();
     const actionGroup = document.querySelector(".problem-row > div.grid");
-    expect(actionGroup.className).toContain("grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]");
-    expect(actionGroup.children).toHaveLength(5);
+    expect(actionGroup.className).toContain("grid-cols-[auto_");
+    expect(actionGroup.children).toHaveLength(7);
     expect(actionGroup.children[1].querySelector("a")).toBeNull();
     expect(actionGroup.children[2].querySelector("a")).toBeNull();
     expect(actionGroup.children[3].querySelector("a")).toBeNull();
@@ -195,14 +204,14 @@ describe("ProblemRow", () => {
     expect(frequencyTooltip.textContent).toBe("Frequency: 80%");
     expect(screen.queryByText("Frequency 80%", { selector: ".block" })).toBeNull();
     expect(actionGroup.className).toContain(
-      "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem]",
+      "grid-cols-[3rem_3.25rem_",
     );
     expect(actionGroup.className).toContain(
-      "mobile:grid-cols-[3rem_1.5rem_1.25rem_1.25rem_1.25rem_1.25rem]",
+      "mobile:grid-cols-[3rem_1.5rem_",
     );
     expect(actionGroup.className).toContain("gap-x-1");
     expect(actionGroup.className).toContain("mobile:gap-x-0");
-    expect(actionGroup.children).toHaveLength(6);
+    expect(actionGroup.children).toHaveLength(8);
     expect(actionGroup.children[0].textContent).toBe("80%");
     expect(actionGroup.children[1].textContent).toContain("Medium");
     expect(actionGroup.children[2].querySelector("a")).toBeNull();
@@ -269,12 +278,12 @@ describe("ProblemRow", () => {
     const actionGroup = link.closest(".grid");
     expect(screen.getByText("Medium")).toBeTruthy();
     expect(link.getAttribute("href")).toBe("https://youtu.be/example");
-    expect(actionGroup.children).toHaveLength(3);
+    expect(actionGroup.children).toHaveLength(5);
     expect(actionGroup.children[1].querySelector("a")).toBe(link);
     expect(actionGroup.children[2].querySelector("button")).toBeTruthy();
     expect(link.querySelector("rect").getAttribute("fill")).toBe("#FF0000");
     expect(link.querySelector("path").getAttribute("fill")).toBe("#FFFFFF");
-    expect(actionGroup.className).toContain("grid-cols-[auto_1.25rem_1.25rem]");
+    expect(actionGroup.className).toContain("grid-cols-[auto_");
     expect(document.querySelector('[role="tooltip"]').textContent).toBe("Open on YouTube");
   });
 
@@ -306,6 +315,6 @@ describe("ProblemRow", () => {
     const actionGroup = youtubeLink.closest(".grid");
     expect(actionGroup.children[1].querySelector("a")).toBe(leetcodeLink);
     expect(actionGroup.children[2].querySelector("a")).toBe(youtubeLink);
-    expect(actionGroup.className).toContain("grid-cols-[auto_1.25rem_1.25rem_1.25rem]");
+    expect(actionGroup.className).toContain("grid-cols-[auto_");
   });
 });

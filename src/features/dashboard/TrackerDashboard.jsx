@@ -7,6 +7,7 @@ import SheetSwitcher from "../sheets/components/SheetSwitcher";
 import { ProblemRow, StepRow } from "../problem-tracker/components/ProblemTree";
 import { getProblemDifficulty } from "../problem-tracker/utils/problemDifficulty";
 import { isBuiltInSheet } from "../sheets/utils/builtinSheet";
+import ProblemNotesDialog from "../problem-tracker/components/ProblemNotesDialog";
 
 const BUILTIN_GAUGE_FILL_TRANSITION = "stroke-dasharray 900ms cubic-bezier(0.16, 1, 0.3, 1)";
 const SHEET_STATUS_COLORS = {
@@ -234,6 +235,7 @@ function SheetStatusProgress({ done, todo }) {
 export default function TrackerDashboard({ context }) {
   const {
     activeFilter,
+    closeNotes,
     askConfirmation,
     authError,
     chipActive,
@@ -247,10 +249,14 @@ export default function TrackerDashboard({ context }) {
     filteredSteps,
     handleRemoveSheet,
     handleSkip,
+    handleStar,
     handleToggle,
     handleUploadSheet,
     headerProps,
     hideSkipped,
+    notes,
+    notesProblemId,
+    openNotes,
     importProgress,
     progressError,
     progressState,
@@ -264,6 +270,7 @@ export default function TrackerDashboard({ context }) {
     selectedSheet,
     setActiveFilter,
     setHideSkipped,
+    saveNote,
     setProgressError,
     setSearch,
     setSelectedSheetId,
@@ -271,6 +278,7 @@ export default function TrackerDashboard({ context }) {
     sheetProblems,
     sheets,
     skippedCount,
+    starred,
     theme,
     todoCount,
     totalProblems,
@@ -284,6 +292,7 @@ export default function TrackerDashboard({ context }) {
   const isCompactProgressCard = !isBuiltIn && Boolean(selectedSheet?.customId);
   const canResetSheetProgress = isBuiltIn || Boolean(selectedSheet?.customId);
   const randomProblem = randomQuestionActive ? filteredSteps[0]?.subsections[0]?.problems[0] : null;
+  const notesProblem = sheetProblems.find((problem) => problem.id === notesProblemId);
   const builtInDifficultyStats = useMemo(
     () => (isBuiltIn ? getBuiltinDifficultyStats(sheetProblems, progressState) : null),
     [isBuiltIn, progressState, sheetProblems],
@@ -407,6 +416,10 @@ export default function TrackerDashboard({ context }) {
                       state={progressState(randomProblem.id)}
                       onToggle={handleToggle}
                       onSkip={handleSkip}
+                      onStar={handleStar}
+                      onOpenNotes={openNotes}
+                      isStarred={starred?.has(randomProblem.id)}
+                      hasNotes={Boolean(notes?.[randomProblem.id]?.trim())}
                       showBuiltinMetadata={isBuiltIn}
                       reserveLeetCodeColumn={selectedSheet?.builtinTemplateId === "dsa"}
                     />
@@ -428,6 +441,10 @@ export default function TrackerDashboard({ context }) {
                     onToggleSub={toggleSub}
                     onToggleProb={handleToggle}
                     onSkipProb={handleSkip}
+                    onStarProb={handleStar}
+                    onOpenNotes={openNotes}
+                    starred={starred}
+                    notes={notes}
                     hideSkipped={hideSkipped}
                     filter={activeFilter}
                     showBuiltinMetadata={isBuiltIn}
@@ -573,6 +590,17 @@ export default function TrackerDashboard({ context }) {
           onChange={importProgress}
         />
       </div>
+      {notesProblem && (
+        <ProblemNotesDialog
+          problem={notesProblem}
+          value={notes?.[notesProblem.id] || ""}
+          onSave={(id, value) => {
+            saveNote(id, value);
+            closeNotes();
+          }}
+          onClose={closeNotes}
+        />
+      )}
       {renderDialog()}
     </>
   );

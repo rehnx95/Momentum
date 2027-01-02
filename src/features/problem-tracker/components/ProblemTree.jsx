@@ -1,11 +1,13 @@
-import { memo } from "react";
-import { ChevronDown, ChevronRight, FileText, SkipForward } from "lucide-react";
+import { memo, useState } from "react";
+import { ChevronDown, ChevronRight, FileText, SkipForward, Star, StickyNote } from "lucide-react";
 import Tooltip from "../../../shared/components/Tooltip";
 import { getProblemDifficulty } from "../utils/problemDifficulty";
+import ProblemNotesDialog from "./ProblemNotesDialog";
 
 export function ProgressBar({ done, total }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
+    <>
     <div
       className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
       role="progressbar"
@@ -24,6 +26,29 @@ export function ProgressBar({ done, total }) {
         }}
       />
     </div>
+    {localNotesOpen && (
+      <ProblemNotesDialog
+        problem={prob}
+        value={localNotes}
+        onClose={() => setLocalNotesOpen(false)}
+        onSave={(id, value) => {
+          setLocalNotes(value);
+          try {
+            const stored = JSON.parse(
+              localStorage.getItem("momentum:learning-notes") || "{}",
+            );
+            const next = stored && typeof stored === "object" ? { ...stored } : {};
+            if (value.trim()) next[id] = value;
+            else delete next[id];
+            localStorage.setItem("momentum:learning-notes", JSON.stringify(next));
+          } catch {
+            // ignore storage errors
+          }
+          setLocalNotesOpen(false);
+        }}
+      />
+    )}
+    </>
   );
 }
 
@@ -130,6 +155,10 @@ export const ProblemRow = memo(function ProblemRow({
   state,
   onToggle,
   onSkip,
+  onStar,
+  onOpenNotes,
+  isStarred = false,
+  hasNotes = false,
   showBuiltinMetadata = false,
   reserveLeetCodeColumn = false,
   showCompanyMetadata = false,
@@ -137,6 +166,25 @@ export const ProblemRow = memo(function ProblemRow({
 }) {
   const isDone = state === "done";
   const isSkip = state === "skipped";
+  const [localStarred, setLocalStarred] = useState(() => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem("momentum:learning-starred") || "[]")).has(
+        prob.id,
+      );
+    } catch {
+      return false;
+    }
+  });
+  const [localNotes, setLocalNotes] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("momentum:learning-notes") || "{}")?.[prob.id] || "";
+    } catch {
+      return "";
+    }
+  });
+  const [localNotesOpen, setLocalNotesOpen] = useState(false);
+  const effectiveStarred = isStarred || localStarred;
+  const effectiveHasNotes = hasNotes || Boolean(localNotes.trim());
   const links = showBuiltinMetadata
     ? Array.isArray(prob.links)
       ? prob.links
@@ -167,14 +215,14 @@ export const ProblemRow = memo(function ProblemRow({
       ? prob.company_name.split(", ")
       : [];
   const actionGridColumns = showCompanyMetadata
-    ? "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem] mobile:grid-cols-[3rem_1.5rem_1.25rem_1.25rem_1.25rem_1.25rem]"
+    ? "grid-cols-[3rem_3.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem] mobile:grid-cols-[3rem_1.5rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem]"
     : showBuiltinMetadata
       ? hasArticleColumn && hasLeetCodeColumn
-        ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]"
+        ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem]"
         : hasArticleColumn || hasLeetCodeColumn
-          ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem]"
-          : "grid-cols-[auto_1.25rem_1.25rem]"
-      : "grid-cols-[1.25rem_1.25rem]";
+          ? "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem_1.25rem]"
+          : "grid-cols-[auto_1.25rem_1.25rem_1.25rem_1.25rem]"
+      : "grid-cols-[1.25rem_1.25rem_1.25rem]";
 
   return (
     <div
@@ -298,6 +346,57 @@ export const ProblemRow = memo(function ProblemRow({
             <SkipForward size={16} aria-hidden="true" />
           </button>
         </Tooltip>
+        <Tooltip label={effectiveStarred ? "Unstar" : "Star"} portal>
+          <button
+            type="button"
+            onClick={() => {
+              if (onStar) onStar(prob.id);
+              else {
+                setLocalStarred((current) => {
+                  const next = !current;
+                  try {
+                    const stored = new Set(
+                      JSON.parse(localStorage.getItem("momentum:learning-starred") || "[]"),
+                    );
+                    if (next) stored.add(prob.id);
+                    else stored.delete(prob.id);
+                    localStorage.setItem(
+                      "momentum:learning-starred",
+                      JSON.stringify([...stored]),
+                    );
+                  } catch {
+                    // ignore storage errors
+                  }
+                  return next;
+                });
+              }
+            }}
+            disabled={disabled}
+            aria-label={effectiveStarred ? `Unstar ${prob.title}` : `Star ${prob.title}`}
+            aria-pressed={effectiveStarred}
+            className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md transition-colors duration-200 ${effectiveStarred ? "text-accent bg-rowHover" : "text-muted hover:text-text hover:bg-rowHover"}`}
+          >
+            <Star size={16} fill={effectiveStarred ? "currentColor" : "none"} aria-hidden="true" />
+          </button>
+        </Tooltip>
+        <Tooltip label={effectiveHasNotes ? "Edit notes" : "Add notes"} portal>
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenNotes) onOpenNotes(prob.id);
+              else setLocalNotesOpen(true);
+            }}
+            disabled={disabled}
+            aria-label={effectiveHasNotes ? `Edit notes for ${prob.title}` : `Add notes for ${prob.title}`}
+            className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md transition-colors duration-200 ${effectiveHasNotes ? "text-accent bg-rowHover" : "text-muted hover:text-text hover:bg-rowHover"}`}
+          >
+            <StickyNote
+              size={16}
+              fill={effectiveHasNotes ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
+          </button>
+        </Tooltip>
       </div>
     </div>
   );
@@ -310,6 +409,10 @@ export const SubSectionRow = memo(function SubSectionRow({
   progressState,
   onToggleProb,
   onSkipProb,
+  onStarProb,
+  onOpenNotes,
+  starred,
+  notes,
   hideSkipped,
   filter,
   showBuiltinMetadata = false,
@@ -329,6 +432,8 @@ export const SubSectionRow = memo(function SubSectionRow({
     visible = visible.filter((p) => progressState(p.id) === "skipped");
   } else if (filter === "todo") {
     visible = visible.filter((p) => progressState(p.id) === "todo");
+  } else if (filter === "starred") {
+    visible = visible.filter((p) => starred?.has(p.id));
   }
 
   return (
@@ -357,6 +462,10 @@ export const SubSectionRow = memo(function SubSectionRow({
                 state={progressState(p.id)}
                 onToggle={onToggleProb}
                 onSkip={onSkipProb}
+                onStar={onStarProb}
+                onOpenNotes={onOpenNotes}
+                isStarred={starred?.has(p.id)}
+                hasNotes={Boolean(notes?.[p.id]?.trim())}
                 showBuiltinMetadata={showBuiltinMetadata}
                 reserveLeetCodeColumn={reserveLeetCodeColumn}
               />
@@ -379,6 +488,10 @@ export const StepRow = memo(function StepRow({
   onToggleSub,
   onToggleProb,
   onSkipProb,
+  onStarProb,
+  onOpenNotes,
+  starred,
+  notes,
   hideSkipped,
   filter,
   showBuiltinMetadata = false,
@@ -421,6 +534,10 @@ export const StepRow = memo(function StepRow({
               progressState={progressState}
               onToggleProb={onToggleProb}
               onSkipProb={onSkipProb}
+              onStarProb={onStarProb}
+              onOpenNotes={onOpenNotes}
+              starred={starred}
+              notes={notes}
               hideSkipped={hideSkipped}
               filter={filter}
               showBuiltinMetadata={showBuiltinMetadata}

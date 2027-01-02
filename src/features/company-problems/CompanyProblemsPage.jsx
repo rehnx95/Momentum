@@ -21,6 +21,7 @@ import {
   getBuiltinDifficultyStats,
 } from "../problem-tracker/components/ProblemProgress";
 import { ProblemRow } from "../problem-tracker/components/ProblemTree";
+import ProblemNotesDialog from "../problem-tracker/components/ProblemNotesDialog";
 import TrackerSearch from "../dashboard/components/TrackerSearch";
 import AddCompanyProblemDialog from "./components/AddCompanyProblemDialog";
 import useCompanyProblemCollection from "./hooks/useCompanyProblemCollection";
@@ -41,6 +42,7 @@ const FILTER_OPTIONS = [
   { id: "done", label: "Done" },
   { id: "skipped", label: "Skipped" },
   { id: "todo", label: "To do" },
+  { id: "starred", label: "Starred" },
 ];
 
 const TOP_COMPANY_NAMES = [
@@ -503,6 +505,13 @@ export default function CompanyProblemsPage({
   trackerSheetId,
   trackerProblemIdsBySlug = {},
   progressReady = true,
+  starred,
+  notes,
+  onStar,
+  onOpenNotes,
+  notesProblemId,
+  closeNotes,
+  saveNote,
 }) {
   const {
     key: practiceViewKey,
@@ -650,7 +659,8 @@ export default function CompanyProblemsPage({
         }
         const state = getState(problem.progressId);
         if (hideSkipped && state === "skipped") return false;
-        if (activeFilter !== "all" && state !== activeFilter) return false;
+        if (activeFilter === "starred" && !starred?.has(problem.progressId)) return false;
+        if (activeFilter !== "all" && activeFilter !== "starred" && state !== activeFilter) return false;
         return true;
       });
     const unique = [
@@ -673,6 +683,7 @@ export default function CompanyProblemsPage({
     hideSkipped,
     deferredSearch,
     sortOrder,
+    starred,
     trackerProblemIdsBySlug,
     trackerSheetId,
   ]);
@@ -684,6 +695,9 @@ export default function CompanyProblemsPage({
   const safePage = Math.min(currentPage, pageCount);
   const pageProblems = filteredProblems.slice((safePage - 1) * pageSize, safePage * pageSize);
   const displayedProblems = randomProblem ? [randomProblem] : pageProblems;
+  const notesProblem = filteredProblems.find(
+    (problem) => problem.progressId === notesProblemId,
+  );
 
   const suggestRandomProblem = () => {
     if (!filteredProblems.length) return;
@@ -946,6 +960,10 @@ export default function CompanyProblemsPage({
                               state={state}
                               onToggle={onToggle}
                               onSkip={onSkip}
+                              onStar={onStar}
+                              onOpenNotes={onOpenNotes}
+                              isStarred={starred?.has(problem.progressId)}
+                              hasNotes={Boolean(notes?.[problem.progressId]?.trim())}
                               showBuiltinMetadata
                               showCompanyMetadata
                               reserveLeetCodeColumn
@@ -1036,6 +1054,17 @@ export default function CompanyProblemsPage({
           )}
         </main>
       </div>
+      {notesProblem && (
+        <ProblemNotesDialog
+          problem={{ id: notesProblem.progressId, title: notesProblem.title }}
+          value={notes?.[notesProblem.progressId] || ""}
+          onSave={(id, value) => {
+            saveNote(id, value);
+            closeNotes();
+          }}
+          onClose={closeNotes}
+        />
+      )}
       {showAddDialog && canAddCompanyProblems && collection && (
         <AddCompanyProblemDialog
           companies={collection.companies}

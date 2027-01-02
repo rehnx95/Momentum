@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-const STATE_FILTERS = new Set(["done", "skipped", "todo"]);
+const STATE_FILTERS = new Set(["done", "skipped", "todo", "starred"]);
 const EMPTY_PROGRESS = {};
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
 
 function safeLocalStorageGet(key, fallback = "") {
   try {
@@ -23,6 +26,10 @@ export default function useProblemTree({
   enabled = true,
   randomQuestionScope = null,
   storagePrefix = "momentum:learning",
+  starredOverride = null,
+  notesOverride = null,
+  onStarChange = null,
+  onSaveNote = null,
 }) {
   const [search, setSearch] = useState(() =>
     safeLocalStorageGet(getStorageKey(storagePrefix, "search"), ""),
@@ -53,6 +60,27 @@ export default function useProblemTree({
   const [activeFilter, setActiveFilter] = useState(() =>
     safeLocalStorageGet(getStorageKey(storagePrefix, "filter"), "all"),
   );
+  const [localStarred, setLocalStarred] = useState(() => {
+    try {
+      const stored = localStorage.getItem(getStorageKey(storagePrefix, "starred"));
+      return stored ? new Set(JSON.parse(stored)) : new Set();
+    } catch {
+      return new Set();
+    }
+  });
+  const [localNotes, setLocalNotes] = useState(() => {
+    try {
+      const stored = JSON.parse(
+        localStorage.getItem(getStorageKey(storagePrefix, "notes")) || "{}",
+      );
+      return stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+    } catch {
+      return {};
+    }
+  });
+  const [notesProblemId, setNotesProblemId] = useState(null);
+  const starred = starredOverride instanceof Set ? starredOverride : localStarred;
+  const notes = isRecord(notesOverride) ? notesOverride : localNotes;
   const [randomQuestion, setRandomQuestion] = useState(null);
   const randomQuestionExpansionRef = useRef(null);
 
@@ -97,6 +125,25 @@ export default function useProblemTree({
       // ignore quota errors
     }
   }, [search, storagePrefix]);
+  useEffect(() => {
+    if (starredOverride instanceof Set) return;
+    try {
+      localStorage.setItem(
+        getStorageKey(storagePrefix, "starred"),
+        JSON.stringify([...starred]),
+      );
+    } catch {
+      // ignore quota errors
+    }
+  }, [starred, starredOverride, storagePrefix]);
+  useEffect(() => {
+    if (isRecord(notesOverride)) return;
+    try {
+      localStorage.setItem(getStorageKey(storagePrefix, "notes"), JSON.stringify(notes));
+    } catch {
+      // ignore quota errors
+    }
+  }, [notes, notesOverride, storagePrefix]);
 
   const sheetProblems = useMemo(
     () =>
@@ -135,6 +182,10 @@ export default function useProblemTree({
     [progress, sheetProblems],
   );
   const todoCount = totalProblems - doneCount - skippedCount;
+  const starredCount = useMemo(
+    () => sheetProblems.filter((problem) => starred.has(problem.id)).length,
+    [sheetProblems, starred],
+  );
   const problemMap = useMemo(
     () => new Map(sheetProblems.map((problem) => [problem.id, problem])),
     [sheetProblems],
@@ -166,6 +217,35 @@ export default function useProblemTree({
       update(id, current === "skipped" ? "todo" : "skipped");
     },
     [update],
+  );
+  const handleStar = useCallback((id) => {
+    if (onStarChange) {
+      onStarChange(id);
+      return;
+    }
+    setLocalStarred((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, [onStarChange]);
+  const openNotes = useCallback((id) => setNotesProblemId(id), []);
+  const closeNotes = useCallback(() => setNotesProblemId(null), []);
+  const saveNote = useCallback(
+    (id, value) => {
+      if (onSaveNote) {
+        onSaveNote(id, value);
+        return;
+      }
+      setLocalNotes((current) => {
+        const next = { ...current };
+        if (value.trim()) next[id] = value;
+        else delete next[id];
+        return next;
+      });
+    },
+    [onSaveNote],
   );
   const toggleStep = useCallback((id) => {
     setExpandedSteps((current) => {
@@ -214,8 +294,10 @@ export default function useProblemTree({
               return (
                 (!query || problem.title.toLowerCase().includes(query)) &&
                 (!hideSkipped || state !== "skipped") &&
+                (activeFilter !== "starred" || starred.has(problem.id)) &&
                 (activeFilter === "all" ||
-                  !["done", "skipped", "todo"].includes(activeFilter) ||
+                  activeFilter === "starred" ||
+                  !["done", "skipped", "todo", "starred"].includes(activeFilter) ||
                   state === activeFilter)
               );
             });
@@ -225,7 +307,7 @@ export default function useProblemTree({
         return { ...step, subsections };
       })
       .filter((step) => step.subsections.length > 0);
-  }, [activeFilter, data, enabled, filterByState, filterProgress, hideSkipped, search]);
+  }, [activeFilter, data, enabled, filterByState, filterProgress, hideSkipped, search, starred]);
 
   const randomQuestionActive = Boolean(
     randomQuestionScope &&
@@ -324,6 +406,14 @@ export default function useProblemTree({
     doneCount,
     skippedCount,
     todoCount,
+    starredCount,
+    starred,
+    notes,
+    notesProblemId,
+    openNotes,
+    closeNotes,
+    saveNote,
+    handleStar,
     progressState,
     handleToggle,
     handleSkip,

@@ -72,6 +72,37 @@ describe("useProblemTree", () => {
     await act(async () => renderer.unmount());
   });
 
+  it("stars problems and filters to starred problems", async () => {
+    const store = new Map();
+    vi.stubGlobal("localStorage", {
+      getItem: (key) => store.get(key) ?? null,
+      setItem: (key, value) => store.set(key, String(value)),
+    });
+    let result;
+    function HookHarness() {
+      result = useProblemTree({
+        data,
+        progress: {},
+        getState: () => "todo",
+        update: vi.fn(),
+      });
+      return null;
+    }
+
+    let renderer;
+    await act(async () => {
+      renderer = TestRenderer.create(React.createElement(HookHarness));
+    });
+
+    act(() => result.handleStar("problem-1"));
+    expect(result.starred.has("problem-1")).toBe(true);
+    act(() => result.setActiveFilter("starred"));
+    expect(result.filteredSteps).toEqual(data.steps);
+    act(() => result.handleStar("problem-1"));
+    expect(result.starred.has("problem-1")).toBe(false);
+    await act(async () => renderer.unmount());
+  });
+
   it("keeps progress handlers stable while reading the latest state", async () => {
     const store = new Map();
     vi.stubGlobal("localStorage", {

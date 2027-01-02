@@ -17,6 +17,7 @@ const DailyTracker = lazy(() => import("../daily-log/components/DailyTracker"));
 export default function AuthenticatedScreens({ context }) {
   const {
     activeFilter,
+    closeNotes,
     activityLog,
     askConfirmation,
     authError,
@@ -39,6 +40,7 @@ export default function AuthenticatedScreens({ context }) {
     filteredSteps,
     handleRemoveSheet,
     handleSkip,
+    handleStar,
     handleToggle,
     handleCompanyToggle,
     handleCompanySkip,
@@ -47,6 +49,9 @@ export default function AuthenticatedScreens({ context }) {
     handleUploadSheet,
     headerProps,
     hideSkipped,
+    notes,
+    notesProblemId,
+    openNotes,
     importFileInput,
     importProgress,
     importSheetId,
@@ -96,6 +101,7 @@ export default function AuthenticatedScreens({ context }) {
     setActiveFilter,
     setBackupAction,
     setHideSkipped,
+    saveNote,
     setOwnHeatmapYear,
     setProgressError,
     setPublicHeatmapYear,
@@ -104,6 +110,7 @@ export default function AuthenticatedScreens({ context }) {
     setPeopleSearchQuery,
     sheetError,
     sheetProblems,
+    starred,
     sheets,
     showNotice,
     showProfile,
@@ -246,6 +253,13 @@ export default function AuthenticatedScreens({ context }) {
         getState={getState}
         onToggle={handleCompanyToggle}
         onSkip={handleCompanySkip}
+        starred={starred}
+        notes={notes}
+        onStar={handleStar}
+        onOpenNotes={openNotes}
+        notesProblemId={notesProblemId}
+        closeNotes={closeNotes}
+        saveNote={saveNote}
         trackerProblemIdsBySlug={trackerProblemIdsBySlug}
         trackerSheetId={trackerSheetId}
         progressReady={companyProgressReady}
@@ -311,6 +325,7 @@ export default function AuthenticatedScreens({ context }) {
     <TrackerDashboard
       context={{
         activeFilter,
+        closeNotes,
         askConfirmation,
         authError,
         chipActive,
@@ -324,10 +339,14 @@ export default function AuthenticatedScreens({ context }) {
         filteredSteps,
         handleRemoveSheet,
         handleSkip,
+        handleStar,
         handleToggle,
         handleUploadSheet,
         headerProps,
         hideSkipped,
+        notes,
+        notesProblemId,
+        openNotes,
         importProgress,
         progressError,
         progressState,
@@ -340,11 +359,13 @@ export default function AuthenticatedScreens({ context }) {
         selectedSheet,
         setActiveFilter,
         setHideSkipped,
+        saveNote,
         setProgressError,
         setSearch,
         setSelectedSheetId,
         sheetError,
         sheetProblems,
+        starred,
         sheets,
         skippedCount,
         theme,

@@ -10,6 +10,7 @@ import usePublicProfile from "../people/hooks/usePublicProfile";
 import useSheetLibrary from "../sheets/hooks/useSheetLibrary";
 import { isBuiltInSheet } from "../sheets/utils/builtinSheet";
 import useProblemTree from "../problem-tracker/hooks/useProblemTree";
+import useProblemMetadata from "../problem-tracker/hooks/useProblemMetadata";
 import { getTrackerProblemIdsBySlug } from "../company-problems/utils/trackerProblemIds";
 import { isTestDataToolsEnabled } from "../testing/lib/testDataMode";
 import AuthenticatedScreens from "./AuthenticatedScreens";
@@ -78,6 +79,12 @@ export default function AuthenticatedApp({
     reset,
   } = useProgress(user);
   const {
+    starred: cloudStarred,
+    notes: cloudNotes,
+    toggleStar,
+    saveNote: saveCloudNote,
+  } = useProblemMetadata(user);
+  const {
     preferences: navigationPreferences,
     loading: navigationPreferencesLoading,
     saving: navigationPreferencesSaving,
@@ -132,6 +139,13 @@ export default function AuthenticatedApp({
     suggestRandomQuestion,
     clearRandomQuestion,
     chipActive,
+    starred,
+    notes,
+    notesProblemId,
+    openNotes,
+    closeNotes,
+    saveNote,
+    handleStar,
   } = useProblemTree({
     data,
     progress,
@@ -144,6 +158,10 @@ export default function AuthenticatedApp({
       !showProfile &&
       !companyProblemsPage,
     randomQuestionScope: isBuiltInSheet(selectedSheet) ? selectedSheet.id : null,
+    starredOverride: cloudStarred,
+    notesOverride: cloudNotes,
+    onStarChange: toggleStar,
+    onSaveNote: saveCloudNote,
   });
   const dsaSheet = availableSheets.find((sheet) => sheet.builtinTemplateId === "dsa");
   const trackerProblemIdsBySlug = useMemo(
@@ -268,6 +286,7 @@ export default function AuthenticatedApp({
 
   const screenContext = {
     activeFilter,
+    closeNotes,
     activityLog,
     askConfirmation,
     authError,

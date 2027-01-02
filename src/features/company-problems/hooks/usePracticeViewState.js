@@ -11,7 +11,7 @@ const DEFAULT_VIEW_STATE = {
   currentPage: 1,
   randomProblemId: null,
 };
-const ACTIVE_FILTERS = new Set(["all", "done", "skipped", "todo"]);
+const ACTIVE_FILTERS = new Set(["all", "done", "skipped", "todo", "starred"]);
 const SORT_ORDERS = new Set(["frequency-asc", "frequency-desc"]);
 const PAGE_SIZES = new Set([25, 50, 100]);
 const warnedStorageKeys = new Set();
